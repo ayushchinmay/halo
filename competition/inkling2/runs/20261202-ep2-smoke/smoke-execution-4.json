@@ -1,0 +1,98 @@
+{
+  "phase": "smoke",
+  "attempt": 4,
+  "authorized_ceiling_usd": 7.52,
+  "computed_bound_usd": 6.6133,
+  "rate_card": {
+    "b200_gpu_second": 0.002081,
+    "cpu_core_second": 1.31e-05,
+    "gib_second": 2.22e-06,
+    "source": "https://modal.com/pricing",
+    "read_on": "2026-12-02"
+  },
+  "image": "public.ecr.aws/whitecircle/halo@sha256:828187917641e74394a435d907de31fb69a8d3d579dc8cf974fc009e16f4040c",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "model_revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+  "actual_cost_usd": null,
+  "modal_app_id": "ap-M89N5rPOqehBWX44IRKatE",
+  "started_at_utc": "2026-12-02T09:53:40.454914+00:00",
+  "trainer_exit_code": 0,
+  "training_integrity_verified": false,
+  "payload_sha256": {
+    "smoke.yaml": "3ad495ca5e84a9c88ecd0a546657e200acc365743f03625457fd675bcae180dd",
+    "serialization-only.jsonl": "9d8a0d9ef25d2330d59edd4a59e15eac193b0d2dfcea67836666b16a570a05ec",
+    "audit_halo_sft.py": "a75793c5c7bc950f32dfc44d1c3f8151564a917c7733f53610bdcf29df4ab7ae",
+    "inside.sh": "f155c15a9989d0c3493a5bbef5dea3f90d0f87d72d41eb98eba848d972b95585"
+  },
+  "first-verification-4": {
+    "phase": "first",
+    "ranks": [
+      {
+        "accepted_train_rows_this_rank": 6,
+        "adapter_file_sha256": "b5e8d8794e2ad4573db0558ce80579d74a892c9bd9e6c63d2169bc90e0cefba5",
+        "frozen_unchanged": true,
+        "loaded_base_revision_verified": true,
+        "optimizer_step": 1,
+        "rank": 0,
+        "rows_per_optimizer_step_world": 2
+      },
+      {
+        "accepted_train_rows_this_rank": 6,
+        "adapter_file_sha256": "b5e8d8794e2ad4573db0558ce80579d74a892c9bd9e6c63d2169bc90e0cefba5",
+        "frozen_unchanged": true,
+        "loaded_base_revision_verified": true,
+        "optimizer_step": 1,
+        "rank": 1,
+        "rows_per_optimizer_step_world": 2
+      }
+    ],
+    "scope": "per-rank integrity observer only; no capability evaluation",
+    "training_score": null
+  },
+  "resume-verification-4": {
+    "phase": "resume",
+    "ranks": [
+      {
+        "accepted_train_rows_this_rank": 6,
+        "adapter_file_sha256": "9cdc1ee6e279881d58cb2fe99b082b0661f8ca578d90da821b1b8f22063b2bce",
+        "frozen_unchanged": true,
+        "loaded_base_revision_verified": true,
+        "optimizer_step": 2,
+        "rank": 0,
+        "rows_per_optimizer_step_world": 2
+      },
+      {
+        "accepted_train_rows_this_rank": 6,
+        "adapter_file_sha256": "9cdc1ee6e279881d58cb2fe99b082b0661f8ca578d90da821b1b8f22063b2bce",
+        "frozen_unchanged": true,
+        "loaded_base_revision_verified": true,
+        "optimizer_step": 2,
+        "rank": 1,
+        "rows_per_optimizer_step_world": 2
+      }
+    ],
+    "scope": "per-rank integrity observer only; no capability evaluation",
+    "training_score": null
+  },
+  "runtime": {
+    "scope": "runtime preflight only; not training integrity acceptance",
+    "halo_source_version": "1.3.0",
+    "halo_import": "/workspace/halo/__init__.py",
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "transformers": "5.24.1",
+      "trl": "1.14.2",
+      "peft": "0.22.0",
+      "tokenizers": "0.23.1",
+      "huggingface-hub": "1.33.0"
+    },
+    "cuda": "13.0",
+    "peer_access": true,
+    "topology_query": "255",
+    "local_copy_GiB_s": 2959.37,
+    "peer_copy_GiB_s": 691.71,
+    "sft_source_sha256": "22b192b0451d3c5f1e7ab726921b18398146df791138309a5cb014b233a57ec6"
+  },
+  "elapsed_seconds": 198.014,
+  "cost_readback": "run --account after this receipt; the workspace API reports usage cost only"
+}

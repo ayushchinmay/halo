@@ -78,7 +78,45 @@ class PlanTests(unittest.TestCase):
         self.assertIn(b'REVISION = "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9"', payload["audit_halo_sft.py"])
 
 
+class IntegrityClaimTests(unittest.TestCase):
+    @staticmethod
+    def rows(step, digest):
+        return [{"rank": r, "optimizer_step": step, "frozen_unchanged": True,
+                 "loaded_base_revision_verified": True, "adapter_file_sha256": digest} for r in (0, 1)]
+
+    def record(self, step, digest):
+        return {"phase": "x", "ranks": self.rows(step, digest)}
+
+    def test_accepts_a_moved_adapter_with_intact_frozen_banks(self):
+        self.assertTrue(admission.integrity_claim(self.record(1, "aa"), self.record(2, "bb"), 0))
+
+    def test_rejects_an_adapter_that_did_not_move(self):
+        self.assertFalse(admission.integrity_claim(self.record(1, "aa"), self.record(2, "aa"), 0))
+
+    def test_rejects_changed_frozen_banks_or_unverified_base(self):
+        mutated = self.record(2, "bb")
+        mutated["ranks"][1]["frozen_unchanged"] = False
+        self.assertFalse(admission.integrity_claim(self.record(1, "aa"), mutated, 0))
+        unverified = self.record(2, "bb")
+        unverified["ranks"][0]["loaded_base_revision_verified"] = False
+        self.assertFalse(admission.integrity_claim(self.record(1, "aa"), unverified, 0))
+
+    def test_rejects_wrong_step_missing_rank_disagreement_or_failed_exit(self):
+        self.assertFalse(admission.integrity_claim(self.record(1, "aa"), self.record(1, "bb"), 0))
+        short = self.record(2, "bb"); short["ranks"].pop()
+        self.assertFalse(admission.integrity_claim(self.record(1, "aa"), short, 0))
+        split = self.record(2, "bb"); split["ranks"][1]["adapter_file_sha256"] = "cc"
+        self.assertFalse(admission.integrity_claim(self.record(1, "aa"), split, 0))
+        self.assertFalse(admission.integrity_claim(self.record(1, "aa"), self.record(2, "bb"), 1))
+        self.assertFalse(admission.integrity_claim(None, self.record(2, "bb"), 0))
+
+
 class DeclarationTests(unittest.TestCase):
+    def test_image_builder_is_pinned_to_a_client_supported_version(self):
+        import os
+        self.assertEqual(os.environ["MODAL_IMAGE_BUILDER_VERSION"], "2025.06")
+        self.assertIn(os.environ["MODAL_IMAGE_BUILDER_VERSION"], admission.BUILDERS)
+
     def test_declaration_captures_bounded_resources_without_a_cloud_call(self):
         declared = []
 
@@ -96,6 +134,7 @@ class DeclarationTests(unittest.TestCase):
         self.assertEqual(volume.call_args.kwargs["version"], 2)
         prefetch_spec, smoke_spec = declared
         self.assertNotIn("gpu", prefetch_spec)
+        self.assertEqual(prefetch_spec["startup_timeout"], 1800)  # first pull of a 45 GB image
         self.assertEqual((prefetch_spec["cpu"], prefetch_spec["timeout"], prefetch_spec["retries"]), (4, 900, 0))
         self.assertEqual((smoke_spec["gpu"], smoke_spec["cpu"], smoke_spec["memory"]), ("B200:2", (8, 8), (65536, 65536)))
         self.assertEqual((smoke_spec["timeout"], smoke_spec["retries"], smoke_spec["max_containers"]), (1800, 0, 1))
@@ -103,13 +142,16 @@ class DeclarationTests(unittest.TestCase):
             self.assertTrue(spec["single_use_containers"])
             self.assertNotIn("secrets", spec)
 
-    def test_receipt_is_not_overwritten(self):
+    def test_receipt_is_not_overwritten_and_updates_require_a_claim(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "receipt.json"
+            with self.assertRaisesRegex(ValueError, "never claimed"):
+                admission.update_receipt(path, {"status": "app_started"})
             admission.write_receipt(path, {"status": "starting"})
             with self.assertRaisesRegex(ValueError, "Refusing to overwrite"):
                 admission.write_receipt(path, {"status": "again"})
-            self.assertEqual(json.loads(path.read_text()), {"status": "starting"})
+            admission.update_receipt(path, {"status": "app_started", "modal_app_id": "ap-test"})
+            self.assertEqual(json.loads(path.read_text()), {"status": "app_started", "modal_app_id": "ap-test"})
 
 
 class CommandLineTests(unittest.TestCase):

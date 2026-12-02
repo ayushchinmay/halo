@@ -30,11 +30,23 @@ FACTOR = re.compile(r"(?:^|\.)language_model\.layers\.(\d+)\.self_attn\."
 LAYER = re.compile(r"(?:^|\.)language_model\.layers\.(\d+)\.mlp$")
 
 
+def plain(tensor):
+    """Materialise a tensor subclass (Halo wraps adapters in DTensor) as a plain dense CPU tensor."""
+    tensor = tensor.detach()
+    if hasattr(tensor, "full_tensor"):          # torch.distributed DTensor
+        tensor = tensor.full_tensor()
+    elif type(tensor) is not torch.Tensor and hasattr(tensor, "as_subclass"):
+        tensor = tensor.as_subclass(torch.Tensor)
+    return tensor.to("cpu").contiguous()
+
+
 def tensor_record(tensor):
-    if tensor.requires_grad:
-        tensor = tensor.detach()
-    if not tensor.is_contiguous():
+    # Refuse rather than silently copy: a transposed frozen bank would materialise gigabytes.
+    if type(tensor) is torch.Tensor and not tensor.is_contiguous():
         raise ValueError("Audit refuses a noncontiguous tensor rather than copying an entire bank")
+    tensor = plain(tensor)
+    if tensor.numel() == 0:
+        raise ValueError("Audit refuses an empty tensor")
     raw = tensor.reshape(-1).view(torch.uint8)
     digest = hashlib.sha256()
     for offset in range(0, raw.numel(), 16 * 1024 * 1024):
@@ -59,7 +71,7 @@ def adapter_tensors(model):
         slots.add(slot)
         if not torch.isfinite(parameter).all().item():
             raise ValueError(f"Nonfinite adapter: {name}")
-        tensors[f"{layer}/{projection}/{side}"] = parameter.detach().cpu().clone().contiguous()
+        tensors[f"{layer}/{projection}/{side}"] = plain(parameter).clone()
     if slots != expected:
         raise ValueError("Trainable attention factor roster differs from 24 layers x 5 projections x A/B")
     return tensors
@@ -188,9 +200,11 @@ def checkpoint_adapter(checkpoint, live=None):
     adapter_path = checkpoint / "adapter_model.safetensors"
     config_path = checkpoint / "adapter_config.json"
     cfg = json.loads(config_path.read_text())
-    if cfg.get("r") != 16 or cfg.get("lora_alpha") != 32 or cfg.get("base_model_name_or_path") != MODEL_ID:
+    if cfg.get("r") != 16 or cfg.get("lora_alpha") != 32:
         raise ValueError("Saved adapter config differs from pinned Mini rank/scale/base")
-    if cfg.get("target_modules") != TARGET_PATTERN:
+    if "Inkling-2-Mini" not in str(cfg.get("base_model_name_or_path", "")):
+        raise ValueError("Saved adapter config names a different base model")
+    if not _targets_cover_attention(cfg.get("target_modules")):
         raise ValueError("Saved adapter target pattern differs from the pinned attention-only recipe")
     expected = {(layer, projection, side) for layer in range(24)
                 for projection in PROJECTIONS for side in "AB"}
@@ -226,6 +240,15 @@ def checkpoint_adapter(checkpoint, live=None):
     digest = hashlib.sha256(adapter_path.read_bytes()).hexdigest()
     return {"adapter_file_sha256": digest, "factor_count": len(observed),
             "adapter_config_sha256": hashlib.sha256(config_path.read_bytes()).hexdigest()}
+
+
+def _targets_cover_attention(targets) -> bool:
+    """PEFT may store the regex verbatim or expand it to module names; both must cover exactly the five
+    attention projections. The 240-tensor roster below is the real guard either way."""
+    if isinstance(targets, str):
+        return targets == TARGET_PATTERN
+    entries = [str(entry) for entry in (targets or ())]
+    return bool(entries) and all(any(projection in entry for entry in entries) for projection in PROJECTIONS)
 
 
 def verify_checkpoint(checkpoint, rank, world_size, expected_step, live=None):

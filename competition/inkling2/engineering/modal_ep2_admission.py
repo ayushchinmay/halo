@@ -16,10 +16,16 @@ import datetime as dt
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import sys
 
 import modal
+
+# The pinned client (1.3.1) accepts builders 2023.12 / 2024.04 / 2024.10 / 2025.06, while the
+# workspace default is newer; without this the app fails at image load before any container starts.
+os.environ.setdefault("MODAL_IMAGE_BUILDER_VERSION", "2025.06")
+BUILDERS = ("2023.12", "2024.04", "2024.10", "2025.06")
 
 IMAGE = "public.ecr.aws/whitecircle/halo@sha256:828187917641e74394a435d907de31fb69a8d3d579dc8cf974fc009e16f4040c"
 STAGE = "/mnt/halo/smoke-ep2-a2"
@@ -102,7 +108,7 @@ def build_app(*, gpu_seconds: float, prefetch_seconds: float):
     volume = modal.Volume.from_name(VOLUME, create_if_missing=False, version=2)
 
     @app.function(image=image, cpu=4, memory=16384, volumes={"/mnt/halo": volume},
-                  timeout=int(prefetch_seconds), retries=0, max_containers=1,
+                  timeout=int(prefetch_seconds), startup_timeout=1800, retries=0, max_containers=1,
                   single_use_containers=True, serialized=True, include_source=False)
     def prefetch(metadata):
         """Network-bound only: snapshot the pinned checkpoint into the volume, then stop."""
@@ -132,13 +138,16 @@ def build_app(*, gpu_seconds: float, prefetch_seconds: float):
         import datetime as dt
         import hashlib
         import json as _json
+        import os
         import subprocess
         import time
         from pathlib import Path as _Path
 
         started = time.monotonic()
         stage = _Path(STAGE)
-        stage.mkdir(parents=True, exist_ok=False)  # never reuse or overwrite an attempt
+        # The stage also carries the pinned inputs, so it may already exist; freshness is enforced
+        # per attempt below, and every input is re-hashed against the bytes we just wrote.
+        stage.mkdir(parents=True, exist_ok=True)
         receipt = {**metadata, "started_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
                    "trainer_exit_code": None, "training_integrity_verified": False,
                    "actual_cost_usd": None}
@@ -147,22 +156,33 @@ def build_app(*, gpu_seconds: float, prefetch_seconds: float):
                 if name not in ("smoke.yaml", "serialization-only.jsonl", "audit_halo_sft.py", "inside.sh"):
                     raise ValueError("Unexpected input path")
                 (stage / name).write_bytes(content)
+            for name, content in payload.items():
+                if hashlib.sha256((stage / name).read_bytes()).digest() != hashlib.sha256(content).digest():
+                    raise ValueError(f"Staged input differs from the payload: {name}")
             (stage / "inside.sh").chmod(0o700)
             receipt["payload_sha256"] = {k: hashlib.sha256(v).hexdigest() for k, v in payload.items()}
             for directory in ("hf", "hf/datasets", "tmp"):
                 (_Path("/mnt/halo") / directory).mkdir(parents=True, exist_ok=True)
-            with (stage / "preflight.log").open("x") as log:
+            attempt = str(metadata.get("attempt", 1))
+            for name in (f"preflight-{attempt}.log", f"first-training-{attempt}.log"):
+                if (stage / name).exists():
+                    raise ValueError(f"Attempt {attempt} already has logs; choose a new --attempt")
+            environment = {**os.environ, "HALO_ATTEMPT": attempt,
+                           "HALO_AUDIT_DIR": str(stage / f"audit-{attempt}")}
+            with (stage / f"preflight-{attempt}.log").open("x") as log:
                 result = subprocess.run(["bash", str(stage / "inside.sh")], stdout=log,
                                         stderr=subprocess.STDOUT, timeout=int(gpu_seconds) - 60,
-                                        check=False)
+                                        check=False, env=environment)
             receipt["trainer_exit_code"] = result.returncode
-            for name in ("first-verification.json", "resume-verification.json", "runtime.json"):
+            for name in (f"first-verification-{attempt}.json", f"resume-verification-{attempt}.json",
+                         f"audit-{attempt}/runtime.json"):
                 if (stage / name).is_file():
-                    receipt[name.replace(".json", "")] = _json.loads((stage / name).read_text())
-            receipt["training_integrity_verified"] = all(
-                receipt.get(key, {}).get("phase") == phase
-                for key, phase in (("first-verification", "first"), ("resume-verification", "resume"))
-            ) and result.returncode == 0
+                    key = name.rsplit("/", 1)[-1].replace(".json", "")
+                    receipt[key] = _json.loads((stage / name).read_text())
+            tag = metadata.get("attempt", 1)
+            receipt["training_integrity_verified"] = integrity_claim(
+                receipt.get(f"first-verification-{tag}"), receipt.get(f"resume-verification-{tag}"),
+                result.returncode)
         finally:
             receipt["elapsed_seconds"] = round(time.monotonic() - started, 3)
             (stage / "execution.json").write_text(_json.dumps(receipt, indent=2) + "\n")
@@ -189,10 +209,39 @@ def account_summary() -> dict:
             "note": "usage cost from the authenticated workspace API; no spend limit or credit balance is exposed"}
 
 
+def integrity_claim(first, resume, returncode):
+    """The smoke's acceptance claim, derived only from the per-rank observer records.
+
+    Each phase must show every rank with unchanged frozen banks, a verified base revision, the
+    expected optimizer step, one agreed adapter digest, and the two checkpoints must differ —
+    i.e. the adapter actually moved between step 1 and step 2.
+    """
+    def phase_ok(record, step):
+        rows = (record or {}).get("ranks") or []
+        if len(rows) != 2:
+            return False
+        return all(row.get("frozen_unchanged") is True
+                   and row.get("loaded_base_revision_verified") is True
+                   and row.get("optimizer_step") == step for row in rows) \
+            and len({row.get("adapter_file_sha256") for row in rows}) == 1
+
+    if returncode != 0 or not phase_ok(first, 1) or not phase_ok(resume, 2):
+        return False
+    return first["ranks"][0]["adapter_file_sha256"] != resume["ranks"][0]["adapter_file_sha256"]
+
+
 def write_receipt(path: Path, payload: dict) -> None:
+    """Claim a new receipt: refuse to touch a path that already exists."""
     if path.exists():
         raise ValueError(f"Refusing to overwrite {path}")
     path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2, default=str) + "\n")
+
+
+def update_receipt(path: Path, payload: dict) -> None:
+    """Rewrite the receipt this run already claimed, so a crash still leaves the app ID behind."""
+    if not path.is_file():
+        raise ValueError(f"Receipt {path} was never claimed; refusing to invent one")
     path.write_text(json.dumps(payload, indent=2, default=str) + "\n")
 
 
@@ -206,6 +255,7 @@ def main() -> int:
     parser.add_argument("--receipt", type=Path, default=None)
     parser.add_argument("--gpu-seconds", type=float, default=1800)
     parser.add_argument("--prefetch-seconds", type=float, default=900)
+    parser.add_argument("--attempt", type=int, default=1, help="Distinct per-run log/audit namespace")
     args = parser.parse_args()
 
     planned = plan(gpu_seconds=args.gpu_seconds, prefetch_seconds=args.prefetch_seconds)
@@ -227,7 +277,8 @@ def main() -> int:
         ceiling = require_ceiling(args.authorized_ceiling_usd, bound, f"the {phase} phase")
     except ValueError as exc:
         parser.error(str(exc))
-    metadata = {"phase": phase, "authorized_ceiling_usd": ceiling, "computed_bound_usd": bound,
+    metadata = {"phase": phase, "attempt": args.attempt,
+                "authorized_ceiling_usd": ceiling, "computed_bound_usd": bound,
                 "rate_card": planned["rate_card"], "image": IMAGE, "model": MODEL,
                 "model_revision": REVISION, "actual_cost_usd": None}
     app, prefetch_fn, smoke_fn = build_app(gpu_seconds=args.gpu_seconds,
@@ -235,13 +286,13 @@ def main() -> int:
     write_receipt(args.receipt, {**metadata, "status": "starting"})
     with modal.enable_output(), app.run():
         metadata["modal_app_id"] = app.app_id
-        write_receipt(args.receipt, {**metadata, "status": "app_started"})
+        update_receipt(args.receipt, {**metadata, "status": "app_started"})
         try:
             result = (prefetch_fn.remote(metadata) if args.prefetch
                       else smoke_fn.remote(payload, metadata))
         except Exception as exc:
-            write_receipt(args.receipt, {**metadata, "status": "failed",
-                                         "failure_type": type(exc).__name__})
+            update_receipt(args.receipt, {**metadata, "status": "failed",
+                                          "failure_type": type(exc).__name__})
             raise
     # Cost is never inferred here: read it back with `--account` after the platform reports usage.
     result["actual_cost_usd"] = None

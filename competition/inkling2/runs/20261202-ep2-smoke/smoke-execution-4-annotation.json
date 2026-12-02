@@ -1,0 +1,15 @@
+{
+  "derived_from": "runs/halo-setup-20261202/smoke-execution-4.json",
+  "derived_locally": true,
+  "note": "Recomputed after fixing a receipt key lookup (first-verification vs first-verification-4). No cloud call; derived only from the per-rank records the container wrote.",
+  "trainer_exit_code": 0,
+  "training_integrity_verified": true,
+  "first_adapter_sha256": "b5e8d8794e2ad4573db0558ce80579d74a892c9bd9e6c63d2169bc90e0cefba5",
+  "resume_adapter_sha256": "9cdc1ee6e279881d58cb2fe99b082b0661f8ca578d90da821b1b8f22063b2bce",
+  "steps": [
+    2,
+    2
+  ],
+  "frozen_unchanged": true,
+  "elapsed_seconds": 198.014
+}

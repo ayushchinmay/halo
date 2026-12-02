@@ -4,6 +4,19 @@
 
 In the private competition checkout run these commands from `competition/inkling2`; in the development workspace run them from the workspace root. Create the client environment once with `python -m venv runs/halo-modal-cli-env`, then install `modal==1.3.1` and `PyYAML` into it. The remote Halo container keeps its own Python and package stack, so client versions are irrelevant there.
 
+## Verified execution — 2026-12-02
+
+The smoke has run. Two optimizer steps, separated by a real process restart, with `checkpoint-1` restored in the second process: adapter `b5e8d879…` → `9cdc1ee6…`, losses 9.6004 and 9.7262, max-abs gradients 0.5078 and 0.3750, frozen banks unchanged on both ranks, base revision verified on both ranks, 198 s wall clock. Details and limits: `SMOKE_RESULT_20261202.md`.
+
+Four harness defects had to be fixed to get there, and each is now pinned by a test or a constant:
+
+- `MODAL_IMAGE_BUILDER_VERSION=2025.06` — the pinned client cannot request newer builders.
+- The launcher must run under **Python 3.12** to match the image, because `serialized=True` requires it.
+- Tensor hashing must unwrap DTensor subclasses (`plain()`), since Halo wraps LoRA parameters.
+- The stage directory is reused across attempts; only the per-attempt log/audit namespace must be fresh.
+
+`nvidia-smi topo -m` returns 255 in this container, so the preflight no longer parses a text matrix. It requires CUDA peer access and records measured copy bandwidth instead: 2959 GiB/s local vs 692 GiB/s peer, which is NVLink-class.
+
 ## Spend-bounded admission
 
 An earlier revision accepted an operator-written JSON "admission" file and launched from it. That is withdrawn, and the reason matters: a file this program can author is not evidence of the provider's saved Spend limit. Two different things were being conflated, and they are now separate:

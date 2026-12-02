@@ -140,6 +140,21 @@ class ObserverTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             tensor_record(torch.ones(3, 4).T)
 
+    def test_subclass_and_zero_element_tensors_are_handled_without_numpy_errors(self):
+        # Halo wraps adapters in DTensor subclasses; .numpy() fails on those, so plain() must unwrap.
+        class Wrapped(torch.Tensor):
+            pass
+        from engineering.audit_halo_sft import plain as unwrap
+        subclass = torch.arange(6, dtype=torch.float32).as_subclass(Wrapped)
+        self.assertIs(type(unwrap(subclass)), torch.Tensor)  # DTensor subclasses hit this path
+        self.assertTrue(unwrap(subclass).is_contiguous())
+        record = tensor_record(subclass)
+        expected = hashlib.sha256(torch.arange(6, dtype=torch.float32).numpy().tobytes()).hexdigest()
+        self.assertEqual(record["sha256"], expected)
+        self.assertEqual(record["shape"], [6])
+        with self.assertRaisesRegex(ValueError, "empty tensor"):
+            tensor_record(torch.empty(0))
+
     def test_complete_trainable_and_nonpersistent_bank_rosters(self):
         self.assertEqual(len(adapter_tensors(self.model)), 240)
         banks = frozen_banks(self.model)
