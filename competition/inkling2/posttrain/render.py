@@ -2,6 +2,7 @@
 
 import argparse
 from copy import deepcopy
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -36,9 +37,14 @@ def _coding_record(case: coding.CodingCase, repo_root: Path) -> Record:
         nonlocal step
         step += 1
         observation = execute(repo, name, arguments)
+        # The unittest output names the temporary repo and interpreter. Replace both so the
+        # rendered dataset is byte-deterministic and carries no generation-machine paths.
+        text = json.dumps(observation.observation, sort_keys=True).replace(str(repo), "<repo>")
+        text = text.replace(str(repo_root), "<repo_root>").replace(sys.executable, "<python>")
+        clean = json.loads(text)
         messages.append(assistant_tool_turn([call(f"t{step:02d}", name, arguments)]))
-        messages.append(tool_turn(f"t{step:02d}", observation.observation, name))
-        return observation.observation
+        messages.append(tool_turn(f"t{step:02d}", clean, name))
+        return clean
 
     if case.variant % 4 == 0:
         tool("read_file", {"path": f"src/{case.id}.py"})  # deliberate miss, recovered below
@@ -101,6 +107,8 @@ def render(stage: Path) -> dict:
                              "dev": sum(1 for r in dev if r.track == track)}
                      for track in ("coding", "tooluse", "agentic")},
         "train_sha256": digest(train), "dev_sha256": digest(dev),
+        "train_file_sha256": hashlib.sha256((stage / "train.jsonl").read_bytes()).hexdigest(),
+        "dev_file_sha256": hashlib.sha256((stage / "dev.jsonl").read_bytes()).hexdigest(),
         "split_rule": "variant 3 is dev; variants 0-2 are train; no eval or pilot prompt is reused",
         "disjointness": "normalized exact uniqueness and Jaccard <= 0.85 against all 24 coding eval and 60 pilot dev prompts",
         "scope": "synthetic oracle trajectories for SFT; no teacher API, no final split",
