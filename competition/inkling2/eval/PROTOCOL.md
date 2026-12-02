@@ -152,3 +152,26 @@ final holdout.
 
 Tool errors, turns, completion tokens and latency are secondary diagnostics, not pass criteria. An
 infrastructure failure or a partial suite writes no score.
+
+## Result 2026-12-02 — recorded after the paired run
+
+Stock: `ap-3yyqPbCtRwQOsngStmNVLV`; adapted: `ap-UJBhUflrdJmmNcp1ZYhgNZ` (merged
+`checkpoint-27`, served full-weight).
+
+| Metric | Stock | Adapted |
+|---|---|---|
+| Panel | 60/60 | 56/60 |
+| Coding suite | 9/24 | 20/24 |
+| Coding tool errors | 21 | 8 |
+| Coding completion tokens | 34,873 | 14,287 |
+| Coding episode time | 172.0 s | 74.4 s |
+
+Coding paired: 12 wins, 1 loss (`recover-syntax`), net **+11**. Every category is flat or better;
+`fix` 1→5, `feature` 1→6, `multi` 2→3, `long` 0→1, `recovery` 3→3, `abstention` 2→2. The coding
+decision rule **passes**.
+
+Panel paired: 0 wins, 4 losses (`budgeted-kit-002/003/005/009`), net **−4**. The clear-regression
+threshold (≥5 net) is not met, but the four losses are recorded. The panel is saturated at stock, so
+it can only show this regression; it cannot show improvement. Proceed to Step 4 with the trade
+documented. A lower-LR or replay run is the next mitigation if budget remains.
+
