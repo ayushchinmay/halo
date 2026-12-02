@@ -31,10 +31,10 @@ track: "ft-inkling"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Attention-LoRA post-training for coding, tool use and agentic recovery on Inkling-2-Mini"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "A rank-16 attention LoRA trained with Halo on 66 verified coding, tool-use and agentic trajectories, then folded into the packed-expert base with the streaming merge. On a held-out 24-task executable suite it raises task success from 9/24 to 20/24, cuts tool errors from 21 to 8 and completion tokens from 34,873 to 14,287. A 60-case procedural panel regresses from 60/60 to 56/60, all four losses in one constraint family."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +54,11 @@ base_commit: "2ffbfc15639dc288163214618e17a2e76d63c1fa"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "bash competition/inkling2/eval/serve_and_eval.sh <merged-checkpoint-dir>"  # ONE command that reproduces your result
+  config: "examples/sft/inkling2/inkling2-mini-posttrain.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "B200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 15     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +68,25 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "24-task coding/tool-recovery success rate"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "fraction"
+  baseline: 0.375    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.833333      # the same WITH it
+  repeats: 1     # how many times you measured each side. At least 3.
+  seed: 37
+  conditions: "temperature 0, max_tokens 1024, 10 turns, 120 s/task, official vLLM inkling-2-mini image; one greedy pass per arm"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+  - {label: "fix", baseline: 0.166667, value: 0.833333}
+  - {label: "feature", baseline: 0.166667, value: 1.0}
+  - {label: "multi-file", baseline: 0.5, value: 0.75}
+  - {label: "recovery", baseline: 0.75, value: 0.75}
+  - {label: "abstention", baseline: 1.0, value: 1.0}
+  - {label: "long", baseline: 0.0, value: 0.5}
+  - {label: "panel (regression guard)", baseline: 1.0, value: 0.933333}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -104,13 +111,13 @@ optimization:
 finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
+  recipe: "examples/sft/inkling2/inkling2-mini-posttrain.yaml"            # path of the Halo config you trained with
+  command: "python scripts/training/sft.py examples/sft/inkling2/inkling2-mini-posttrain.yaml --report_to=none"           # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  dataset_code: "competition/inkling2/posttrain/"      # path of the code that generated it
+  generated_with: []    # oracle-generated reference trajectories; no teacher model
+  eval_command: "bash competition/inkling2/eval/serve_and_eval.sh <merged-checkpoint-dir>"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "competition/inkling2/coding_eval/tasks.py"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -155,10 +162,14 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts:        # paths with logs, traces or profiles
+- "competition/inkling2/runs/20261202-stock-baseline/"
+- "competition/inkling2/runs/20261202-sft/"
+- "competition/inkling2/runs/20261202-paired/"
+agents:           # coding agents used: - {name: "Claude Code", model: "..."}
+- {name: "Hermes Agent", model: "deepseek-flash"}
+notes: "The serving image in the original plan, public.ecr.aws/whitecircle/halo:vllm-0.1.dev25249, is built on vLLM's inkling-2-small base with transformers 5.22.2 and cannot load Mini's inkling2_loop config (added in 5.24.0). The runs use vLLM's official inkling-2-mini image and pin the model revision. The eval protocol predeclares one greedy pass per arm because temperature is 0; the manifest's three-seed confirmation is still pending."           # free form: anything else the judges should know
+limitations: "One training seed and one adapted checkpoint. The 60-case panel is saturated at stock (60/60) and regresses to 56/60, all four losses in budgeted-kit. No final holdout. Local deployment parity was not run: the available local GPU has 16 GB, below the 19.6 GB merged checkpoint. The reproduce command currently assumes a hosted or Docker-served merged checkpoint."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
