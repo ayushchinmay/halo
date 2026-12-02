@@ -61,7 +61,8 @@ class TinyObserverFixture(nn.Module):
 
 def exercise(callback, model, optimizer=None, stop=2):
     state = SimpleNamespace(global_step=callback.start, max_steps=2)
-    args = SimpleNamespace(output_dir=str(callback.directory), world_size=2)
+    args = SimpleNamespace(output_dir=str(callback.directory), world_size=2, per_device_train_batch_size=1,
+                           gradient_accumulation_steps=1)
     control = SimpleNamespace(should_training_stop=False)
     callback.on_train_begin(args, state, control, model=model)
     optimizer = optimizer or torch.optim.SGD(model.parameters(), lr=0.01)
@@ -114,7 +115,8 @@ class ObserverTests(unittest.TestCase):
         self.addCleanup(self.lineage_patch.stop)
 
     def callback(self, phase="continuous", rank=0, resume_checkpoint=None, directory=None):
-        return IntegrityCallback(directory or self.root, phase, rank, 2, resume_checkpoint)
+        trainer = SimpleNamespace(train_dataset=list(range(6)))
+        return IntegrityCallback(directory or self.root, phase, rank, 2, resume_checkpoint, trainer)
 
     def add_test_rank_one_receipt(self, phase):
         source = self.root / f"{phase}-rank0.jsonl"
@@ -232,6 +234,26 @@ class ObserverTests(unittest.TestCase):
             # Start gate fails before any optimizer update when exact lineage is absent.
             callback.on_train_begin(SimpleNamespace(output_dir=str(self.root / "lineage"), world_size=2),
                                     SimpleNamespace(global_step=0, max_steps=2), SimpleNamespace(), model=self.model)
+
+    def test_no_accepted_rows_and_unrecorded_exposure_refused(self):
+        empty = IntegrityCallback(self.root / "empty", "first", 0, 2, None, SimpleNamespace(train_dataset=[]))
+        with self.assertRaisesRegex(ValueError, "accepted no training rows"):
+            empty.on_train_begin(SimpleNamespace(output_dir=str(self.root / "empty"), world_size=2,
+                                                 per_device_train_batch_size=1, gradient_accumulation_steps=1),
+                                 SimpleNamespace(global_step=0, max_steps=2), SimpleNamespace(), model=self.model)
+        # A journal without the exposure counts must not verify, even if every other event is present.
+        first = self.callback("first")
+        model = copy.deepcopy(self.model)
+        state = exercise(first, model, stop=2)
+        first.on_train_end(None, state, None, model=model)
+        self.add_test_rank_one_receipt("first")
+        rows = [json.loads(line) for line in (self.root / "first-rank0.jsonl").read_text().splitlines()]
+        for row in rows:
+            if row["event"] == "begin":
+                row["planned_exposure"] = {}
+        (self.root / "first-rank0.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        with self.assertRaisesRegex(ValueError, "No accepted row count"):
+            verify_phase(self.root, "first")
 
     def test_first_phase_stops_after_one_saved_update_and_resume_phase_verifies(self):
         first = self.callback("first")

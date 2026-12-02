@@ -261,6 +261,11 @@ def verify_phase(directory, phase):
             if row.get("global_step") != expected_step or row.get("adapter_file_sha256") != events["checkpoint"][0].get("adapter_file_sha256"):
                 raise ValueError("A repeated save at the same step produced a different checkpoint")
         begin, end = events["begin"][0], events["end"][0]
+        exposure = begin.get("planned_exposure") or {}
+        if not exposure.get("accepted_train_rows_this_rank"):
+            raise ValueError("No accepted row count recorded for this rank")
+        if not exposure.get("rows_per_optimizer_step_world"):
+            raise ValueError("No rows-per-optimizer-step count recorded")
         if not begin.get("loaded_base_revision_verified") or not end.get("observed_training_integrity_passed"):
             raise ValueError("Rank did not verify pinned loaded base or training integrity")
         if events["gradient"][0].get("global_step") != expected_step:
@@ -274,6 +279,8 @@ def verify_phase(directory, phase):
         if not events["checkpoint"][0].get("adapter_file_sha256"):
             raise ValueError("Checkpoint adapter file fingerprint absent")
         records.append({"rank": rank, "loaded_base_revision_verified": True,
+                        "accepted_train_rows_this_rank": exposure["accepted_train_rows_this_rank"],
+                        "rows_per_optimizer_step_world": exposure["rows_per_optimizer_step_world"],
                         "optimizer_step": expected_step, "adapter_file_sha256": events["checkpoint"][0]["adapter_file_sha256"],
                         "frozen_unchanged": end.get("frozen_unchanged")})
     return {"phase": phase, "ranks": records, "training_score": None,
@@ -281,13 +288,14 @@ def verify_phase(directory, phase):
 
 
 class IntegrityCallback(TrainerCallback):
-    def __init__(self, directory, phase, rank, world_size, resume_checkpoint=None):
+    def __init__(self, directory, phase, rank, world_size, resume_checkpoint=None, trainer=None):
         self.directory = Path(directory)
         self.directory.mkdir(parents=True, exist_ok=True)
         if phase not in ("first", "resume", "continuous"):
             raise ValueError(f"Unknown audit phase: {phase}")
         self.phase, self.rank, self.world_size = phase, rank, world_size
         self.resume_checkpoint = Path(resume_checkpoint) if resume_checkpoint else None
+        self.trainer = trainer
         self.start = 0 if phase in ("first", "continuous") else 1
         self.final = 1 if phase == "first" else 2
         self.steps, self.losses, self.optimizer_events, self.gradient_events, self.saves = [], {}, [], [], []
@@ -307,6 +315,7 @@ class IntegrityCallback(TrainerCallback):
                  ("num_hidden_layers", "loop_layer_index_start", "loop_layer_index_end", "loop_num_passes")}
         if tuple(loops.values()) != (24, 6, 18, 3):
             raise ValueError(f"Stock three-pass topology changed: {loops}")
+        exposure = self.planned_exposure(args)
         revisions = [getattr(level, "_commit_hash", None) for level in (config, text)]
         loaded_revision = loaded_weights_revision(model)
         self.lineage_verified = loaded_revision == REVISION
@@ -333,7 +342,24 @@ class IntegrityCallback(TrainerCallback):
                   configured_base_revision=REVISION, loaded_weights_revision=loaded_revision,
                   loaded_config_revisions=revisions, loaded_base_revision_verified=self.lineage_verified,
                   frozen_banks=self.bank_before, adapter=fingerprint(self.initial),
-                  resume_checkpoint_artifacts=self.resume_artifacts)
+                  resume_checkpoint_artifacts=self.resume_artifacts, planned_exposure=exposure)
+
+    def planned_exposure(self, args):
+        """Accepted rows this rank will read and the rows each optimizer step consumes, as the trainer holds them."""
+        dataset = getattr(self.trainer, "train_dataset", None)
+        rows = len(dataset) if dataset is not None and hasattr(dataset, "__len__") else None
+        if rows is not None and rows <= 0:
+            raise ValueError("Trainer accepted no training rows")
+        per_step = None
+        try:
+            per_step = (int(args.per_device_train_batch_size) * int(args.gradient_accumulation_steps)
+                        * int(args.world_size))
+        except (AttributeError, TypeError, ValueError):
+            pass
+        if per_step is not None and per_step <= 0:
+            raise ValueError("Optimizer step would consume no rows")
+        return {"accepted_train_rows_this_rank": rows, "rows_per_optimizer_step_world": per_step,
+                "note": "counts only; supervised token exposure needs the rendered masks and is not recorded here"}
 
     def on_optimizer_step(self, args, state, control, optimizer=None, **kwargs):
         if bool(getattr(optimizer, "step_was_skipped", False)):
@@ -416,7 +442,7 @@ def install_hook(entrypoint, directory, phase, rank, world_size):
             raise ValueError("First phase unexpectedly resolved a resume checkpoint")
         if phase == "resume" and (resume is None or Path(resume).name != "checkpoint-1"):
             raise ValueError("Resume phase requires explicit step-one checkpoint")
-        trainer.add_callback(IntegrityCallback(directory, phase, rank, world_size, resume))
+        trainer.add_callback(IntegrityCallback(directory, phase, rank, world_size, resume, trainer))
         return original(trainer, context, *args, **kwargs)
 
     entrypoint.run_trainer = audited
