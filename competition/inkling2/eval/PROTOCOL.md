@@ -1,0 +1,123 @@
+# Evaluation protocol — frozen before any model was scored
+
+Written 2026-12-02, **before** any stock or adapted model has been served. Everything here is
+precommitted: if a later change is needed, it is recorded as an amendment with its reason, not edited
+in place.
+
+## Panel
+
+| Property | Value |
+|---|---|
+| Cases | 60, all from `pilot.families.make_cases("dev")` |
+| `panel_sha256` | `0e159705e8c7069615a53e096c57e429a1db73652ca69c85506c63680dd5985f` |
+| Composition | 12 each: `combined-remainders` (math), `budgeted-kit` (constraints), `stable-priority-order` (maintenance), `reservation-recovery` (tools), `ambiguous-record` (abstention) |
+| Split provenance | Dev split only. The train split (`ticket-equations`, `review-order`, `conditional-redaction`, `catalog-fallback`, `missing-approval`) is disjoint by mechanism and is the only source of SFT data. |
+| Final holdout | **Sealed and not present in this repository.** No holdout case has been generated, stored or inspected. |
+
+The fingerprint covers id, family, prompt, spec and tool schemas. Regenerating the panel from
+`families.py` at this commit reproduces the hash or the panel is not the one being reported on.
+
+## Inference settings (frozen)
+
+| Setting | Value | Source |
+|---|---|---|
+| Temperature | 0 (greedy) | `pilot/run_panel.py` request body |
+| `max_tokens` | 1024 | `run_panel.MAX_TOKENS` |
+| Max tool calls / episode | 12 | `run_panel.MAX_CALLS`, enforced by `grade.grade` |
+| Max turns | 6 | `--max-turns` |
+| Per-episode deadline | 90 s | `--deadline` |
+| Decoding seeds | 37, 107, 271 (`prepare.DECODE_SEEDS`) | recorded, **not** varied — see below |
+| Prompting | each arm gets identical messages, tools and temperature | `run_panel` |
+
+**One pass per arm, not three.** At temperature 0 the decode seed does not change a greedy decode, so
+replicating over the three seeds would triple cost for no variation. The seeds are retained in the
+harness and three-seed replication is reserved for *confirming a positive result* on fresh tasks,
+where sampling must actually differ.
+
+## Grading
+
+`pilot/grade.py`, deterministic, no code execution. An episode succeeds only if: the final answer
+parses as a JSON object, satisfies the family's checker, the tool-state replay completed, every call
+was schema-valid, and no call was an invalid transition. Reported per episode: success, answer
+correctness, final-state correctness, call count, schema-valid calls, transition errors, redundant
+calls, timeout.
+
+The grader contract is established in `pilot/test_grader_contract.py` (12 tests): all 60 reference
+episodes grade successful, and wrong answers, omitted tool calls, schema-invalid calls, malformed
+JSON, oversized envelopes and timeouts are all rejected for the stated reason.
+
+**Known limitation, recorded before use:** `redundant_calls` is phase-scoped. A successful call
+advances the phase, so a re-issued successful call can never match its own fingerprint — it is counted
+as a transition error instead. The metric flags stuck agents, not wasteful ones. It is reported but is
+not part of the pass criterion.
+
+## Scope honesty
+
+These five families are **limited proxies**. They test single-file reasoning, constraint satisfaction,
+tool recovery and abstention with procedural prompts. Nothing here executes generated code, so the
+panel cannot support claims about coding or defensive-security capability. Such claims would need
+executable tests on generated patches in an isolated, credential-free workspace, which this protocol
+does not include.
+
+## Predeclared decision criteria
+
+Evaluated per arm against stock on the same 60 cases, paired by case id:
+
+| Criterion | Threshold |
+|---|---|
+| Improvement (continue the line of work) | ≥ 6 newly solved cases net of regressions, and a paired sign-test p < 0.10 on discordant pairs |
+| Clear regression (reject the checkpoint) | ≥ 5 net regressions, or ≥ 3 cases that stock solved and the arm fails in *all* attempts |
+| Inconclusive | anything else — recorded as inconclusive, not as a null or a win |
+| Broken evaluation | any infrastructure failure, model-ID mismatch, or partial panel → **no score is written** |
+| Stop rule | abort on exhausted budget, or on a stock score below 8/60 (panel too hard to be informative) |
+
+Latency and token counts are reported as secondary diagnostics, not as success criteria. Training loss
+and the answer-token log-probability diagnostic are supporting evidence only; neither is a score.
+
+## Cost ceilings (priced, not estimated from intuition)
+
+Rate card read from `https://modal.com/pricing` on 2026-12-02: B200 $0.002081/s, CPU $0.0000131/core/s,
+memory $0.00000222/GiB/s, volumes $0.09/GiB-month with 1 TiB included. One B200 with 8 cores and
+64 GiB is **$0.00232788/s ≈ $8.38/h**.
+
+| Step | Allocation | Ceiling | Bound |
+|---|---|---|---|
+| Stock panel (serve + 60 episodes) | 1×B200, 8 cores, 64 GiB | 2100 s | **$4.89** |
+| Full four-arm panel (stock + 3 checkpoints, one server, LoRA hot-swap) | 1×B200 | 6000 s | **$13.97** |
+| Reference SFT, 60 steps | 2×B200 (EP2, frozen banks) | 900 s | **$3.97** |
+
+The stock row and the four-arm row are **alternatives, not additive** — the four-arm session includes a
+stock pass. So:
+
+| Path | Includes | Bound |
+|---|---|---|
+| A: stock baseline only | serve + 60 episodes | **$4.89** |
+| B: full programme | 4 arms in one session + 60-step SFT | **$17.94** |
+
+Volume storage is $1.69/month gross for the 18.8 GiB checkpoint and **$0 effective** under the included
+1 TiB.
+
+## Serving contract (verified against the repo, not yet executed)
+
+Image `public.ecr.aws/whitecircle/halo:vllm-0.1.dev25249` — 9.31 GiB compressed, 63 layers, the only
+image that serves Inkling 2. Flags are the ones `docker-compose.vllm.yml` pins for this family:
+
+```
+vllm serve thinkingmachines/Inkling-2-Mini --port 8000 --tensor-parallel-size 1 \
+  --moe-backend triton --enable-prefix-caching \
+  --enable-auto-tool-choice --tool-call-parser inkling --reasoning-parser inkling \
+  --gpu-memory-utilization 0.85
+```
+
+`--tool-call-parser inkling` is the load-bearing flag: it means tool calls are parsed by the engine
+rather than by a parser written here, which is what makes the tool families' scores meaningful.
+
+Adapters for the checkpoint arms require `halo run export-engine-adapter` in the training image first,
+then `POST /v1/load_lora_adapter` with `--enable-lora --max-lora-rank 16 --lora-target-modules qkvr wo_ud`.
+Stock needs none of that.
+
+## What is still missing
+
+No model has been served, so there is **no baseline score yet**. The serving session has not been
+launched because the stock-only bound ($4.89) sits close to the remaining authorization and the
+four-arm programme ($22.83) exceeds it. The next step is approval, not code.
