@@ -59,11 +59,20 @@ Per rank, every phase verifies:
 ## Local commands (exercised, no compute)
 
 ```bash
-/opt/halo-mini-gguf-a1/env/bin/python -B -m unittest -v engineering.test_audit_halo_sft   # 12 tests
+/opt/halo-mini-gguf-a1/env/bin/python -B -m unittest -v engineering.test_audit_halo_sft   # 15 tests
 runs/halo-modal-cli-env/bin/python  -B -m unittest -v engineering.test_modal_ep2_admission # 6 tests
 runs/halo-modal-cli-env/bin/python  -B -m engineering.modal_ep2_admission                 # local plan only
 bash -n engineering/modal_ep2_inside.sh
 ```
+
+The measurement half lives in the private checkout: `competition/inkling2/pilot/run_panel.py` (15 CPU tests in `pilot/test_run_panel.py`) drives one arm over the 60 staged development requests, executes declared tools against the deterministic `Replay`, grades with `pilot.grade`, and writes rows for `pilot.paired_panel`. It has been exercised only against a synthetic loopback oracle, never a model. Once a stock or adapted endpoint exists on the approved host, the two arms are:
+
+```bash
+python -B -m pilot.run_panel --endpoint http://127.0.0.1:<port>/v1 --model <served-id> \
+  --arm stock --seed 37 --episodes runs/panel/stock-37.jsonl --rows runs/panel/stock-37-rows.json
+```
+
+Reducing a panel additionally requires the other arm at the same seed for every one of the 60 cases; `pilot.paired_panel` refuses anything partial.
 
 The observer tests use real `torch` tensors and a real `AdamW` to show that a resumed fixture matches an uninterrupted two-step run, that adapter and loss events are emitted per step, that frozen-bank mutations are caught, and that nonfinite gradients, skipped optimizer steps, zero deltas, missing lineage and wrong layer formats are refused. They do not exercise Halo, CUDA, NVLink or EP collectives.
 
@@ -86,5 +95,6 @@ python -B -m engineering.ep2_preflight --stage runs/halo-setup-20261203 \
 | All-in cost bound | Supervisor | Current rate card for B200:2 + CPU/RAM + image + storage retention; no invented figure |
 | Delegation routing | Host profile owner | Expose nonsecret `ai-research` delegation/fallback settings; stale card overrides are history, not current API configuration |
 | Capability evaluation | Evaluation owner | Development panel and stock baseline remain unrun; nothing here substitutes for them |
+| Local endpoint | Operator | No stock or adapted Mini endpoint is reachable; the panel runner cannot produce a row without one |
 
 No further literature review or GGUF diagnosis is needed to resolve this milestone.
