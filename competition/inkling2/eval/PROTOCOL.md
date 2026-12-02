@@ -121,3 +121,34 @@ Stock needs none of that.
 No model has been served, so there is **no baseline score yet**. The serving session has not been
 launched because the stock-only bound ($4.89) sits close to the remaining authorization and the
 four-arm programme ($22.83) exceeds it. The next step is approval, not code.
+
+## Amendment 2026-12-02 — executable coding suite (added before any score)
+
+**Reason.** The five family panel is a limited proxy and, as recorded above, cannot support claims
+about coding or tool use. Step 1 therefore adds a separate executable suite rather than widening the
+panel's claims.
+
+| Property | Value |
+|---|---|
+| Suite | `coding_eval/`, 24 tasks: 6 fix, 6 feature, 4 multi-file, 4 recovery, 2 abstention, 2 long |
+| Task fingerprint | `tasks.py` SHA-256 `0065cbea739a8124363542804051c810a4f5831c40fac40aeb6799326cb48767` |
+| Tools | `list_dir`, `read_file`, `write_file`, `edit_file`, `make_dir`, `delete_file`, `run_tests`, `finish` — JSON Schemas, sandboxed to the task root |
+| Grading | hidden `unittest` files are injected only after the episode and run in a copied workspace; success requires exit code 0 |
+| Visible signal | `tests/` public tests only; hidden tests are never present during the episode |
+| Inference | temperature 0, seed 37, `max_tokens` 1024, 10 turns, 120 s per task, 1500 s per suite |
+| Discrimination | `test_coding_suite.py` proves every non-abstention task fails before its reference solution and passes after it; the two abstention tasks pass only when the workspace is untouched |
+| Disjointness | no prompt, fixture, repository or hidden test is derived from `pilot.families` train or dev, and none may be used as SFT data |
+
+The suite tests executable edits, not prose. It is a development screen, like the panel, and not a
+final holdout.
+
+**Predeclared coding decision rule** (paired by task id, same seed):
+
+| Criterion | Threshold |
+|---|---|
+| Continue the line of work | adapted solves at least 5 more tasks than stock, with no category losing more than one task |
+| Clear regression | adapted solves at least 4 fewer tasks than stock |
+| Inconclusive | anything else |
+
+Tool errors, turns, completion tokens and latency are secondary diagnostics, not pass criteria. An
+infrastructure failure or a partial suite writes no score.
