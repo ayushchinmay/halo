@@ -19,7 +19,7 @@ import modal
 
 os.environ.setdefault("MODAL_IMAGE_BUILDER_VERSION", "2025.06")
 
-SERVING_IMAGE = "public.ecr.aws/whitecircle/halo:vllm-0.1.dev25249"
+SERVING_IMAGE = "vllm/vllm-openai:inkling-2-mini"
 VOLUME = "halo-mini-ep2-smoke"
 MODEL = "thinkingmachines/Inkling-2-Mini"
 REVISION = "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9"
@@ -87,15 +87,29 @@ def payload() -> dict[str, bytes]:
 
 def build_app(*, gpu_seconds: float):
     app = modal.App("halo-mini-stock-baseline")
-    image = modal.Image.from_registry(SERVING_IMAGE).entrypoint([]).env({
+    # The vLLM image has python3 but no `python`, and it lacks Modal's runtime dependencies.
+    # Modal normally mounts those at /__modal/deps, but this image's PYTHONPATH/pth handling
+    # does not expose the mount. Install the pinned client wheels into an isolated target and
+    # append it after site-packages, so vLLM's own (newer) typing_extensions still wins.
+    image = (modal.Image.from_registry(SERVING_IMAGE)
+             .run_commands(
+                 "python3 -m pip install --no-cache-dir --target /opt/modal_deps modal==1.3.1",
+                 "SITE=$(python3 -c 'import site; print(site.getsitepackages()[0])'); "
+                 "printf '/opt/modal_deps\\n' > \"$SITE/modal_runtime_deps.pth\"",
+                 "ln -sf /usr/bin/python3 /usr/local/bin/python",
+             )
+             .entrypoint([]).env({
         "HF_HOME": "/mnt/halo/hf",
         "HF_HUB_OFFLINE": "1",
         "HF_DATASETS_CACHE": "/mnt/halo/hf/datasets",
         "TMPDIR": "/mnt/halo/tmp",
         "PYTHONDONTWRITEBYTECODE": "1",
+        # Modal's runtime deps are in /opt/modal_deps via the appended .pth; the image's
+        # vLLM patch path must stay first.
+        "PYTHONPATH": "/opt/vllm_patches:/opt/nccl_compat",
         "VLLM_ENFORCE_STRICT_TOOL_CALLING": "0",
         "HF_HUB_DISABLE_TELEMETRY": "1",
-    })
+    }))
     volume = modal.Volume.from_name(VOLUME, version=2, create_if_missing=False)
 
     @app.function(image=image, gpu="B200", cpu=(8, 8), memory=(65536, 65536),
@@ -132,8 +146,9 @@ def build_app(*, gpu_seconds: float):
         server_log = run_dir / "vllm-server.log"
         log_handle = server_log.open("x")
         server = subprocess.Popen(
-            ["vllm", "serve", MODEL, "--port", "8000", "--tensor-parallel-size", "1",
-             "--quantization", "inkling2", "--moe-backend", "triton",
+            ["vllm", "serve", MODEL, "--revision", REVISION, "--port", "8000",
+             "--tensor-parallel-size", "1",
+             "--moe-backend", "triton",
              "--enable-prefix-caching", "--enable-auto-tool-choice",
              "--tool-call-parser", "inkling", "--reasoning-parser", "inkling",
              "--gpu-memory-utilization", "0.85"],
@@ -255,7 +270,12 @@ def main() -> int:
     files = payload()
     metadata = {"phase": "stock-baseline", "run_id": args.run_id,
                 "authorized_ceiling_usd": ceiling, "cost_bound": planned,
-                "image": SERVING_IMAGE, "model": MODEL, "model_revision": REVISION,
+                "image": SERVING_IMAGE,
+                "image_note": ("ECR halo:vllm-0.1.dev25249 is built from vLLM's inkling-2-small "
+                               "base (transformers 5.22.2) and rejects Mini's inkling2_loop config; "
+                               "vLLM's official inkling-2-mini image is used instead. The modelopt "
+                               "quantization is auto-detected, so --quantization inkling2 is omitted."),
+                "model": MODEL, "model_revision": REVISION,
                 "volume": VOLUME,
                 "scope": "stock model, 60-case dev panel + 24-task coding suite; no training"}
     metadata["payload_sha256"] = {name: hashlib.sha256(data).hexdigest() for name, data in files.items()}
