@@ -1,79 +1,90 @@
-# Halo EP2 launcher — preparation, not a training result
+# Halo EP2 smoke — prepared launcher and integrity observer
 
-In the private competition checkout, run the commands below from `competition/inkling2`; in the development workspace, run them from the workspace root. On a fresh checkout first create `runs/halo-modal-cli-env` with `python -m venv runs/halo-modal-cli-env`, then install `modal==1.3.1` and `PyYAML==6.0.3` with that environment's pip. Use `runs/halo-modal-cli-env/bin/python` for rendering too if no separate render environment exists. Client dependency wheels must match the client's Python version; the older hash-pinned CPU render requirements are specific to CPython 3.13. The remote Halo container retains its own Python and package stack.
+**Status: preparation only.** No Modal allocation has been made, no optimizer update has run on Halo, and no stock/adapted capability result exists. Everything below has been exercised on CPU with synthetic fixtures or validated as a static declaration; none of it is a training or inference result.
 
-## Implemented setup
+In the private competition checkout run these commands from `competition/inkling2`; in the development workspace run them from the workspace root. Create the client environment once with `python -m venv runs/halo-modal-cli-env`, then install `modal==1.3.1` and `PyYAML` into it. The remote Halo container keeps its own Python and package stack, so client versions are irrelevant there.
 
-`engineering/modal_ep2_admission.py` declares a real Modal function using the pinned Halo 1.3.0 Blackwell image. Its default invocation validates input hashes and prints a local plan without cloud access. An explicit `--launch` requires a recent, operator-reviewed redacted admission JSON and a new local receipt. Local attestation validation is **not** authenticated verification of billing and cannot itself enforce provider limits.
+## Cloud admission is currently disabled — by design
 
-- One same-node `B200:2` function; 8 CPU cores and 64 GiB RAM with request/limit pairs, 128 GiB requested ephemeral disk.
-- Function timeout 900 seconds, startup timeout 300 seconds, internal trainer timeout 600 seconds. No retries; one container maximum; no warm pool; single-use container.
-- Persistent Modal Volume v2 `halo-mini-ep2-smoke` mounted at `/mnt/halo`. The exact remote stage `/mnt/halo/smoke-ep2-a2` must not already exist. An existing attempt is never overwritten or automatically retried.
-- Only the small pinned serialization inputs and trusted in-container script are passed. No host source checkout, credential files or provider secrets are mounted. `secrets=[]`; no W&B or Hub publication. If the official model requires authentication, stop and configure an approved scoped secret rather than copying a host token.
-- Before model loading: inspect GPU identities, NVLink topology, both directions of CUDA peer access, Blackwell capability and at least 80 GiB free memory per rank. Record package versions and SFT source hash.
-- Preserve `preflight.log`, `runtime.json`, `training.log`, checkpoint files and `execution.json` on the volume. Commit outputs in a `finally` block for ordinary exits/exceptions. A hard platform termination may prevent the final commit: recover the volume and provider logs explicitly; never assume output durability from an allocation alone.
-- Record app ID locally before the remote call. `actual_cost_usd` stays null until provider accounting is observed. Exit zero is **not** training integrity acceptance.
+`engineering/modal_ep2_admission.py` builds a real lazy Modal function and prints a local plan. `--launch` now **always refuses before it reads the stage or constructs any Modal object**:
 
-The standard planner currently prints **$11.904 as a conservative compute-only planning envelope** (three times 900-second list-rate compute). This is not a provider quote or all-in bound. It excludes image/build, storage retention, network, taxes and future calls. The remote function is not a premium Sandbox; the 3x planning factor is conservative, not an assertion about its actual billed multiplier. Reconfirm pricing and include startup, idle time and ongoing storage in the reviewed all-in attempt bound. The provider must have a verified gross cap as well as the saved $0 net Spend limit. A launcher timeout does not cap continued volume storage fees. Do not launch if the account cannot enforce credit-only spending.
+```
+REFUSED before plan or Modal access: no authenticated billing verifier, grant evidence,
+saved $0 net limit, or enforceable all-in gross cap
+```
 
-## Local commands (already exercised, no compute)
+The earlier revision accepted an operator-written JSON attestation and launched from it. That is withdrawn: a file the same process can author is not evidence of the provider's saved Spend limit, and `$0` net spend cannot be enforced by this repository. Re-enabling a launch path requires a verifier that reads the account/workspace limits through an authenticated provider API, plus a provider-side cap that actually stops spend. Until then the honest state is "prepared, not launchable".
 
-From the Halo workspace:
+`build_app()` still declares the intended shape, validated offline against the installed SDK:
+
+- One same-node `B200:2` function, 8 CPU cores and 64 GiB RAM as request/limit pairs.
+- Function timeout 900 s, startup timeout 300 s, `retries=0`, one container, no warm pool, single-use container.
+- Modal Volume v2 `halo-mini-ep2-smoke` mounted at `/mnt/halo`. It is opened with `create_if_missing=False`, so a typo fails instead of silently creating an empty store.
+- `secrets=[]`: no provider credentials, no W&B, no Hub publication. If the official checkpoint turns out to need authentication, the run stops and an approved scoped secret is configured — a host token is never copied in.
+- Only three pinned inputs cross the boundary: `smoke.yaml`, `serialization-only.jsonl` and `audit_halo_sft.py`. No host checkout and no other workspace file is mounted.
+- `actual_cost_usd` stays null until provider accounting is read. A timeout bounds the container, not storage retained afterwards.
+
+`plan()` no longer prints a dollar figure. The withdrawn number was my own three-times list-rate arithmetic, not a quote, and it omitted image, storage, network and taxes; repeating it invites false confidence. Cost must be established from the provider's current rate card for the exact allocation before any spend.
+
+## Integrity observer — `audit_halo_sft.py`
+
+The observer wraps the *shipped* trainer rather than reimplementing training: it monkeypatches `halo.entrypoints.script.run_trainer` for the process, appends one `TrainerCallback`, then executes `scripts/training/sft.py` unchanged via `runpy`. It therefore trains exactly what the recipe trains.
+
+Two `torchrun --nproc_per_node=2` phases, each in a fresh process, driven by `modal_ep2_inside.sh`:
+
+1. `--phase first` — loads the pinned base, performs optimizer step 1, saves `checkpoint-1`, then sets `should_training_stop` so the phase ends at step 1.
+2. `--phase resume` — a new process rebuilt from the same base, `--resume_from_checkpoint=true`, restoring weights, per-rank optimizer shards, scheduler and RNG; performs step 2 and saves `checkpoint-2`.
+
+Per rank, every phase verifies:
+
+- The config file hash, the dataset hash and the full pinned field set (Mini `fcd43a4`, EP2, ETP 1, lazy loading, frozen quantized experts, bf16 lowp, rank 16, alpha 32, attention-only regex, two steps, seed 42, `save_only_model: false`, `allow_optimizer_warm_restart: false`).
+- Halo source version `1.3.0`, the SFT entry script hash, and `weights_read_at(model) == fcd43a4241eb71e9f56f5f4d4bb125438cc613d9` — the loaded weights, not just the YAML.
+- Stock topology: 24 hidden layers, loop span 6–18, three passes.
+- Exactly 240 trainable attention factors (24 layers × 5 projections × A/B), each rank 16, none outside attention, no duplicates, all finite.
+- All 24 physical expert layers hold both projections, NVFP4 on 0–19 and MXFP8 on 20–23, with `global_scale` present only for NVFP4; every bank tensor is non-trainable and byte-hashed.
+- Per step: nonzero finite gradients on adapters, an optimizer step that was not skipped, a finite logged loss, and a strictly positive adapter delta.
+- At each save: the checkpoint holds `trainer_state.json`, `scheduler.pt`, `optimizer_meta.pt`, both `optimizer_shard_*.pt`, both `rng_state_*.pth`; the adapter file carries exactly 240 factors whose config matches the recipe and whose bytes equal the live tensors.
+- On resume, the freshly reloaded adapter bytes equal `checkpoint-1`, and that checkpoint's own artifacts pass the same checks.
+- At the end of the phase, the frozen banks hash identically to the start.
+
+`verify_phase()` reduces both ranks' journals into one record after each process exits; a missing event, a duplicate, a mismatched step or a diverging repeated save fails the shell script under `set -e`.
+
+### What the observer does not establish
+
+- No capability, quality or Hermes tool score. The dataset is eight synthetic serialization rows; a passing run only shows the frozen-bank path trains, saves and resumes.
+- No local deployment or GGUF parity (see `REAL_GGUF_CACHE_GATE.md`).
+- No provider cost, throughput or memory figure.
+- The adapter-byte equality check assumes a training checkpoint writes adapters at live precision, as the Halo checkpoint docs state. If the trainer writes them at a different dtype the comparison fails closed; treat that as a finding to investigate, not a tolerance to relax.
+
+## Local commands (exercised, no compute)
 
 ```bash
-runs/halo-modal-cli-env/bin/python -B -m engineering.modal_ep2_admission
-runs/halo-modal-cli-env/bin/python -B -m unittest -v engineering.test_modal_ep2_admission
+/opt/halo-mini-gguf-a1/env/bin/python -B -m unittest -v engineering.test_audit_halo_sft   # 12 tests
+runs/halo-modal-cli-env/bin/python  -B -m unittest -v engineering.test_modal_ep2_admission # 6 tests
+runs/halo-modal-cli-env/bin/python  -B -m engineering.modal_ep2_admission                 # local plan only
 bash -n engineering/modal_ep2_inside.sh
 ```
 
-If preparing a fresh clone, generate the exact stage once (existing stages are refused):
+The observer tests use real `torch` tensors and a real `AdamW` to show that a resumed fixture matches an uninterrupted two-step run, that adapter and loss events are emitted per step, that frozen-bank mutations are caught, and that nonfinite gradients, skipped optimizer steps, zero deltas, missing lineage and wrong layer formats are refused. They do not exercise Halo, CUDA, NVLink or EP collectives.
+
+Regenerate the pinned stage once, into a new directory:
 
 ```bash
-python -B -m engineering.ep2_preflight --stage runs/halo-setup-20261202 --runtime-stage /mnt/halo/smoke-ep2-a2 --recipe engineering/inkling2-mini-frozen-ep2-smoke.yaml
+python -B -m engineering.ep2_preflight --stage runs/halo-setup-20261203 \
+  --runtime-stage /mnt/halo/smoke-ep2-a2 \
+  --recipe engineering/inkling2-mini-frozen-ep2-smoke.yaml
 ```
 
-Use an environment containing the pinned Modal CLI (`modal==1.3.1`) for the launcher and PyYAML for the renderer. Halo itself is the pinned container runtime, not the local Modal client environment.
-
-## Authentication and admission
-
-Supported CLI login is `modal token new --profile halo-credit-only`. For the ongoing project-local flow, set:
-
-```bash
-export MODAL_CONFIG_PATH="$PWD/runs/modal-auth/modal.toml"
-export MODAL_PROFILE=halo-credit-only
-runs/halo-modal-cli-env/bin/modal token info
-```
-
-Do not print or commit that TOML. Keep `runs/` ignored. Login completion is not launch permission.
-
-The admission JSON is intentionally **not generated with fabricated billing values**. It requires these exact fields:
-
-- Booleans, all explicitly true after actual review: `operator_approved`, `modal_identity_verified`, `b200_covered`, `saved_net_limit_verified`, `provider_gross_cap_verified`.
-- Numeric USD values: `saved_net_spend_limit_usd` must be zero; `all_in_attempt_upper_bound_usd`, `provider_gross_cap_remaining_usd`, `eligible_grant_remaining_usd` must satisfy positive attempt bound <= gross cap remaining <= eligible grant. Attempt bound must cover at least the conservative compute estimate and all excluded charges.
-- `checked_at_utc`: timezone-qualified ISO timestamp within the last hour; `grant_expires_at_utc`: after the timeout plus startup margin.
-- `evidence_paths`: nonempty list of actual locally readable redacted evidence files. Mere file existence does not establish their truth. Supervisor verifies account/workspace identity, scope and every field before admitting.
-
-Only after those conditions and explicit operator approval are verified:
-
-```bash
-runs/halo-modal-cli-env/bin/python -B -m engineering.modal_ep2_admission --launch --admission runs/approved-admission.json --receipt runs/halo-setup-20261202/execution.json
-```
-
-No such admission file exists or was approved in this setup. The live path has **not** been exercised; image startup, GPU allocation and Halo execution remain unverified.
-
-## Remaining acceptance work
-
-Two finite optimizer updates; nonzero attention-LoRA change; packed expert/scales byte equality; stock three-pass configuration and sensitive FP32 router behavior; same-base fresh adapter reload and resume; fixed-input stock/adapted predictions. The current launcher invokes shipped SFT but does not instrument all these acceptance criteria. Add the necessary integrity hooks before an acceptance run; a trainer-only feasibility attempt must be labelled accordingly. No useful reference-data pilot or paired score exists yet. The prior GGUF cache discrepancy remains a separate deployment risk and is not a setup prerequisite.
-
-## Consolidated blockers and owners
+## Owner-labelled blockers
 
 | Item | Owner | Exact next action |
 |---|---|---|
-| Modal identity | Operator + supervisor | Finish CLI token flow; supervisor checks token/profile identity without exposing tokens |
-| Billing admission | Operator | Confirm eligible grant remaining balance, expiry, B200 coverage and saved $0 net Spend limit; supply redacted evidence |
-| All-in bound | Supervisor + operator | Verify enforceable provider gross cap and current all-in charge bound including storage; reject unknowns |
-| Current delegation routing | Host profile owner + supervisor | Make ai-research nonsecret delegation/fallback/provider settings and credential-presence status visible; stale board overrides cannot establish latest API settings |
-| Integrity instrumentation | Training engineer/supervisor | Attach audited hooks to shipped trainer to capture before/after packed/scales/adapters and fresh reload/resume evidence |
-| Private milestone publication | Supervisor | Review explicit source allowlist, verify private work ref, test outgoing checkout, fast-forward and read back remote SHA |
+| Modal identity | Operator | Finish `modal token new --profile halo-credit-only`; supervisor confirms profile identity without printing tokens |
+| Billing admission | Operator | Confirm eligible grant remaining balance, expiry, B200 coverage, and that the workspace **net** Spend limit is saved at $0 |
+| Launch verifier | Supervisor | Build a read-only check against the authenticated provider API for the saved limit and gross cap; keep `--launch` refused until it exists and is tested |
+| Enforceable gross cap | Operator | Provider-side cap that stops spend, since a client-side budget cannot |
+| All-in cost bound | Supervisor | Current rate card for B200:2 + CPU/RAM + image + storage retention; no invented figure |
+| Delegation routing | Host profile owner | Expose nonsecret `ai-research` delegation/fallback settings; stale card overrides are history, not current API configuration |
+| Capability evaluation | Evaluation owner | Development panel and stock baseline remain unrun; nothing here substitutes for them |
 
-No further bibliography or GGUF diagnosis is required to resolve the immediate setup milestone.
+No further literature review or GGUF diagnosis is needed to resolve this milestone.
