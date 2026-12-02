@@ -48,9 +48,10 @@ Attempts 1–4 cost an estimated $1.28 in total (see below); the first three abo
 | prefetch (117 s CPU-only) | $0.010 |
 | attempt 3 (91 s, failed after preflight) | $0.40 |
 | attempt 4 (198 s, complete) | $0.87 |
-| **total** | **≈ $1.28** |
+| **estimate** | **≈ $1.28** |
+| **platform-reported** | **$1.4495** (6 hourly rows, workspace `ayushchinmay`, since 2026-12-01) |
 
-The workspace billing API reports usage cost only — it returned zero rows at the time of writing, so these figures are rate-card arithmetic on measured wall clock, not platform-reported cost. The authorised ceiling for the sequence was $8.02.
+The per-item figures are rate-card arithmetic on measured wall clock. The platform's own billing report is the authority for the total and came in 13% above the estimate — image unpack and volume traffic are billed outside the two containers' wall clock. Against the authorised $8.02 ceiling this is 18% consumed.
 
 ## Reproduction
 
