@@ -4,21 +4,28 @@
 
 In the private competition checkout run these commands from `competition/inkling2`; in the development workspace run them from the workspace root. Create the client environment once with `python -m venv runs/halo-modal-cli-env`, then install `modal==1.3.1` and `PyYAML` into it. The remote Halo container keeps its own Python and package stack, so client versions are irrelevant there.
 
-## Cloud admission is currently disabled — by design
+## Spend-bounded admission
 
-`engineering/modal_ep2_admission.py` builds a real lazy Modal function and prints a local plan. `--launch` now **always refuses before it reads the stage or constructs any Modal object**:
+An earlier revision accepted an operator-written JSON "admission" file and launched from it. That is withdrawn, and the reason matters: a file this program can author is not evidence of the provider's saved Spend limit. Two different things were being conflated, and they are now separate:
 
-```
-REFUSED before plan or Modal access: no authenticated billing verifier, grant evidence,
-saved $0 net limit, or enforceable all-in gross cap
-```
+- **Authorization** — a ceiling the operator states. It bounds what this program may do, so the program can enforce it.
+- **Provider state** — saved Spend limit and credit balance. Modal's SDK exposes *usage cost* only (`_workspace_billing_report`), so this repo verifies what was spent and does **not** claim to verify the limit. That check stays with the operator's dashboard.
 
-The earlier revision accepted an operator-written JSON attestation and launched from it. That is withdrawn: a file the same process can author is not evidence of the provider's saved Spend limit, and `$0` net spend cannot be enforced by this repository. Re-enabling a launch path requires a verifier that reads the account/workspace limits through an authenticated provider API, plus a provider-side cap that actually stops spend. Until then the honest state is "prepared, not launchable".
+Spending therefore requires three things, all checked before any object is created: `--authorized-ceiling-usd`, a `--receipt` path (new file only), and a computed bound that the ceiling covers. The bound is arithmetic on the published rate card, recorded in the module with its source and read date — `/pricing` on 2026-12-02: B200 \$0.002081/s, CPU \$0.0000131/core/s, memory \$0.00000222/GiB/s. Functions bill at list; only Sandboxes bill at 3×, so the earlier 3× planning factor was wrong in the conservative direction and is gone.
 
-`build_app()` still declares the intended shape, validated offline against the installed SDK:
+Planned phases, both bounded and neither retried:
+
+| Phase | Resources | Timeout | Ceiling |
+|---|---|---|---|
+| `--prefetch` | 4 cores, 16 GiB, no GPU | 900 s | \$0.0791 |
+| `--run-smoke` | `B200:2`, 8 cores, 64 GiB | 1800 s | \$7.9360 |
+
+Prefetch is separated because the checkpoint is ~20 GB of network work: downloading it on a CPU-only container and committing it to the volume turns the GPU phase into a load-and-train step that can actually finish inside its budget. Both phases commit to the same volume and neither is retried.
+
+`build_app()` declares the intended shape, validated offline against the installed SDK:
 
 - One same-node `B200:2` function, 8 CPU cores and 64 GiB RAM as request/limit pairs.
-- Function timeout 900 s, startup timeout 300 s, `retries=0`, one container, no warm pool, single-use container.
+- Function timeout 1800 s (prefetch 900 s), startup timeout 300 s, `retries=0`, one container, no warm pool, single-use container.
 - Modal Volume v2 `halo-mini-ep2-smoke` mounted at `/mnt/halo`. It is opened with `create_if_missing=False`, so a typo fails instead of silently creating an empty store.
 - `secrets=[]`: no provider credentials, no W&B, no Hub publication. If the official checkpoint turns out to need authentication, the run stops and an approved scoped secret is configured — a host token is never copied in.
 - Only three pinned inputs cross the boundary: `smoke.yaml`, `serialization-only.jsonl` and `audit_halo_sft.py`. No host checkout and no other workspace file is mounted.

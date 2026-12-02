@@ -122,12 +122,10 @@ def loaded_weights_revision(model):
 
 
 def validate_smoke_inputs(config_path, phase):
-    import yaml
-
     config_path = Path(config_path)
     if hashlib.sha256(config_path.read_bytes()).hexdigest() != CONFIG_SHA256:
         raise ValueError("EP2 config fingerprint mismatch")
-    config = yaml.safe_load(config_path.read_bytes())
+    config = _load_yaml(config_path.read_bytes())
     required = {
         "model_name_or_path": MODEL_ID,
         "model_revision": REVISION,
@@ -168,6 +166,17 @@ def validate_smoke_inputs(config_path, phase):
         raise ValueError("Smoke must retain exact optimizer-resume state")
     return {"config_sha256": CONFIG_SHA256, "dataset_sha256": DATA_SHA256,
             "model_id": MODEL_ID, "model_revision": REVISION, "phase": phase}
+
+
+def _load_yaml(raw: bytes):
+    """PyYAML may be absent in the training image; Halo pins ruamel.yaml, so fall back to it."""
+    try:
+        import yaml
+        return yaml.safe_load(raw)
+    except ImportError:
+        from io import StringIO
+        from ruamel.yaml import YAML
+        return YAML(typ="safe").load(StringIO(raw.decode("utf-8")))
 
 
 def checkpoint_adapter(checkpoint, live=None):
