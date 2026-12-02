@@ -1,0 +1,81 @@
+{
+  "scope": "prediction comparison only; no capability score",
+  "adapter_model_sha256": "9cdc1ee6e279881d58cb2fe99b082b0661f8ca578d90da821b1b8f22063b2bce",
+  "vocab_size": 200058,
+  "batches": [
+    {
+      "rank": 0,
+      "batch_sha256": "257ffef9541e4c19",
+      "max_abs_delta": 1.9440546035766602,
+      "mean_abs_delta": 0.3506664037704468,
+      "argmax_changed": false,
+      "identical": false,
+      "base_argmax": 200001,
+      "adapted_argmax": 200001
+    },
+    {
+      "rank": 0,
+      "batch_sha256": "d672972c11a98a3d",
+      "max_abs_delta": 1.048201560974121,
+      "mean_abs_delta": 0.1387321650981903,
+      "argmax_changed": false,
+      "identical": false,
+      "base_argmax": 200001,
+      "adapted_argmax": 200001
+    },
+    {
+      "rank": 0,
+      "batch_sha256": "f3d360c3929cee59",
+      "max_abs_delta": 2.6441078186035156,
+      "mean_abs_delta": 0.6387161612510681,
+      "argmax_changed": false,
+      "identical": false,
+      "base_argmax": 200001,
+      "adapted_argmax": 200001
+    },
+    {
+      "rank": 1,
+      "batch_sha256": "13c92d18c6c1348f",
+      "max_abs_delta": 0.7519283294677734,
+      "mean_abs_delta": 0.11303561925888062,
+      "argmax_changed": false,
+      "identical": false,
+      "base_argmax": 200001,
+      "adapted_argmax": 200001
+    },
+    {
+      "rank": 1,
+      "batch_sha256": "5cc5d5cf71772cfb",
+      "max_abs_delta": 0.9915428161621094,
+      "mean_abs_delta": 0.15698431432247162,
+      "argmax_changed": false,
+      "identical": false,
+      "base_argmax": 200001,
+      "adapted_argmax": 200001
+    },
+    {
+      "rank": 1,
+      "batch_sha256": "dce7fc7b41d8f296",
+      "max_abs_delta": 0.6553888320922852,
+      "mean_abs_delta": 0.08358431607484818,
+      "argmax_changed": false,
+      "identical": false,
+      "base_argmax": 200001,
+      "adapted_argmax": 200001
+    }
+  ],
+  "shared_batches": 0,
+  "rank_batch_counts": [
+    3,
+    3
+  ],
+  "any_change": true,
+  "any_argmax_changed": false,
+  "verified": true,
+  "derived_from": [
+    "runs/halo-setup-20261202/compare-5/compare-rank0.json",
+    "runs/halo-setup-20261202/compare-5/compare-rank1.json"
+  ],
+  "derived_locally": true,
+  "note": "The container wrote these records and exited 0; its own verify step failed on an argparse bug (--compare was required). Verification re-ran locally over the unmodified records with the same verify() function after the fix."
+}

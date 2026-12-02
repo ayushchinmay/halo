@@ -1,0 +1,100 @@
+{
+  "scope": "prediction comparison only; no grader, no capability score",
+  "checkpoint": "/mnt/halo/smoke-ep2-a2/continuous/checkpoint-2",
+  "adapter_model_sha256": "9cdc1ee6e279881d58cb2fe99b082b0661f8ca578d90da821b1b8f22063b2bce",
+  "global_step_at_restore": 2,
+  "batches": 3,
+  "rank": 1,
+  "results": [
+    {
+      "batch_index": 0,
+      "batch_sha256": "5cc5d5cf71772cfb6c7b0ce11062bf329c2a3e6d9e8b98c64b376928f1ade41a",
+      "adapted": {
+        "sha256": "81137ac1161505053243e5f11076879e652f2635242328c38223fbceac6ad407",
+        "vocab_size": 200058,
+        "argmax": 200001,
+        "max": 10.696208000183105,
+        "logsumexp": 10.696212768554688,
+        "scored_from_end": 2
+      },
+      "adapted_repeat_sha256": "81137ac1161505053243e5f11076879e652f2635242328c38223fbceac6ad407",
+      "base": {
+        "sha256": "d1ac18d9d039283f5287743870ae0ce1d980f8a712c4cd95fa4bab92fdb429f6",
+        "vocab_size": 200058,
+        "argmax": 200001,
+        "max": 11.13002872467041,
+        "logsumexp": 11.130033493041992,
+        "scored_from_end": 2
+      },
+      "base_repeat_sha256": "d1ac18d9d039283f5287743870ae0ce1d980f8a712c4cd95fa4bab92fdb429f6",
+      "adapted_deterministic": true,
+      "base_deterministic": true,
+      "max_abs_delta": 0.9915428161621094,
+      "mean_abs_delta": 0.15698431432247162,
+      "argmax_changed": false,
+      "base_argmax": 200001,
+      "adapted_argmax": 200001,
+      "identical": false
+    },
+    {
+      "batch_index": 1,
+      "batch_sha256": "13c92d18c6c1348f1da488454e2ebab5661fd8c327688d0822bf904e3af7c6ca",
+      "adapted": {
+        "sha256": "69fa4f3c007e0ec9420af400363e354cc480cdf11d0e941da33d00b6d54d01e5",
+        "vocab_size": 200058,
+        "argmax": 200001,
+        "max": 14.15672492980957,
+        "logsumexp": 14.15672492980957,
+        "scored_from_end": 2
+      },
+      "adapted_repeat_sha256": "69fa4f3c007e0ec9420af400363e354cc480cdf11d0e941da33d00b6d54d01e5",
+      "base": {
+        "sha256": "e67f5b835773e62e286a05dc49e7d1726d1a9b1ab9c1642948843414418aaa65",
+        "vocab_size": 200058,
+        "argmax": 200001,
+        "max": 13.666149139404297,
+        "logsumexp": 13.666149139404297,
+        "scored_from_end": 2
+      },
+      "base_repeat_sha256": "e67f5b835773e62e286a05dc49e7d1726d1a9b1ab9c1642948843414418aaa65",
+      "adapted_deterministic": true,
+      "base_deterministic": true,
+      "max_abs_delta": 0.7519283294677734,
+      "mean_abs_delta": 0.11303561925888062,
+      "argmax_changed": false,
+      "base_argmax": 200001,
+      "adapted_argmax": 200001,
+      "identical": false
+    },
+    {
+      "batch_index": 2,
+      "batch_sha256": "dce7fc7b41d8f296e75674701413f4f54a4bc6957e4adaafba01ede307cddece",
+      "adapted": {
+        "sha256": "7c687bcb88f67a30a6a9094e9bad435389bad6a234102cb97d4a033655fe3d39",
+        "vocab_size": 200058,
+        "argmax": 200001,
+        "max": 15.29489803314209,
+        "logsumexp": 15.29489803314209,
+        "scored_from_end": 2
+      },
+      "adapted_repeat_sha256": "7c687bcb88f67a30a6a9094e9bad435389bad6a234102cb97d4a033655fe3d39",
+      "base": {
+        "sha256": "7f6655f00d166eb8a6c559ecd0395481a82e8c1aee13562bb088edb605e65cc3",
+        "vocab_size": 200058,
+        "argmax": 200001,
+        "max": 15.752518653869629,
+        "logsumexp": 15.752518653869629,
+        "scored_from_end": 2
+      },
+      "base_repeat_sha256": "7f6655f00d166eb8a6c559ecd0395481a82e8c1aee13562bb088edb605e65cc3",
+      "adapted_deterministic": true,
+      "base_deterministic": true,
+      "max_abs_delta": 0.6553888320922852,
+      "mean_abs_delta": 0.08358431607484818,
+      "argmax_changed": false,
+      "base_argmax": 200001,
+      "adapted_argmax": 200001,
+      "identical": false
+    }
+  ]
+}
