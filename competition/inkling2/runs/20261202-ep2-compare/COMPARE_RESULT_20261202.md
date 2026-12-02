@@ -1,63 +1,66 @@
-# Base-versus-adapted prediction comparison — 2026-12-02
+# Base-versus-adapted prediction comparison — 2026-12-02 (corrected 2026-12-02)
 
-Does the adapter this run saved actually load onto the same base, and does it change predictions? Yes to both, on six fixed batches. **This is not a capability measurement**: no grader runs, and the training data was synthetic serialization-only material, so nothing here says the model improved.
+**Status: the six-record artifact below is superseded as an answer-quality diagnostic.** It measured a structural role token, not an answer token. The raw records are unchanged and still valid as evidence that the adapter loads and moves logits; the interpretation drawn from them in the first version of this note was wrong on three counts, listed under "Corrections".
 
-## What ran
+## What actually ran
 
-Forward-only, on the same `B200:2` EP2 allocation, with the release's frozen NVFP4/MXFP8 banks. Halo built the model and the trainer restored `checkpoint-2`; the callback read predictions and exited **before any optimizer step**. Four forwards per batch: adapted twice, base twice (with `PeftModel.disable_adapter()`), so every number below is reproducible within the run.
+Forward-only, on the same `B200:2` EP2 allocation, with the release's frozen NVFP4/MXFP8 banks. Halo built the model, the trainer restored `checkpoint-2`, the callback read predictions and left the process **before any optimizer step**.
 
 | Property | Value |
 |---|---|
 | Adapter loaded | `9cdc1ee6e279881d58cb2fe99b082b0661f8ca578d90da821b1b8f22063b2bce` — the digest `checkpoint-2` saved |
 | Restored at | global step 2 |
-| Batches compared | 6 (3 per rank; the two ranks see disjoint data-parallel shards) |
-| Logit width | 200058 (the head is wider than the tokenizer's 199998 special tokens) |
-| Scored position | 2 from the end on every batch — the model emits zero rows at its final positions |
-| Determinism | every repeated forward reproduced its own SHA-256 exactly |
+| Batches | 6 (3 per rank; ranks see disjoint data-parallel shards) |
+| Logit width | 200058 |
+| Scored position | 2 from the end on every batch |
+| Determinism | every repeated forward reproduced its own SHA-256 |
 
-## Result
-
-| Rank | Batch (sha prefix) | mean abs Δ | max abs Δ | base top-1 | adapted top-1 |
+| Rank | Batch | mean abs Δ | max abs Δ | top-1 base | top-1 adapted |
 |---|---|---|---|---|---|
-| 0 | `257ffef9541e4c19` | 0.351 | 1.944 | 200001 | 200001 |
-| 0 | `d672972c11a98a3d` | 0.139 | 1.048 | 200001 | 200001 |
-| 0 | `f3d360c3929cee59` | 0.639 | 2.644 | 200001 | 200001 |
-| 1 | `13c92d18c6c1348f` | 0.113 | 0.752 | 200001 | 200001 |
-| 1 | `5cc5d5cf71772cfb` | 0.157 | 0.992 | 200001 | 200001 |
-| 1 | `dce7fc7b41d8f296` | 0.084 | 0.655 | 200001 | 200001 |
+| 0 | `257ffef9…` | 0.351 | 1.944 | 200001 | 200001 |
+| 0 | `d672972c…` | 0.139 | 1.048 | 200001 | 200001 |
+| 0 | `f3d360c3…` | 0.639 | 2.644 | 200001 | 200001 |
+| 1 | `13c92d18…` | 0.113 | 0.752 | 200001 | 200001 |
+| 1 | `5cc5d5cf…` | 0.157 | 0.992 | 200001 | 200001 |
+| 1 | `dce7fc7b…` | 0.084 | 0.655 | 200001 | 200001 |
 
-**The adapter changes the distribution but not the decision.** Logits move by 0.08–0.64 on average and up to 2.64 at the peak, yet the argmax is the same token on all six batches.
+Token **200001 is `<|message_model|>`**, the assistant-role marker. The scored position sat at a message boundary, so the diagnostic measured how strongly the model emits a structural token — not whether it produces the right answer. What these six rows support is narrow and worth having: the saved adapter loads onto the same base, applies deterministically, and moves the logit field by 0.08–0.64 on average and up to 2.64 at the peak.
 
-That is a weaker result than it looks, and the reason matters: the model is extremely peaked here (`max` equals `logsumexp` to three decimals on every batch — essentially all mass on token 200001), so a top-1 flip would need a much larger perturbation than two optimizer steps at default LR can produce. Two steps on synthetic data were never going to move a decision. The right reading is "the adapter is live and materially changes the logit field", not "the adapter has no effect" and certainly not "the adapter is good".
+## Corrections to the first version of this note
 
-## Provenance and one honest wrinkle
+1. **"The adapter changes the distribution but not the decision."** Not supportable from these inputs. Both base and adapted were deciding between structural tokens, so the unchanged top-1 carries no information about behaviour on tasks. The only defensible claim is that the adapter changes the logit field.
+2. **"The model is extremely peaked here, so two steps had no path to a flip."** This reasoned from `max == logsumexp` on a role token to a conclusion about what two training steps could achieve. It is unsupported: `max == logsumexp` describes this one position's near-deterministic role token, and says nothing about answer positions or about training capacity. The claim is withdrawn.
+3. **`base_argmax` / `adapted_argmax` were mislabelled.** The callback named the adapter-enabled pass `base_row` and the adapter-disabled pass `plain_row`, then passed them positionally to `compare_rows(base, adapted)` — reversed. Magnitudes were symmetric so they are unaffected, and both argmax values were equal so no conclusion rested on the labels, but the artifact's labelling is wrong. `compare_rows` is now keyword-only, so this cannot recur silently.
 
-The six records were written by the container (`compare-5/compare-rank{0,1}.json`, adapter digest and per-batch hashes recorded). The in-container verification step then failed on an argument-parsing bug of mine (`--compare` was `required=True`, so `--verify` alone could not parse), so verification ran **locally** over those unmodified records with the same `verify()` function, and its output is `compare-verification-local.json` beside this file. A re-run would produce a self-contained receipt; the evidence is unchanged, but this is why the receipt for that attempt says `comparison_verified: false`.
+The zero-row defect found during this work is the one worth keeping in mind: two all-zero logit rows compare bit-identical, so a broken forward would have been reported as "the adapter changes nothing". `target_stats()` now refuses a zero row.
 
-## Defects found and fixed during this exercise (all mine, none in Halo)
+## What the corrected diagnostic measures
 
-| Defect | Symptom | Fix |
-|---|---|---|
-| `@modal.method` on a standalone function | `TypeError: unexpected keyword argument 'image'` | `@app.function` inside the App |
-| payload read from one directory | `FileNotFoundError: engineering/smoke.yaml` | code from `engineering/`, pinned inputs from the run directory |
-| no `volume.commit()` | logs vanished with the container | commit after the subprocess |
-| `should_training_stop` in `on_train_begin` | loop still entered its first step | exit from the callback before the loop |
-| hard-coded vocab 199998 | `ValueError: Unexpected vocabulary size 200058` | record the width; refuse only below 199998 |
-| scoring the final position | all-zero logits that compared "identical" | scan back for the last non-zero row, record the offset |
-| cross-rank equality of batches | failed: ranks legitimately see different shards | compare only overlapping inputs |
-| `--compare` required | `--verify` unparseable | mutually exclusive required group |
+The run trains with `train_on_completions_only`, so prompt positions are `-100` in `labels`. The corrected version selects the **first supervised answer token** from `labels` and scores the logits one position earlier — the position that actually predicts that token — reporting:
 
-The zero-row defect is the one worth remembering: two all-zero logit rows compare bit-identical, so a broken forward would have been reported as "the adapter changes nothing". `row_record()` now refuses a zero row outright.
+- the target token id and its index,
+- its log-probability under base and under adapted, and the gain,
+- whether the top-1 equals the target under each.
+
+That is a real pre/post diagnostic on the token the loss trains, though still not a capability measure: it needs a re-run to produce, and it covers only the first answer token of each batch.
+
+## Provenance
+
+The six records were written by the container (`compare-5/compare-rank{0,1}.json`). The in-container verification step then failed on an argument-parsing bug (`--compare` was `required=True`), so verification re-ran **locally** over those unmodified records with the same `verify()` function: `compare-verification-local.json`. That is why the receipt for that attempt reads `comparison_verified: false` while the data verifies true.
+
+## Defects found and fixed (all ours, none in Halo)
+
+`@modal.method` on a standalone function; payload read from the wrong directory; missing `volume.commit()`; `should_training_stop` not preventing the first step; hard-coded vocab 199998 vs 200058; scoring a zero row; wrong cross-rank equality for disjoint shards; `--compare` required breaking `--verify`; hard-coded 900/840 deadlines that ignored `--gpu-seconds`; and the reversed base/adapted arguments corrected above.
 
 ## Reproduction
 
 ```bash
-python -m engineering.modal_compare --run-compare --attempt <n> --gpu-seconds 600 \
-  --authorized-ceiling-usd 3.00 --receipt <new-receipt>.json
+python -m engineering.modal_compare --run-compare --attempt <n> \
+  --gpu-seconds 600 --startup-seconds 600 --authorized-ceiling-usd 5.30 --receipt <new>.json
 ```
+
+`--gpu-seconds` is now the function timeout and the inner subprocess deadline (minus 60 s for teardown); `--startup-seconds` prices the image-pull window separately. Volume storage is disclosed separately: 18.8 GiB at $0.09/GiB-month is $1.69/month gross, **$0 effective** under the included 1 TiB.
 
 ## What this does not show
 
-- No grader, no panel row, no stock-versus-adapted score, no claim about reasoning, math, coding or tool use.
-- No served endpoint: this is Halo's own training-side forward, not vLLM or the Hermes tool loop. The documented serving path (`export-engine-adapter` → vLLM `load_lora_adapter`) was not exercised.
-- Six batches of synthetic serialization data are not a development set.
+No grader, no panel row, no stock-versus-adapted score. No served endpoint, no Hermes tool loop, no `export-engine-adapter` → vLLM path. Six batches of synthetic serialization data are not a development set.

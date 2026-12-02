@@ -2,15 +2,17 @@
 
 Wraps the shipped trainer exactly as ``audit_halo_sft.py`` does: Halo builds the model, the trainer
 restores the adapter from a saved checkpoint, and this callback reads predictions before any
-optimizer step runs. It then sets ``should_training_stop`` so the loop performs zero steps.
+optimizer step runs, then leaves the process so the loop cannot step.
 
 Fixed inputs are the pinned dataset's first batches as the run's own collator builds them — not
 hand-written prompts, because the release is multimodal and a guessed input shape would test the
 guess rather than the model. Every batch is identified by a SHA-256 of its inputs.
 
-What this measures: whether the saved adapter loads onto the same base, whether it changes
-predictions deterministically, and by how much. What it does not measure: whether those
-predictions are good. No grader runs here.
+The diagnostic target is the **first supervised answer token**, selected from ``labels``: the run
+trains with ``train_on_completions_only``, so prompt positions are -100. An earlier revision scored a
+fixed position near the end of the batch and therefore measured a structural role token
+(200001, ``<|message_model|>``), which says nothing about answer quality. This scores the token the
+loss actually trains on and reports its log-probability under base and adapted.
 """
 
 import argparse
@@ -29,32 +31,58 @@ try:  # flat inside the container (both files sit in the stage dir), a package l
 except ImportError:
     from engineering import audit_halo_sft as audit
 
-BATCHES = 4
+BATCHES = int(os.environ.get("HALO_COMPARE_BATCHES", "4"))
+PAD_LABEL = -100
 
 
 class ComparisonComplete(Exception):
     """Raised only if the trainer would take a step; the comparison must not train."""
 
 
-def row_record(row, offset=None):
-    """Record one materialised logit row. A row of exact zeros is refused: uniform-zero logits compare
-    equal no matter what the adapter does, which would report "no effect" for a pass that computed nothing.
+def answer_target(batch):
+    """Index and id of the first supervised answer token.
+
+    ``labels`` marks prompt positions -100 (``train_on_completions_only``), so the first non-(-100)
+    position at index >= 1 is the first token the loss trains on. The logits at ``index - 1`` are the
+    ones that predict it.
+    """
+    labels = batch.get("labels")
+    if labels is None:
+        raise ValueError("Batch carries no labels; an answer target cannot be selected")
+    plain = audit.plain(labels)
+    if plain.ndim != 2 or plain.shape[0] != 1:
+        raise ValueError(f"Expected one sequence per batch, got shape {tuple(plain.shape)}")
+    positions = (plain[0] != PAD_LABEL).nonzero().flatten().tolist()
+    for index in positions:
+        if index >= 1:
+            return index, int(plain[0, index])
+    raise ValueError("No supervised token at index >= 1; there is nothing to score")
+
+
+def target_stats(row, target):
+    """Top-1 and the target token's log-probability for one materialised logit row.
+
+    A row of exact zeros is refused. Two all-zero rows compare bit-identical, so accepting one would
+    report "the adapter changes nothing" for a forward pass that computed nothing.
     """
     if float(row.abs().max()) == 0.0:
         raise ValueError("Degenerate logits: the whole row is zero")
     size = int(row.numel())
-    if size < 199998:
-        raise ValueError(f"Logit width {size} is below the release's 199998-token vocabulary")
-    record = {"sha256": hashlib.sha256(row.numpy().tobytes()).hexdigest(), "vocab_size": size,
-              "argmax": int(row.argmax()), "max": float(row.max()),
-              "logsumexp": float(torch.logsumexp(row, dim=-1))}
-    if offset is not None:
-        record["scored_from_end"] = offset
-    return record
+    if not 0 <= target < size:
+        raise ValueError(f"Target {target} is outside the {size}-token head")
+    logprobs = torch.log_softmax(row, dim=-1)
+    top1 = int(row.argmax())
+    return {"sha256": hashlib.sha256(row.numpy().tobytes()).hexdigest(), "vocab_size": size,
+            "top1": top1, "top1_is_target": top1 == target,
+            "target_logprob": float(logprobs[target])}
 
 
-def compare_rows(base, adapted):
-    """Pure comparison of two 1-D logit rows of identical length."""
+def compare_rows(*, base, adapted):
+    """Pure comparison of two 1-D logit rows of identical length.
+
+    Keyword-only on purpose: the first version of this comparison passed these positionally and
+    reversed them, which mislabelled base and adapted throughout the published artifact.
+    """
     if base.shape != adapted.shape:
         raise ValueError("Cannot compare logit rows of different shapes")
     delta = (adapted - base).abs()
@@ -75,31 +103,16 @@ def batch_fingerprint(batch):
     return digest.hexdigest()
 
 
-def scored_row(logits, max_scan=8):
-    """The last row that actually computed something, scanning back from the end.
-
-    The final positions of a batch are zero rows on this model (pads, and the last real token, which has
-    no next-token target), so a fixed index scores nothing. The chosen offset is recorded, not assumed.
-    """
-    total = int(logits.shape[1])
-    for offset in range(1, min(max_scan, total) + 1):
-        row = audit.plain(logits[0, total - offset].float()).contiguous()
-        if float(row.abs().max()) > 0.0:
-            return row, offset
-    raise ValueError(f"No non-zero logit row in the last {max_scan} positions of a {total}-token batch")
-
-
-def forward_row(model, batch):
-    """One forward through the trainer's own model object, keeping the trainer's input contract.
-
-    Scores the last real (unpadded) token: a right-padded batch would otherwise be scored at a pad
-    position, which this model emits as a row of zeros.
-    """
+def score_at(model, batch, position, target):
+    """One forward through the trainer's own model object, scoring `position` for `target`."""
     inputs = {key: value for key, value in batch.items() if key != "num_items_in_batch"}
     with torch.no_grad():
-        output = model(**inputs)
-    row, offset = scored_row(output.logits)
-    return row_record(row, offset), row
+        logits = model(**inputs).logits
+    depth = int(logits.shape[1])
+    if not 0 <= position < depth:
+        raise ValueError(f"Position {position} is outside the batch's {depth} positions")
+    row = audit.plain(logits[0, position].float()).contiguous()
+    return target_stats(row, target), row
 
 
 class CompareCallback(TrainerCallback):
@@ -134,28 +147,32 @@ class CompareCallback(TrainerCallback):
         was_training = model.training
         model.eval()
         try:
-            for index, batch in enumerate(data):
-                if index >= BATCHES:
+            for batch_index, batch in enumerate(data):
+                if batch_index >= BATCHES:
                     break
-                baseline, base_row = forward_row(model, batch)
-                baseline_again, _ = forward_row(model, batch)
+                index, target = answer_target(batch)
+                position = index - 1  # logits here predict the token at `index`
+                adapted, adapted_row = score_at(model, batch, position, target)
+                adapted_again, _ = score_at(model, batch, position, target)
                 with peft_model.disable_adapter():
-                    plain, plain_row = forward_row(model, batch)
-                    plain_again, _ = forward_row(model, batch)
+                    base, base_row = score_at(model, batch, position, target)
+                    base_again, _ = score_at(model, batch, position, target)
                 rows.append({
-                    "batch_index": index, "batch_sha256": batch_fingerprint(batch),
-                    "adapted": baseline, "adapted_repeat_sha256": baseline_again["sha256"],
-                    "base": plain, "base_repeat_sha256": plain_again["sha256"],
-                    "adapted_deterministic": baseline["sha256"] == baseline_again["sha256"],
-                    "base_deterministic": plain["sha256"] == plain_again["sha256"],
-                    **compare_rows(base_row, plain_row),
+                    "batch_index": batch_index, "batch_sha256": batch_fingerprint(batch),
+                    "target_index": index, "target_token": target,
+                    "adapted": adapted, "adapted_repeat_sha256": adapted_again["sha256"],
+                    "base": base, "base_repeat_sha256": base_again["sha256"],
+                    "adapted_deterministic": adapted["sha256"] == adapted_again["sha256"],
+                    "base_deterministic": base["sha256"] == base_again["sha256"],
+                    "target_logprob_gain": adapted["target_logprob"] - base["target_logprob"],
+                    **compare_rows(base=base_row, adapted=adapted_row),
                 })
         finally:
             if was_training:
                 model.train()
 
         record = {
-            "scope": "prediction comparison only; no grader, no capability score",
+            "scope": "answer-token prediction comparison only; no grader, no capability score",
             "checkpoint": str(self.checkpoint),
             "adapter_model_sha256": digest,
             "global_step_at_restore": int(state.global_step),
@@ -192,7 +209,7 @@ def install_hook(entrypoint, directory, checkpoint, expected_adapter_sha256, ran
 
 
 def verify(directory):
-    """Join both ranks: the adapter must move predictions identically on each, or this proves nothing."""
+    """Join both ranks over the answer-token diagnostic for the same adapter."""
     records = []
     for rank in (0, 1):
         path = Path(directory) / f"compare-rank{rank}.json"
@@ -200,8 +217,8 @@ def verify(directory):
             raise ValueError(f"Missing comparison record for rank {rank}")
         records.append(json.loads(path.read_text()))
     first, second = records
-    widths = {row["adapted"]["vocab_size"] for record in records for row in record["results"]} | \
-             {row["base"]["vocab_size"] for record in records for row in record["results"]}
+    widths = {row[side]["vocab_size"] for record in records
+              for row in record["results"] for side in ("base", "adapted")}
     if len(widths) != 1:
         raise ValueError(f"Ranks or passes disagree on the logit width: {sorted(widths)}")
     if first["adapter_model_sha256"] != second["adapter_model_sha256"]:
@@ -224,17 +241,26 @@ def verify(directory):
     for rank, rows in enumerate(by_rank):
         for key, row in sorted(rows.items()):
             summary.append({
-                "rank": rank, "batch_sha256": key[:16], "max_abs_delta": row["max_abs_delta"],
-                "mean_abs_delta": row["mean_abs_delta"], "argmax_changed": row["argmax_changed"],
-                "identical": row["identical"], "base_argmax": row["base_argmax"],
-                "adapted_argmax": row["adapted_argmax"],
+                "rank": rank, "batch_sha256": key[:16],
+                "target_index": row["target_index"], "target_token": row["target_token"],
+                "base_target_logprob": row["base"]["target_logprob"],
+                "adapted_target_logprob": row["adapted"]["target_logprob"],
+                "target_logprob_gain": row["target_logprob_gain"],
+                "base_top1_is_target": row["base"]["top1_is_target"],
+                "adapted_top1_is_target": row["adapted"]["top1_is_target"],
+                "max_abs_delta": row["max_abs_delta"], "mean_abs_delta": row["mean_abs_delta"],
+                "identical": row["identical"],
             })
-    return {"scope": "prediction comparison only; no capability score",
+    gains = [row["target_logprob_gain"] for row in summary]
+    improved = sum(1 for gain in gains if gain > 0)
+    return {"scope": "answer-token prediction diagnostic only; no capability score",
             "adapter_model_sha256": first["adapter_model_sha256"], "vocab_size": sorted(widths)[0],
             "batches": summary, "shared_batches": len(shared),
             "rank_batch_counts": [len(rows) for rows in by_rank],
+            "mean_target_logprob_gain": sum(gains) / len(gains),
+            "batches_improved": improved, "batches_total": len(gains),
             "any_change": any(not row["identical"] for row in summary),
-            "any_argmax_changed": any(row["argmax_changed"] for row in summary),
+            "distinct_targets": sorted({row["target_token"] for row in summary}),
             "verified": True}
 
 

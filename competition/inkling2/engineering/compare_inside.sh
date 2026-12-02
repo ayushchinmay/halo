@@ -19,7 +19,9 @@ mkdir -m 700 "$audit"
 command -v nvidia-smi >/dev/null && command -v torchrun >/dev/null
 nvidia-smi --query-gpu=index,name,memory.free --format=csv
 # The comparison restores checkpoint-2 and stops before any optimizer step; it must never train.
-timeout --kill-after=10s 600s torchrun --standalone --nproc_per_node=2 "$stage/compare_halo.py" --compare \
+# The launcher derives this from --gpu-seconds; a hard-coded value here would outlive the function timeout.
+: "${HALO_TORCHRUN_TIMEOUT:?launcher must set HALO_TORCHRUN_TIMEOUT}"
+timeout --kill-after=10s "${HALO_TORCHRUN_TIMEOUT}s" torchrun --standalone --nproc_per_node=2 "$stage/compare_halo.py" --compare \
   --audit-dir "$audit" --checkpoint "$checkpoint" \
   --expect-adapter-sha256 "$HALO_EXPECT_ADAPTER_SHA" -- \
   "$stage/smoke.yaml" --resume_from_checkpoint=true \
