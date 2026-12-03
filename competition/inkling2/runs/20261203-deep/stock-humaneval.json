@@ -1,28 +1,28 @@
 {
   "benchmark": "humaneval_plus",
-  "loop_or_cutoff_rate_pct": 59.76,
-  "mean_completion_tokens": 671.3,
+  "loop_or_cutoff_rate_pct": 34.76,
+  "mean_completion_tokens": 414.9,
   "rows": [
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmp88ilf04d/solution.py\", line 110\n    import numpy as np\nIndentationError: expected an indented block after 'if' statement on line 106\n",
-      "elapsed_seconds": 4.967,
-      "finish_reason": "length",
-      "passed": false,
+      "completion_tokens": 78,
+      "detail": "",
+      "elapsed_seconds": 0.641,
+      "finish_reason": "stop",
+      "passed": true,
       "task_id": "HumanEval/0"
     },
     {
       "completion_tokens": 131,
       "detail": "",
-      "elapsed_seconds": 0.821,
+      "elapsed_seconds": 0.787,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/1"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpm81ibufn/solution.py\", line 123\n    def truncate_number\n                       ^\nSyntaxError: expected '('\n",
-      "elapsed_seconds": 4.901,
+      "detail": "  File \"/mnt/halo/tmp/tmpw1xkoh81/solution.py\", line 123\n    def truncate_number\n                       ^\nSyntaxError: expected '('\n",
+      "elapsed_seconds": 4.831,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/2"
@@ -30,7 +30,7 @@
     {
       "completion_tokens": 1024,
       "detail": "",
-      "elapsed_seconds": 4.993,
+      "elapsed_seconds": 4.949,
       "finish_reason": "length",
       "passed": true,
       "task_id": "HumanEval/3"
@@ -38,207 +38,207 @@
     {
       "completion_tokens": 54,
       "detail": "",
-      "elapsed_seconds": 0.477,
+      "elapsed_seconds": 0.498,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/4"
     },
     {
-      "completion_tokens": 770,
+      "completion_tokens": 128,
       "detail": "",
-      "elapsed_seconds": 3.727,
+      "elapsed_seconds": 0.726,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/5"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpyx0q2v0v/solution.py\", line 62\n    assert parse_nested_parens('(()()) ((())) () ((())()()) ((())) ((())) ((())) ((())) ((())) ((())) ((()))') == [2, 3, 1, 3\n                                                                                                                  ^\nSyntaxError: '[' was never closed\n",
-      "elapsed_seconds": 4.852,
-      "finish_reason": "length",
+      "completion_tokens": 28,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp0ij1tyqm/solution.py\", line 47, in <module>\n    check(parse_nested_parens)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp0ij1tyqm/solution.py\", line 45, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmp0ij1tyqm/solution.py\", line 12, in parse_nested_parens\n    return [max_paren_depth(paren_group) for paren_group in paren_string.split()]\n            ^^^^^^^^^^^^^^^\nNameError: name 'max_paren_depth' is not defined\n",
+      "elapsed_seconds": 0.277,
+      "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/6"
     },
     {
       "completion_tokens": 1024,
       "detail": "",
-      "elapsed_seconds": 4.939,
+      "elapsed_seconds": 4.889,
       "finish_reason": "length",
       "passed": true,
       "task_id": "HumanEval/7"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmp8pxsmk5r/solution.py\", line 40\n    assert sum_product([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) == (210, 243290200\n                                                                                                   ^\nSyntaxError: '(' was never closed\n",
-      "elapsed_seconds": 5.098,
-      "finish_reason": "length",
+      "completion_tokens": 113,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmphf8g5voh/solution.py\", line 55, in <module>\n    check(sum_product)\n    ~~~~~^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmphf8g5voh/solution.py\", line 53, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmphf8g5voh/solution.py\", line 14, in sum_product\n    assert len(numbers) > 0, \"invalid inputs\" # $_CONTRACT_$\n           ^^^^^^^^^^^^^^^^\nAssertionError: invalid inputs\n",
+      "elapsed_seconds": 0.69,
+      "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/8"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmp_rxyw72m/solution.py\", line 87\n    result.append(current_sum / (i + \n                                ^\nSyntaxError: '(' was never closed\n",
-      "elapsed_seconds": 4.855,
-      "finish_reason": "length",
+      "completion_tokens": 128,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp05ann6fl/solution.py\", line 54, in <module>\n    check(rolling_max)\n    ~~~~~^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp05ann6fl/solution.py\", line 52, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmp05ann6fl/solution.py\", line 12, in rolling_max\n    assert len(numbers) > 0, \"invalid inputs\" # $_CONTRACT_$\n           ^^^^^^^^^^^^^^^^\nAssertionError: invalid inputs\n",
+      "elapsed_seconds": 0.808,
+      "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/9"
     },
     {
       "completion_tokens": 65,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp1ur94ha_/solution.py\", line 59, in <module>\n    check(make_palindrome)\n    ~~~~~^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp1ur94ha_/solution.py\", line 57, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp1ur94ha_/solution.py\", line 50, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 0.462,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpd04ikzoe/solution.py\", line 59, in <module>\n    check(make_palindrome)\n    ~~~~~^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpd04ikzoe/solution.py\", line 57, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpd04ikzoe/solution.py\", line 50, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.482,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/10"
     },
     {
-      "completion_tokens": 1024,
+      "completion_tokens": 152,
       "detail": "",
-      "elapsed_seconds": 4.914,
-      "finish_reason": "length",
+      "elapsed_seconds": 0.824,
+      "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/11"
     },
     {
       "completion_tokens": 1024,
       "detail": "",
-      "elapsed_seconds": 4.931,
+      "elapsed_seconds": 4.921,
       "finish_reason": "length",
       "passed": true,
       "task_id": "HumanEval/12"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmps4zgyfu5/solution.py\", line 74\n    assert\n          ^\nSyntaxError: invalid syntax\n",
-      "elapsed_seconds": 4.858,
-      "finish_reason": "length",
-      "passed": false,
+      "completion_tokens": 94,
+      "detail": "",
+      "elapsed_seconds": 0.568,
+      "finish_reason": "stop",
+      "passed": true,
       "task_id": "HumanEval/13"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpkw73vkny/solution.py\", line 90\n    return [string[i] for i\n           ^\nSyntaxError: '[' was never closed\n",
-      "elapsed_seconds": 4.862,
-      "finish_reason": "length",
-      "passed": false,
+      "completion_tokens": 27,
+      "detail": "",
+      "elapsed_seconds": 0.267,
+      "finish_reason": "stop",
+      "passed": true,
       "task_id": "HumanEval/14"
     },
     {
-      "completion_tokens": 1024,
+      "completion_tokens": 52,
       "detail": "",
-      "elapsed_seconds": 8.676,
-      "finish_reason": "length",
+      "elapsed_seconds": 4.224,
+      "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/15"
     },
     {
       "completion_tokens": 1024,
       "detail": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^\nSyntaxError: invalid character '\u00a3' (U+00A3)\n",
-      "elapsed_seconds": 4.866,
+      "elapsed_seconds": 4.822,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/16"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpl6i4gbml/solution.py\", line 99\n    \"\"\" Input to this function is a string representing musical notes in a special ASCII format.\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 134)\n",
-      "elapsed_seconds": 4.854,
-      "finish_reason": "length",
+      "completion_tokens": 18,
+      "detail": "le \"/usr/local/lib/python3.14/dist-packages/numpy/testing/_private/utils.py\", line 889, in assert_array_compare\n    val = comparison(x, y)\n  File \"/usr/local/lib/python3.14/dist-packages/numpy/testing/_private/utils.py\", line 1763, in compare\n    return np._core.numeric.isclose(x, y, rtol=rtol, atol=atol,\n           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                   equal_nan=equal_nan)\n                                   ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.14/dist-packages/numpy/_core/numeric.py\", line 2511, in isclose\n    result |= isnan(x) & isnan(y)\n              ~~~~~^^^\nTypeError: ufunc 'isnan' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''\n",
+      "elapsed_seconds": 0.264,
+      "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/17"
     },
     {
-      "completion_tokens": 148,
+      "completion_tokens": 58,
       "detail": "",
-      "elapsed_seconds": 0.83,
+      "elapsed_seconds": 0.406,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/18"
     },
     {
-      "completion_tokens": 179,
+      "completion_tokens": 157,
       "detail": "",
-      "elapsed_seconds": 0.966,
+      "elapsed_seconds": 0.848,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/19"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpg7rd9sah/solution.py\", line 86\n    closest_pair = (numbers\n                   ^\nSyntaxError: '(' was never closed\n",
-      "elapsed_seconds": 4.859,
-      "finish_reason": "length",
-      "passed": false,
+      "completion_tokens": 167,
+      "detail": "",
+      "elapsed_seconds": 0.958,
+      "finish_reason": "stop",
+      "passed": true,
       "task_id": "HumanEval/20"
     },
     {
       "completion_tokens": 95,
       "detail": "",
-      "elapsed_seconds": 0.714,
+      "elapsed_seconds": 0.712,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/21"
     },
     {
       "completion_tokens": 1024,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpgnty_pbk/solution.py\", line 98, in <module>\n    check(filter_integers)\n    ~~~~~^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpgnty_pbk/solution.py\", line 96, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpgnty_pbk/solution.py\", line 89, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 4.967,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpgsr411ji/solution.py\", line 98, in <module>\n    check(filter_integers)\n    ~~~~~^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpgsr411ji/solution.py\", line 96, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpgsr411ji/solution.py\", line 89, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 4.937,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/22"
     },
     {
-      "completion_tokens": 231,
+      "completion_tokens": 36,
       "detail": "",
-      "elapsed_seconds": 1.843,
+      "elapsed_seconds": 0.811,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/23"
     },
     {
-      "completion_tokens": 1024,
+      "completion_tokens": 41,
       "detail": "",
-      "elapsed_seconds": 5.328,
-      "finish_reason": "length",
+      "elapsed_seconds": 0.686,
+      "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/24"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpvpqqebbc/solution.py\", line 73\n    assert factorize(180) == [2, 2, 3, 3\n                             ^\nSyntaxError: '[' was never closed\n",
-      "elapsed_seconds": 4.841,
-      "finish_reason": "length",
+      "completion_tokens": 62,
+      "detail": "timeout",
+      "elapsed_seconds": 10.315,
+      "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/25"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpskg8mnyi/solution.py\", line 105\n    \"\"\" From a list of integers, remove all elements that occur more than once.\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 141)\n",
-      "elapsed_seconds": 4.904,
-      "finish_reason": "length",
+      "completion_tokens": 12,
+      "detail": "le \"/usr/local/lib/python3.14/dist-packages/numpy/testing/_private/utils.py\", line 889, in assert_array_compare\n    val = comparison(x, y)\n  File \"/usr/local/lib/python3.14/dist-packages/numpy/testing/_private/utils.py\", line 1763, in compare\n    return np._core.numeric.isclose(x, y, rtol=rtol, atol=atol,\n           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                   equal_nan=equal_nan)\n                                   ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.14/dist-packages/numpy/_core/numeric.py\", line 2511, in isclose\n    result |= isnan(x) & isnan(y)\n              ~~~~~^^^\nTypeError: ufunc 'isnan' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''\n",
+      "elapsed_seconds": 0.274,
+      "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/26"
     },
     {
       "completion_tokens": 51,
       "detail": "",
-      "elapsed_seconds": 0.393,
+      "elapsed_seconds": 0.398,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/27"
     },
     {
-      "completion_tokens": 1024,
+      "completion_tokens": 11,
       "detail": "",
-      "elapsed_seconds": 4.939,
-      "finish_reason": "length",
+      "elapsed_seconds": 0.223,
+      "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/28"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmp1iqalj49/solution.py\", line 69\n    \"\"\" Filter an input list of strings only for ones that start with a given prefix.\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 106)\n",
-      "elapsed_seconds": 4.919,
+      "detail": "  File \"/mnt/halo/tmp/tmpm4ey29tf/solution.py\", line 69\n    \"\"\" Filter an input list of strings only for ones that start with a given prefix.\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 106)\n",
+      "elapsed_seconds": 4.908,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/29"
@@ -246,271 +246,271 @@
     {
       "completion_tokens": 1024,
       "detail": "",
-      "elapsed_seconds": 4.947,
+      "elapsed_seconds": 4.925,
       "finish_reason": "length",
       "passed": true,
       "task_id": "HumanEval/30"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmp_e121sty/solution.py\", line 139\n    \"\"\"Return the product of prime factors of a given number.\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 183)\n",
-      "elapsed_seconds": 4.846,
-      "finish_reason": "length",
-      "passed": false,
+      "completion_tokens": 57,
+      "detail": "",
+      "elapsed_seconds": 0.391,
+      "finish_reason": "stop",
+      "passed": true,
       "task_id": "HumanEval/31"
     },
     {
-      "completion_tokens": 722,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpyyfgqqn7/solution.py\", line 92, in <module>\n    check(find_zero)\n    ~~~~~^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpyyfgqqn7/solution.py\", line 90, in check\n    assert _poly(*candidate(*inp), inp) <= 0.0001\n           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Value after * must be an iterable, not float\n",
-      "elapsed_seconds": 3.477,
+      "completion_tokens": 43,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpz1taohpn/solution.py\", line 46, in <module>\n    check(find_zero)\n    ~~~~~^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpz1taohpn/solution.py\", line 44, in check\n    assert _poly(*candidate(*inp), inp) <= 0.0001\n                  ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmpz1taohpn/solution.py\", line 26, in find_zero\n    return find_zero_helper(xs, -100, 100)\n           ^^^^^^^^^^^^^^^^\nNameError: name 'find_zero_helper' is not defined\n",
+      "elapsed_seconds": 0.302,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/32"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpkxd5d1gu/solution.py\", line 30\n    assert sort_third([1, 2, 3, 4, 5, 6, 7, 8, 9, 10\n                      ^\nSyntaxError: '[' was never closed\n",
-      "elapsed_seconds": 4.845,
-      "finish_reason": "length",
+      "completion_tokens": 130,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpte97lybx/solution.py\", line 53, in <module>\n    check(sort_third)\n    ~~~~~^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpte97lybx/solution.py\", line 51, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmpte97lybx/solution.py\", line 13, in sort_third\n    assert all(isinstance(x, int) for x in l), \"invalid inputs\" # $_CONTRACT_$\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: invalid inputs\n",
+      "elapsed_seconds": 0.817,
+      "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/33"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpacgf0dj1/solution.py\", line 80\n    return sorted(\n                 ^\nSyntaxError: '(' was never closed\n",
-      "elapsed_seconds": 4.862,
+      "detail": "  File \"/mnt/halo/tmp/tmp2xdn95_z/solution.py\", line 80\n    return sorted(\n                 ^\nSyntaxError: '(' was never closed\n",
+      "elapsed_seconds": 4.852,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/34"
     },
     {
-      "completion_tokens": 1024,
+      "completion_tokens": 43,
       "detail": "",
-      "elapsed_seconds": 4.938,
-      "finish_reason": "length",
+      "elapsed_seconds": 0.374,
+      "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/35"
     },
     {
-      "completion_tokens": 128,
+      "completion_tokens": 84,
       "detail": "",
-      "elapsed_seconds": 1.182,
+      "elapsed_seconds": 0.928,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/36"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmp_prbb4z6/solution.py\", line 89\n    \"\"\"This function takes a list l and returns a list l' such that\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 124)\n",
-      "elapsed_seconds": 4.852,
-      "finish_reason": "length",
-      "passed": false,
+      "completion_tokens": 86,
+      "detail": "",
+      "elapsed_seconds": 0.571,
+      "finish_reason": "stop",
+      "passed": true,
       "task_id": "HumanEval/37"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpqs3dflp6/solution.py\", line 103\n    return \"\".join([chr(219 - ord(c)) if c.isalpha() else c\n                   ^\nSyntaxError: '[' was never closed\n",
-      "elapsed_seconds": 4.861,
-      "finish_reason": "length",
-      "passed": false,
+      "completion_tokens": 126,
+      "detail": "",
+      "elapsed_seconds": 0.798,
+      "finish_reason": "stop",
+      "passed": true,
       "task_id": "HumanEval/38"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpcy0rft11/solution.py\", line 145, in <module>\n    check(prime_fib)\n    ~~~~~^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpcy0rft11/solution.py\", line 143, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmpcy0rft11/solution.py\", line 17, in prime_fib\n    assert isinstance(n) == int and n > 0, \"invalid inputs\" # $_CONTRACT_$\n           ~~~~~~~~~~^^^\nTypeError: isinstance expected 2 arguments, got 1\n",
-      "elapsed_seconds": 4.908,
-      "finish_reason": "length",
+      "completion_tokens": 109,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmps0tulmc1/solution.py\", line 58, in <module>\n    check(prime_fib)\n    ~~~~~^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmps0tulmc1/solution.py\", line 56, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmps0tulmc1/solution.py\", line 17, in prime_fib\n    assert isinstance(n) == int and n > 0, \"invalid inputs\" # $_CONTRACT_$\n           ~~~~~~~~~~^^^\nTypeError: isinstance expected 2 arguments, got 1\n",
+      "elapsed_seconds": 0.643,
+      "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/39"
     },
     {
-      "completion_tokens": 323,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp4p20xqb3/solution.py\", line 39, in <module>\n    test_triples_sum_to_zero()\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/mnt/halo/tmp/tmp4p20xqb3/solution.py\", line 36, in test_triples_sum_to_zero\n    assert triples_sum_to_zero([1]) == False\n           ~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/mnt/halo/tmp/tmp4p20xqb3/solution.py\", line 22, in triples_sum_to_zero\n    assert len(l) >= 3, \"invalid inputs\" # $_CONTRACT_$\n           ^^^^^^^^^^^\nAssertionError: invalid inputs\n",
-      "elapsed_seconds": 1.634,
+      "completion_tokens": 154,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpk_7wmlb4/solution.py\", line 63, in <module>\n    check(triples_sum_to_zero)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpk_7wmlb4/solution.py\", line 61, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmpk_7wmlb4/solution.py\", line 22, in triples_sum_to_zero\n    assert len(l) >= 3, \"invalid inputs\" # $_CONTRACT_$\n           ^^^^^^^^^^^\nAssertionError: invalid inputs\n",
+      "elapsed_seconds": 0.889,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/40"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmptss2w8cj/solution.py\", line 94\n    \"\"\"\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 135)\n",
-      "elapsed_seconds": 4.861,
-      "finish_reason": "length",
-      "passed": false,
+      "completion_tokens": 8,
+      "detail": "",
+      "elapsed_seconds": 0.157,
+      "finish_reason": "stop",
+      "passed": true,
       "task_id": "HumanEval/41"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpf2o53gbe/solution.py\", line 81\n    \"\"\"Return list with elements incremented by 1.\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 119)\n",
-      "elapsed_seconds": 4.85,
-      "finish_reason": "length",
-      "passed": false,
+      "completion_tokens": 25,
+      "detail": "",
+      "elapsed_seconds": 0.29,
+      "finish_reason": "stop",
+      "passed": true,
       "task_id": "HumanEval/42"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpu0f6weqo/solution.py\", line 96\n    \"\"\"\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 140)\n",
-      "elapsed_seconds": 4.85,
-      "finish_reason": "length",
-      "passed": false,
+      "completion_tokens": 69,
+      "detail": "",
+      "elapsed_seconds": 0.478,
+      "finish_reason": "stop",
+      "passed": true,
       "task_id": "HumanEval/43"
     },
     {
-      "completion_tokens": 850,
-      "detail": "  File \"/mnt/halo/tmp/tmp4_5i6ath/solution.py\", line 87\n    ```\n    ^\nSyntaxError: invalid syntax\n",
-      "elapsed_seconds": 4.062,
+      "completion_tokens": 153,
+      "detail": "",
+      "elapsed_seconds": 0.833,
       "finish_reason": "stop",
-      "passed": false,
+      "passed": true,
       "task_id": "HumanEval/44"
     },
     {
-      "completion_tokens": 1024,
+      "completion_tokens": 11,
       "detail": "",
-      "elapsed_seconds": 4.91,
-      "finish_reason": "length",
+      "elapsed_seconds": 0.186,
+      "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/45"
     },
     {
       "completion_tokens": 192,
       "detail": "",
-      "elapsed_seconds": 1.027,
+      "elapsed_seconds": 1.012,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/46"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpzfij049n/solution.py\", line 86\n    else\n        ^\nSyntaxError: expected ':'\n",
-      "elapsed_seconds": 4.853,
+      "detail": "  File \"/mnt/halo/tmp/tmpbdsasjh7/solution.py\", line 86\n    else\n        ^\nSyntaxError: expected ':'\n",
+      "elapsed_seconds": 4.831,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/47"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmp204nl2co/solution.py\", line 138\n    import numpy as np\n    ^^^^^^\nIndentationError: expected an indented block after function definition on line 134\n",
-      "elapsed_seconds": 4.861,
-      "finish_reason": "length",
+      "completion_tokens": 21,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpf276hjes/solution.py\", line 51, in <module>\n    check(is_palindrome)\n    ~~~~~^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpf276hjes/solution.py\", line 49, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpf276hjes/solution.py\", line 42, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.228,
+      "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/48"
     },
     {
-      "completion_tokens": 1024,
+      "completion_tokens": 13,
       "detail": "",
-      "elapsed_seconds": 4.93,
-      "finish_reason": "length",
+      "elapsed_seconds": 0.191,
+      "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/49"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmp10i8hwlg/solution.py\", line 101\n    def encode_base16(s\n                     ^\nSyntaxError: '(' was never closed\n",
-      "elapsed_seconds": 4.866,
-      "finish_reason": "length",
-      "passed": false,
+      "completion_tokens": 47,
+      "detail": "",
+      "elapsed_seconds": 0.375,
+      "finish_reason": "stop",
+      "passed": true,
       "task_id": "HumanEval/50"
     },
     {
-      "completion_tokens": 68,
+      "completion_tokens": 48,
       "detail": "",
-      "elapsed_seconds": 0.468,
+      "elapsed_seconds": 0.368,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/51"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpyndmabrq/solution.py\", line 126\n    \"\"\"Return the maximum element in the list.\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 164)\n",
-      "elapsed_seconds": 4.853,
-      "finish_reason": "length",
-      "passed": false,
+      "completion_tokens": 26,
+      "detail": "",
+      "elapsed_seconds": 0.248,
+      "finish_reason": "stop",
+      "passed": true,
       "task_id": "HumanEval/52"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpr_mgyvjo/solution.py\", line 157\n    \"\"\"Find the maximum value in a list\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 194)\n",
-      "elapsed_seconds": 4.849,
-      "finish_reason": "length",
-      "passed": false,
+      "completion_tokens": 8,
+      "detail": "",
+      "elapsed_seconds": 0.166,
+      "finish_reason": "stop",
+      "passed": true,
       "task_id": "HumanEval/53"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmp01cfo4ne/solution.py\", line 137\n    \"\"\"\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 179)\n",
-      "elapsed_seconds": 4.899,
-      "finish_reason": "length",
+      "completion_tokens": 46,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpl_u4smkv/solution.py\", line 56, in <module>\n    check(same_chars)\n    ~~~~~^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpl_u4smkv/solution.py\", line 54, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpl_u4smkv/solution.py\", line 47, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.365,
+      "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/54"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpuf6v4jhr/solution.py\", line 161\n    return n % 2 == \n                    ^\nSyntaxError: invalid syntax\n",
-      "elapsed_seconds": 4.95,
-      "finish_reason": "length",
+      "completion_tokens": 58,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmplq913hs7/solution.py\", line 52, in <module>\n    check(fib)\n    ~~~~~^^^^^\n  File \"/mnt/halo/tmp/tmplq913hs7/solution.py\", line 50, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmplq913hs7/solution.py\", line 43, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.391,
+      "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/55"
     },
     {
-      "completion_tokens": 158,
+      "completion_tokens": 78,
       "detail": "",
-      "elapsed_seconds": 0.896,
+      "elapsed_seconds": 0.52,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/56"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpqhs6fz04/solution.py\", line 44\n    assert monotonic([16, 15, 14, 13, 12, 11, 10\n                     ^\nSyntaxError: '[' was never closed\n",
-      "elapsed_seconds": 4.85,
-      "finish_reason": "length",
+      "completion_tokens": 143,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpmlpb_py5/solution.py\", line 51, in <module>\n    check(monotonic)\n    ~~~~~^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpmlpb_py5/solution.py\", line 49, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmpmlpb_py5/solution.py\", line 14, in monotonic\n    assert len(l) > 0, \"invalid inputs\" # $_CONTRACT_$\n           ^^^^^^^^^^\nAssertionError: invalid inputs\n",
+      "elapsed_seconds": 0.827,
+      "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/57"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpa22u2i8p/solution.py\", line 69\n    \"\"\"Return sorted unique common elements for two lists.\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 104)\n",
-      "elapsed_seconds": 4.904,
+      "detail": "  File \"/mnt/halo/tmp/tmp6jwukp3a/solution.py\", line 69\n    \"\"\"Return sorted unique common elements for two lists.\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 104)\n",
+      "elapsed_seconds": 4.84,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/58"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpa2kqjbdg/solution.py\", line 40\n    assert n % 643 == 0 or n % 647 == 0 or n % 653 == 0 or n % 659 ==\n                                                                     ^\nSyntaxError: invalid syntax\n",
-      "elapsed_seconds": 4.879,
+      "detail": "  File \"/mnt/halo/tmp/tmp604k0kd9/solution.py\", line 40\n    assert n % 643 == 0 or n % 647 == 0 or n % 653 == 0 or n % 659 ==\n                                                                     ^\nSyntaxError: invalid syntax\n",
+      "elapsed_seconds": 4.82,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/59"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpwxa41d5u/solution.py\", line 104\n    }\n    ^\nSyntaxError: unmatched '}'\n",
-      "elapsed_seconds": 4.874,
-      "finish_reason": "length",
-      "passed": false,
+      "completion_tokens": 56,
+      "detail": "",
+      "elapsed_seconds": 0.38,
+      "finish_reason": "stop",
+      "passed": true,
       "task_id": "HumanEval/60"
     },
     {
-      "completion_tokens": 157,
+      "completion_tokens": 78,
       "detail": "",
-      "elapsed_seconds": 0.888,
+      "elapsed_seconds": 0.515,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/61"
     },
     {
-      "completion_tokens": 103,
+      "completion_tokens": 35,
       "detail": "",
-      "elapsed_seconds": 0.657,
+      "elapsed_seconds": 0.338,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/62"
     },
     {
       "completion_tokens": 1024,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpy5yfh0_9/solution.py\", line 147, in <module>\n    check(fibfib)\n    ~~~~~^^^^^^^^\n  File \"/mnt/halo/tmp/tmpy5yfh0_9/solution.py\", line 145, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpy5yfh0_9/solution.py\", line 138, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 4.934,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpqyxudp2p/solution.py\", line 147, in <module>\n    check(fibfib)\n    ~~~~~^^^^^^^^\n  File \"/mnt/halo/tmp/tmpqyxudp2p/solution.py\", line 145, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpqyxudp2p/solution.py\", line 138, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 4.877,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/63"
@@ -518,31 +518,31 @@
     {
       "completion_tokens": 1024,
       "detail": "",
-      "elapsed_seconds": 4.93,
+      "elapsed_seconds": 4.904,
       "finish_reason": "length",
       "passed": true,
       "task_id": "HumanEval/64"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpk5hop69j/solution.py\", line 76\n    assert circular_shift(123, 55) ==\n                                     ^\nSyntaxError: invalid syntax\n",
-      "elapsed_seconds": 4.85,
-      "finish_reason": "length",
-      "passed": false,
+      "completion_tokens": 141,
+      "detail": "",
+      "elapsed_seconds": 0.784,
+      "finish_reason": "stop",
+      "passed": true,
       "task_id": "HumanEval/65"
     },
     {
       "completion_tokens": 37,
       "detail": "",
-      "elapsed_seconds": 0.349,
+      "elapsed_seconds": 0.357,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/66"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmp02a2hgol/solution.py\", line 72\n    fruit_distribution(\"100 apples and 1 oranges\",\n                      ^\nSyntaxError: '(' was never closed\n",
-      "elapsed_seconds": 4.862,
+      "detail": "  File \"/mnt/halo/tmp/tmpbz314gnm/solution.py\", line 72\n    fruit_distribution(\"100 apples and 1 oranges\",\n                      ^\nSyntaxError: '(' was never closed\n",
+      "elapsed_seconds": 4.815,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/67"
@@ -550,15 +550,15 @@
     {
       "completion_tokens": 121,
       "detail": "",
-      "elapsed_seconds": 0.759,
+      "elapsed_seconds": 0.752,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/68"
     },
     {
       "completion_tokens": 1024,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp931uyqh8/solution.py\", line 990, in <module>\n    check(search)\n    ~~~~~^^^^^^^^\n  File \"/mnt/halo/tmp/tmp931uyqh8/solution.py\", line 988, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp931uyqh8/solution.py\", line 981, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 5.031,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpqwlxezwt/solution.py\", line 990, in <module>\n    check(search)\n    ~~~~~^^^^^^^^\n  File \"/mnt/halo/tmp/tmpqwlxezwt/solution.py\", line 988, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpqwlxezwt/solution.py\", line 981, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 4.985,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/69"
@@ -566,7 +566,7 @@
     {
       "completion_tokens": 70,
       "detail": "",
-      "elapsed_seconds": 0.508,
+      "elapsed_seconds": 0.496,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/70"
@@ -574,15 +574,15 @@
     {
       "completion_tokens": 91,
       "detail": "",
-      "elapsed_seconds": 0.593,
+      "elapsed_seconds": 0.555,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/71"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmp_nd7g0vc/solution.py\", line 42\n    assert will_it_fly([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 10, 9,\n                       ^\nSyntaxError: '[' was never closed\n",
-      "elapsed_seconds": 4.867,
+      "detail": "  File \"/mnt/halo/tmp/tmp1m7m81q7/solution.py\", line 42\n    assert will_it_fly([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 10, 9,\n                       ^\nSyntaxError: '[' was never closed\n",
+      "elapsed_seconds": 4.833,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/72"
@@ -596,25 +596,25 @@
       "task_id": "HumanEval/73"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpk_rbvrkt/solution.py\", line 90\n    total_match(['hi', 'admin'], ['hI', 'Hi\n                                        ^\nSyntaxError: unterminated string literal (detected at line 90)\n",
-      "elapsed_seconds": 4.882,
-      "finish_reason": "length",
-      "passed": false,
+      "completion_tokens": 211,
+      "detail": "",
+      "elapsed_seconds": 1.189,
+      "finish_reason": "stop",
+      "passed": true,
       "task_id": "HumanEval/74"
     },
     {
-      "completion_tokens": 205,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp7rjatkdp/solution.py\", line 69, in <module>\n    check(is_multiply_prime)\n    ~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp7rjatkdp/solution.py\", line 67, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp7rjatkdp/solution.py\", line 60, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 1.135,
+      "completion_tokens": 91,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp4m3m3vsd/solution.py\", line 54, in <module>\n    check(is_multiply_prime)\n    ~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp4m3m3vsd/solution.py\", line 52, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmp4m3m3vsd/solution.py\", line 15, in is_multiply_prime\n    if is_prime(i):\n       ^^^^^^^^\nNameError: name 'is_prime' is not defined\n",
+      "elapsed_seconds": 0.554,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/75"
     },
     {
       "completion_tokens": 152,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp6z5uota6/solution.py\", line 69, in <module>\n    check(is_simple_power)\n    ~~~~~^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp6z5uota6/solution.py\", line 67, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp6z5uota6/solution.py\", line 60, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 0.889,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpqcr86i2l/solution.py\", line 69, in <module>\n    check(is_simple_power)\n    ~~~~~^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpqcr86i2l/solution.py\", line 67, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpqcr86i2l/solution.py\", line 60, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.837,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/76"
@@ -622,7 +622,7 @@
     {
       "completion_tokens": 1024,
       "detail": "timeout",
-      "elapsed_seconds": 14.834,
+      "elapsed_seconds": 14.776,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/77"
@@ -630,23 +630,23 @@
     {
       "completion_tokens": 21,
       "detail": "",
-      "elapsed_seconds": 0.238,
+      "elapsed_seconds": 0.245,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/78"
     },
     {
       "completion_tokens": 50,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp9lb1zoik/solution.py\", line 52, in <module>\n    check(decimal_to_binary)\n    ~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp9lb1zoik/solution.py\", line 50, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp9lb1zoik/solution.py\", line 43, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 0.383,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmplh288r1t/solution.py\", line 52, in <module>\n    check(decimal_to_binary)\n    ~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmplh288r1t/solution.py\", line 50, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmplh288r1t/solution.py\", line 43, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.367,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/79"
     },
     {
-      "completion_tokens": 179,
+      "completion_tokens": 89,
       "detail": "",
-      "elapsed_seconds": 1.01,
+      "elapsed_seconds": 0.602,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/80"
@@ -654,7 +654,7 @@
     {
       "completion_tokens": 347,
       "detail": "",
-      "elapsed_seconds": 1.843,
+      "elapsed_seconds": 1.855,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/81"
@@ -662,23 +662,23 @@
     {
       "completion_tokens": 55,
       "detail": "",
-      "elapsed_seconds": 0.399,
+      "elapsed_seconds": 0.396,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/82"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpgjpxna3w/solution.py\", line 131\n    \"\"\"\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 173)\n",
-      "elapsed_seconds": 4.869,
-      "finish_reason": "length",
+      "completion_tokens": 20,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpt5gnksm8/solution.py\", line 47, in <module>\n    check(starts_one_ends)\n    ~~~~~^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpt5gnksm8/solution.py\", line 45, in check\n    assertion(candidate(*inp), ref_func(*inp), 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpt5gnksm8/solution.py\", line 31, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.224,
+      "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/83"
     },
     {
       "completion_tokens": 1024,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpqonhjaom/solution.py\", line 1051, in <module>\n    check(solve)\n    ~~~~~^^^^^^^\n  File \"/mnt/halo/tmp/tmpqonhjaom/solution.py\", line 1049, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpqonhjaom/solution.py\", line 1042, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 4.937,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp5mi9rg3k/solution.py\", line 1051, in <module>\n    check(solve)\n    ~~~~~^^^^^^^\n  File \"/mnt/halo/tmp/tmp5mi9rg3k/solution.py\", line 1049, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp5mi9rg3k/solution.py\", line 1042, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 4.886,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/84"
@@ -686,7 +686,7 @@
     {
       "completion_tokens": 57,
       "detail": "",
-      "elapsed_seconds": 0.432,
+      "elapsed_seconds": 0.433,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/85"
@@ -694,7 +694,7 @@
     {
       "completion_tokens": 61,
       "detail": "",
-      "elapsed_seconds": 0.447,
+      "elapsed_seconds": 0.429,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/86"
@@ -702,7 +702,7 @@
     {
       "completion_tokens": 83,
       "detail": "",
-      "elapsed_seconds": 0.528,
+      "elapsed_seconds": 0.508,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/87"
@@ -710,15 +710,15 @@
     {
       "completion_tokens": 81,
       "detail": "",
-      "elapsed_seconds": 0.566,
+      "elapsed_seconds": 0.559,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/88"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpubu5on1h/solution.py\", line 77\n    encrypt('xyzabcxyzabcxyzabcxyzabcxyzabcxyzabcxyzabcxyzabcxyzabcxyzabcxyzabcxyzabc\n            ^\nSyntaxError: unterminated string literal (detected at line 77)\n",
-      "elapsed_seconds": 4.854,
+      "detail": "  File \"/mnt/halo/tmp/tmpi7titqyk/solution.py\", line 77\n    encrypt('xyzabcxyzabcxyzabcxyzabcxyzabcxyzabcxyzabcxyzabcxyzabcxyzabcxyzabcxyzabc\n            ^\nSyntaxError: unterminated string literal (detected at line 77)\n",
+      "elapsed_seconds": 4.851,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/89"
@@ -726,15 +726,15 @@
     {
       "completion_tokens": 73,
       "detail": "",
-      "elapsed_seconds": 0.494,
+      "elapsed_seconds": 0.476,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/90"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmplboyb01v/solution.py\", line 105\n    return sum(1 for sentence in S.split('.') if sentence.strip().startswith('I')\n              ^\nSyntaxError: '(' was never closed\n",
-      "elapsed_seconds": 4.865,
+      "detail": "  File \"/mnt/halo/tmp/tmpnkyewf2x/solution.py\", line 105\n    return sum(1 for sentence in S.split('.') if sentence.strip().startswith('I')\n              ^\nSyntaxError: '(' was never closed\n",
+      "elapsed_seconds": 4.84,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/91"
@@ -742,31 +742,31 @@
     {
       "completion_tokens": 1024,
       "detail": "",
-      "elapsed_seconds": 4.934,
+      "elapsed_seconds": 4.9,
       "finish_reason": "length",
       "passed": true,
       "task_id": "HumanEval/92"
     },
     {
       "completion_tokens": 814,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpf7hm_siz/solution.py\", line 104, in <module>\n    check(encode)\n    ~~~~~^^^^^^^^\n  File \"/mnt/halo/tmp/tmpf7hm_siz/solution.py\", line 102, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpf7hm_siz/solution.py\", line 95, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 3.972,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp2esj0xcj/solution.py\", line 104, in <module>\n    check(encode)\n    ~~~~~^^^^^^^^\n  File \"/mnt/halo/tmp/tmp2esj0xcj/solution.py\", line 102, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp2esj0xcj/solution.py\", line 95, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 3.959,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/93"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpc7a0m73i/solution.py\", line 82\n    \"\"\"You are given a list of integers.\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 120)\n",
-      "elapsed_seconds": 4.865,
+      "detail": "  File \"/mnt/halo/tmp/tmpzktdmazm/solution.py\", line 82\n    \"\"\"You are given a list of integers.\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 120)\n",
+      "elapsed_seconds": 4.856,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/94"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpfxwn6h7y/solution.py\", line 83\n    if not all(isinstance(key, str) for\n              ^\nSyntaxError: '(' was never closed\n",
-      "elapsed_seconds": 4.864,
+      "detail": "  File \"/mnt/halo/tmp/tmphnmgk4jx/solution.py\", line 83\n    if not all(isinstance(key, str) for\n              ^\nSyntaxError: '(' was never closed\n",
+      "elapsed_seconds": 4.83,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/95"
@@ -774,23 +774,23 @@
     {
       "completion_tokens": 78,
       "detail": "",
-      "elapsed_seconds": 0.886,
+      "elapsed_seconds": 0.905,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/96"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmp3mp1slci/solution.py\", line 45\n    \"\"\"Complete the function that takes an integer and returns \n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 110)\n",
-      "elapsed_seconds": 4.851,
-      "finish_reason": "length",
+      "completion_tokens": 16,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpspsr2c9g/solution.py\", line 46, in <module>\n    check(multiply)\n    ~~~~~^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpspsr2c9g/solution.py\", line 44, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpspsr2c9g/solution.py\", line 37, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.211,
+      "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/97"
     },
     {
       "completion_tokens": 59,
       "detail": "",
-      "elapsed_seconds": 0.416,
+      "elapsed_seconds": 0.484,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/98"
@@ -798,15 +798,15 @@
     {
       "completion_tokens": 1024,
       "detail": "",
-      "elapsed_seconds": 4.937,
+      "elapsed_seconds": 4.878,
       "finish_reason": "length",
       "passed": true,
       "task_id": "HumanEval/99"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmps9u9axf4/solution.py\", line 111\n    \"\"\"\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 160)\n",
-      "elapsed_seconds": 4.865,
+      "detail": "  File \"/mnt/halo/tmp/tmpd3fxiohg/solution.py\", line 111\n    \"\"\"\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 160)\n",
+      "elapsed_seconds": 4.818,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/100"
@@ -814,47 +814,47 @@
     {
       "completion_tokens": 19,
       "detail": "",
-      "elapsed_seconds": 0.25,
+      "elapsed_seconds": 0.249,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/101"
     },
     {
       "completion_tokens": 44,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpk4878db9/solution.py\", line 51, in <module>\n    check(choose_num)\n    ~~~~~^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpk4878db9/solution.py\", line 49, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpk4878db9/solution.py\", line 42, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 0.35,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp8jdeklgz/solution.py\", line 51, in <module>\n    check(choose_num)\n    ~~~~~^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp8jdeklgz/solution.py\", line 49, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp8jdeklgz/solution.py\", line 42, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.338,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/102"
     },
     {
       "completion_tokens": 41,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpm04vy2d_/solution.py\", line 51, in <module>\n    check(rounded_avg)\n    ~~~~~^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpm04vy2d_/solution.py\", line 49, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpm04vy2d_/solution.py\", line 42, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 0.37,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp_hpt2oe5/solution.py\", line 51, in <module>\n    check(rounded_avg)\n    ~~~~~^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp_hpt2oe5/solution.py\", line 49, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp_hpt2oe5/solution.py\", line 42, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.32,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/103"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpkitnwj4x/solution.py\", line 108\n    \"\"\"Given a list of positive integers x. return a sorted list of all \n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 147)\n",
-      "elapsed_seconds": 4.873,
+      "detail": "  File \"/mnt/halo/tmp/tmpohqvk5vr/solution.py\", line 108\n    \"\"\"Given a list of positive integers x. return a sorted list of all \n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 147)\n",
+      "elapsed_seconds": 4.84,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/104"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpbuxkttbd/solution.py\", line 29\n    arr = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][int(i)-1] for i in arr]\n                                                                                                         ^\nSyntaxError: unmatched ']'\n",
-      "elapsed_seconds": 4.867,
+      "detail": "  File \"/mnt/halo/tmp/tmp1dentq9z/solution.py\", line 29\n    arr = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][int(i)-1] for i in arr]\n                                                                                                         ^\nSyntaxError: unmatched ']'\n",
+      "elapsed_seconds": 4.86,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/105"
     },
     {
       "completion_tokens": 1024,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp91yp70e4/solution.py\", line 65, in <module>\n    check(f)\n    ~~~~~^^^\n  File \"/mnt/halo/tmp/tmp91yp70e4/solution.py\", line 63, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp91yp70e4/solution.py\", line 56, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 4.936,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp6am2e9_i/solution.py\", line 65, in <module>\n    check(f)\n    ~~~~~^^^\n  File \"/mnt/halo/tmp/tmp6am2e9_i/solution.py\", line 63, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp6am2e9_i/solution.py\", line 56, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 4.922,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/106"
@@ -862,23 +862,23 @@
     {
       "completion_tokens": 125,
       "detail": "",
-      "elapsed_seconds": 0.736,
+      "elapsed_seconds": 0.704,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/107"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpb4rzg5sx/solution.py\", line 111\n    \"\"\"\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 146)\n",
-      "elapsed_seconds": 4.866,
+      "detail": "  File \"/mnt/halo/tmp/tmp0vxereoo/solution.py\", line 111\n    \"\"\"\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 146)\n",
+      "elapsed_seconds": 4.838,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/108"
     },
     {
       "completion_tokens": 1024,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp4jkk4e0n/solution.py\", line 1002, in <module>\n    check(move_one_ball)\n    ~~~~~^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp4jkk4e0n/solution.py\", line 1000, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp4jkk4e0n/solution.py\", line 993, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 4.961,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpheizkvuz/solution.py\", line 1002, in <module>\n    check(move_one_ball)\n    ~~~~~^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpheizkvuz/solution.py\", line 1000, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpheizkvuz/solution.py\", line 993, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 4.9,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/109"
@@ -886,7 +886,7 @@
     {
       "completion_tokens": 92,
       "detail": "",
-      "elapsed_seconds": 0.607,
+      "elapsed_seconds": 0.58,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/110"
@@ -894,47 +894,47 @@
     {
       "completion_tokens": 1024,
       "detail": "",
-      "elapsed_seconds": 4.959,
+      "elapsed_seconds": 4.885,
       "finish_reason": "length",
       "passed": true,
       "task_id": "HumanEval/111"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmp3yad9vsz/solution.py\", line 81\n    reverse_delete(\"abcdedcba\",\n                  ^\nSyntaxError: '(' was never closed\n",
-      "elapsed_seconds": 4.884,
+      "detail": "  File \"/mnt/halo/tmp/tmp8ew0gxv3/solution.py\", line 81\n    reverse_delete(\"abcdedcba\",\n                  ^\nSyntaxError: '(' was never closed\n",
+      "elapsed_seconds": 4.819,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/112"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmp7v4urhft/solution.py\", line 63\n    \"\"\"Given a list of strings, where each string consists of only digits, return a list.\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 102)\n",
-      "elapsed_seconds": 4.871,
-      "finish_reason": "length",
+      "completion_tokens": 88,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpeu8xpj5w/solution.py\", line 52, in <module>\n    check(odd_count)\n    ~~~~~^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpeu8xpj5w/solution.py\", line 50, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpeu8xpj5w/solution.py\", line 43, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.706,
+      "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/113"
     },
     {
       "completion_tokens": 90,
       "detail": "",
-      "elapsed_seconds": 0.594,
+      "elapsed_seconds": 0.567,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/114"
     },
     {
       "completion_tokens": 212,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpl2gzgky8/solution.py\", line 84, in <module>\n    check(max_fill)\n    ~~~~~^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpl2gzgky8/solution.py\", line 82, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpl2gzgky8/solution.py\", line 75, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 1.188,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp0tc4i5wp/solution.py\", line 84, in <module>\n    check(max_fill)\n    ~~~~~^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp0tc4i5wp/solution.py\", line 82, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp0tc4i5wp/solution.py\", line 75, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 1.158,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/115"
     },
     {
       "completion_tokens": 1024,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpqstd480i/solution.py\", line 1023, in <module>\n    check(sort_array)\n    ~~~~~^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpqstd480i/solution.py\", line 1021, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpqstd480i/solution.py\", line 1014, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 4.981,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpj1gc9l7k/solution.py\", line 1023, in <module>\n    check(sort_array)\n    ~~~~~^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpj1gc9l7k/solution.py\", line 1021, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpj1gc9l7k/solution.py\", line 1014, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 4.919,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/116"
@@ -942,23 +942,23 @@
     {
       "completion_tokens": 75,
       "detail": "",
-      "elapsed_seconds": 0.512,
+      "elapsed_seconds": 0.477,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/117"
     },
     {
       "completion_tokens": 1024,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp9dproinu/solution.py\", line 960, in <module>\n    check(get_closest_vowel)\n    ~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp9dproinu/solution.py\", line 958, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmp9dproinu/solution.py\", line 20, in get_closest_vowel\n    if word[i-1] not in vowels and word[i+1] not in vowels:\n                                   ~~~~^^^^^\nIndexError: string index out of range\n",
-      "elapsed_seconds": 4.954,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpv2a810uf/solution.py\", line 960, in <module>\n    check(get_closest_vowel)\n    ~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpv2a810uf/solution.py\", line 958, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmpv2a810uf/solution.py\", line 20, in get_closest_vowel\n    if word[i-1] not in vowels and word[i+1] not in vowels:\n                                   ~~~~^^^^^\nIndexError: string index out of range\n",
+      "elapsed_seconds": 4.916,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/118"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpr38fzg9r/solution.py\", line 66\n    assert match_parens(['(((', ')))\n                                ^\nSyntaxError: unterminated string literal (detected at line 66)\n",
-      "elapsed_seconds": 4.859,
+      "detail": "  File \"/mnt/halo/tmp/tmpup2rd61o/solution.py\", line 66\n    assert match_parens(['(((', ')))\n                                ^\nSyntaxError: unterminated string literal (detected at line 66)\n",
+      "elapsed_seconds": 4.81,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/119"
@@ -966,7 +966,7 @@
     {
       "completion_tokens": 38,
       "detail": "on3.14/dist-packages/numpy/testing/_private/utils.py\", line 1768, in assert_allclose\n    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                         verbose=verbose, header=header, equal_nan=equal_nan,\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                         strict=strict)\n                         ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.14/dist-packages/numpy/testing/_private/utils.py\", line 842, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nNot equal to tolerance rtol=1e-07, atol=1e-06\n\n(shapes (7,), (0,) mismatch)\n ACTUAL: array([-400,  -23,    0,    1,    2,    3,  243])\n DESIRED: array([], dtype=float64)\n",
-      "elapsed_seconds": 0.439,
+      "elapsed_seconds": 0.375,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/120"
@@ -974,111 +974,111 @@
     {
       "completion_tokens": 58,
       "detail": "",
-      "elapsed_seconds": 0.471,
+      "elapsed_seconds": 0.411,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/121"
     },
     {
       "completion_tokens": 47,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp9vdqfy43/solution.py\", line 57, in <module>\n    check(add_elements)\n    ~~~~~^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp9vdqfy43/solution.py\", line 55, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp9vdqfy43/solution.py\", line 48, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 0.45,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpmmittqxc/solution.py\", line 57, in <module>\n    check(add_elements)\n    ~~~~~^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpmmittqxc/solution.py\", line 55, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpmmittqxc/solution.py\", line 48, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.377,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/122"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpmqa7hsqo/solution.py\", line 74\n    assert candidate(41) == [1, 41, 5, 11], \"\n                                            ^\nSyntaxError: unterminated string literal (detected at line 74)\n",
-      "elapsed_seconds": 4.862,
-      "finish_reason": "length",
-      "passed": false,
+      "completion_tokens": 129,
+      "detail": "",
+      "elapsed_seconds": 0.754,
+      "finish_reason": "stop",
+      "passed": true,
       "task_id": "HumanEval/123"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpvvwqfox7/solution.py\", line 101\n    if not re.match(r'^\\d{2}-\\d{\n                    ^\nSyntaxError: unterminated string literal (detected at line 101)\n",
-      "elapsed_seconds": 4.872,
+      "detail": "  File \"/mnt/halo/tmp/tmpehgzat3j/solution.py\", line 101\n    if not re.match(r'^\\d{2}-\\d{\n                    ^\nSyntaxError: unterminated string literal (detected at line 101)\n",
+      "elapsed_seconds": 4.826,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/124"
     },
     {
       "completion_tokens": 1024,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpu70s_ubv/solution.py\", line 1011, in <module>\n    check(split_words)\n    ~~~~~^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpu70s_ubv/solution.py\", line 1009, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpu70s_ubv/solution.py\", line 1002, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 4.96,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp89jfz4w1/solution.py\", line 1011, in <module>\n    check(split_words)\n    ~~~~~^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp89jfz4w1/solution.py\", line 1009, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp89jfz4w1/solution.py\", line 1002, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 4.918,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/125"
     },
     {
       "completion_tokens": 42,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpqi0f6hs6/solution.py\", line 57, in <module>\n    check(is_sorted)\n    ~~~~~^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpqi0f6hs6/solution.py\", line 55, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpqi0f6hs6/solution.py\", line 48, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 0.363,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp749cm7yz/solution.py\", line 57, in <module>\n    check(is_sorted)\n    ~~~~~^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp749cm7yz/solution.py\", line 55, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp749cm7yz/solution.py\", line 48, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.343,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/126"
     },
     {
       "completion_tokens": 130,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmppnla3swa/solution.py\", line 67, in <module>\n    check(intersection)\n    ~~~~~^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmppnla3swa/solution.py\", line 65, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmppnla3swa/solution.py\", line 58, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 0.755,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp0bi1own1/solution.py\", line 67, in <module>\n    check(intersection)\n    ~~~~~^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp0bi1own1/solution.py\", line 65, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp0bi1own1/solution.py\", line 58, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.743,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/127"
     },
     {
-      "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpadk3odhs/solution.py\", line 112\n    \"\"\"\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 155)\n",
-      "elapsed_seconds": 4.88,
-      "finish_reason": "length",
-      "passed": false,
+      "completion_tokens": 81,
+      "detail": "",
+      "elapsed_seconds": 0.518,
+      "finish_reason": "stop",
+      "passed": true,
       "task_id": "HumanEval/128"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmp41kxkook/solution.py\", line 125\n    import numpy as np\nIndentationError: expected an indented block after 'if' statement on line 119\n",
-      "elapsed_seconds": 4.882,
+      "detail": "  File \"/mnt/halo/tmp/tmpn10lnn08/solution.py\", line 125\n    import numpy as np\nIndentationError: expected an indented block after 'if' statement on line 119\n",
+      "elapsed_seconds": 4.834,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/129"
     },
     {
       "completion_tokens": 129,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpqbcno1vw/solution.py\", line 74, in <module>\n    check(tri)\n    ~~~~~^^^^^\n  File \"/mnt/halo/tmp/tmpqbcno1vw/solution.py\", line 72, in check\n    assertion(candidate(*inp), ref_func(*inp), 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmpqbcno1vw/solution.py\", line 27, in tri\n    tri_list.append(tri_list[i - 1] + tri_list[i - 2] + tri_list[i + 1])\n                                                        ~~~~~~~~^^^^^^^\nIndexError: list index out of range\n",
-      "elapsed_seconds": 0.753,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpfpjopsbp/solution.py\", line 74, in <module>\n    check(tri)\n    ~~~~~^^^^^\n  File \"/mnt/halo/tmp/tmpfpjopsbp/solution.py\", line 72, in check\n    assertion(candidate(*inp), ref_func(*inp), 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmpfpjopsbp/solution.py\", line 27, in tri\n    tri_list.append(tri_list[i - 1] + tri_list[i - 2] + tri_list[i + 1])\n                                                        ~~~~~~~~^^^^^^^\nIndexError: list index out of range\n",
+      "elapsed_seconds": 0.719,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/130"
     },
     {
       "completion_tokens": 58,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpz1ixhwyi/solution.py\", line 50, in <module>\n    check(digits)\n    ~~~~~^^^^^^^^\n  File \"/mnt/halo/tmp/tmpz1ixhwyi/solution.py\", line 48, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpz1ixhwyi/solution.py\", line 41, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 0.419,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp0unomxyf/solution.py\", line 50, in <module>\n    check(digits)\n    ~~~~~^^^^^^^^\n  File \"/mnt/halo/tmp/tmp0unomxyf/solution.py\", line 48, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp0unomxyf/solution.py\", line 41, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.395,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/131"
     },
     {
       "completion_tokens": 96,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmphbhfmhvm/solution.py\", line 58, in <module>\n    check(is_nested)\n    ~~~~~^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmphbhfmhvm/solution.py\", line 56, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmphbhfmhvm/solution.py\", line 49, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 0.625,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpozv_fsht/solution.py\", line 58, in <module>\n    check(is_nested)\n    ~~~~~^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpozv_fsht/solution.py\", line 56, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpozv_fsht/solution.py\", line 49, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.587,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/132"
     },
     {
       "completion_tokens": 1024,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpc21n5_j_/solution.py\", line 1055, in <module>\n    check(sum_squares)\n    ~~~~~^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpc21n5_j_/solution.py\", line 1053, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmpc21n5_j_/solution.py\", line 16, in sum_squares\n    return sum([math.ceil(x)**2 for x in lst])\n                ^^^^\nNameError: name 'math' is not defined. Did you forget to import 'math'?\n",
-      "elapsed_seconds": 4.969,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpwrptia5v/solution.py\", line 1055, in <module>\n    check(sum_squares)\n    ~~~~~^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpwrptia5v/solution.py\", line 1053, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmpwrptia5v/solution.py\", line 16, in sum_squares\n    return sum([math.ceil(x)**2 for x in lst])\n                ^^^^\nNameError: name 'math' is not defined. Did you forget to import 'math'?\n",
+      "elapsed_seconds": 4.914,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/133"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpc_qxip8g/solution.py\", line 68\n    check_if_last_char_is_a_letter(\n                                  ^\nSyntaxError: '(' was never closed\n",
-      "elapsed_seconds": 4.868,
+      "detail": "  File \"/mnt/halo/tmp/tmpziw886_5/solution.py\", line 68\n    check_if_last_char_is_a_letter(\n                                  ^\nSyntaxError: '(' was never closed\n",
+      "elapsed_seconds": 4.824,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/134"
@@ -1086,7 +1086,7 @@
     {
       "completion_tokens": 48,
       "detail": "",
-      "elapsed_seconds": 0.373,
+      "elapsed_seconds": 0.35,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/135"
@@ -1094,47 +1094,47 @@
     {
       "completion_tokens": 90,
       "detail": "",
-      "elapsed_seconds": 0.592,
+      "elapsed_seconds": 0.573,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/136"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmp4l3y0s__/solution.py\", line 108\n    \"\"\"\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 143)\n",
-      "elapsed_seconds": 4.848,
+      "detail": "  File \"/mnt/halo/tmp/tmpgy1agumh/solution.py\", line 108\n    \"\"\"\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 143)\n",
+      "elapsed_seconds": 4.818,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/137"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmppw6jm3e5/solution.py\", line 112\n    import numpy as np\nIndentationError: expected an indented block after 'if' statement on line 107\n",
-      "elapsed_seconds": 4.865,
+      "detail": "  File \"/mnt/halo/tmp/tmp7uh4y2gl/solution.py\", line 112\n    import numpy as np\nIndentationError: expected an indented block after 'if' statement on line 107\n",
+      "elapsed_seconds": 4.803,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/138"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpgbubupfk/solution.py\", line 110\n    import numpy as np\n    ^^^^^^\nIndentationError: expected an indented block after function definition on line 108\n",
-      "elapsed_seconds": 4.862,
+      "detail": "  File \"/mnt/halo/tmp/tmp94zlurnq/solution.py\", line 110\n    import numpy as np\n    ^^^^^^\nIndentationError: expected an indented block after function definition on line 108\n",
+      "elapsed_seconds": 4.802,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/139"
     },
     {
       "completion_tokens": 1024,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpadkhuv0t/solution.py\", line 97, in <module>\n    check(fix_spaces)\n    ~~~~~^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpadkhuv0t/solution.py\", line 95, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpadkhuv0t/solution.py\", line 88, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 4.928,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpm23w4fzs/solution.py\", line 97, in <module>\n    check(fix_spaces)\n    ~~~~~^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpm23w4fzs/solution.py\", line 95, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpm23w4fzs/solution.py\", line 88, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 4.883,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/140"
     },
     {
       "completion_tokens": 135,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpcwn43plj/solution.py\", line 59, in <module>\n    check(file_name_check)\n    ~~~~~^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpcwn43plj/solution.py\", line 57, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpcwn43plj/solution.py\", line 50, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 0.797,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp252ph87b/solution.py\", line 59, in <module>\n    check(file_name_check)\n    ~~~~~^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp252ph87b/solution.py\", line 57, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp252ph87b/solution.py\", line 50, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.772,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/141"
@@ -1142,31 +1142,31 @@
     {
       "completion_tokens": 1024,
       "detail": "",
-      "elapsed_seconds": 5.009,
+      "elapsed_seconds": 4.934,
       "finish_reason": "length",
       "passed": true,
       "task_id": "HumanEval/142"
     },
     {
-      "completion_tokens": 132,
-      "detail": "",
-      "elapsed_seconds": 0.78,
+      "completion_tokens": 68,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpl3ze_wie/solution.py\", line 62, in <module>\n    check(words_in_sentence)\n    ~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpl3ze_wie/solution.py\", line 60, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmpl3ze_wie/solution.py\", line 26, in words_in_sentence\n    if is_prime(len(word)):\n       ^^^^^^^^\nNameError: name 'is_prime' is not defined\n",
+      "elapsed_seconds": 0.452,
       "finish_reason": "stop",
-      "passed": true,
+      "passed": false,
       "task_id": "HumanEval/143"
     },
     {
       "completion_tokens": 99,
       "detail": "",
-      "elapsed_seconds": 0.599,
+      "elapsed_seconds": 0.587,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/144"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpoq56d1u5/solution.py\", line 34\n    assert order_by_points([1000000000, 200000\n                           ^\nSyntaxError: '[' was never closed\n",
-      "elapsed_seconds": 4.854,
+      "detail": "  File \"/mnt/halo/tmp/tmpd9in0dag/solution.py\", line 34\n    assert order_by_points([1000000000, 200000\n                           ^\nSyntaxError: '[' was never closed\n",
+      "elapsed_seconds": 4.864,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/145"
@@ -1174,7 +1174,7 @@
     {
       "completion_tokens": 87,
       "detail": "",
-      "elapsed_seconds": 0.569,
+      "elapsed_seconds": 0.546,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/146"
@@ -1182,7 +1182,7 @@
     {
       "completion_tokens": 1024,
       "detail": "",
-      "elapsed_seconds": 7.267,
+      "elapsed_seconds": 7.044,
       "finish_reason": "length",
       "passed": true,
       "task_id": "HumanEval/147"
@@ -1190,79 +1190,79 @@
     {
       "completion_tokens": 145,
       "detail": "",
-      "elapsed_seconds": 0.837,
+      "elapsed_seconds": 0.805,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/148"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmp8ijmu8dp/solution.py\", line 31\n    assert sorted_list_sum([\"aa\", \"a\", \"aaa\", \"bb\", \"cc\", \"dd\", \"ee\", \"ff\", \"gg\", \"hh\", \"ii\", \"jj\", \"kk\", \"ll\", \"mm\"]) == [\"aa\", \"bb\", \"cc\", \"dd\"\n                                                                                                                          ^\nSyntaxError: '[' was never closed\n",
-      "elapsed_seconds": 4.86,
+      "detail": "  File \"/mnt/halo/tmp/tmpqetoa4wm/solution.py\", line 31\n    assert sorted_list_sum([\"aa\", \"a\", \"aaa\", \"bb\", \"cc\", \"dd\", \"ee\", \"ff\", \"gg\", \"hh\", \"ii\", \"jj\", \"kk\", \"ll\", \"mm\"]) == [\"aa\", \"bb\", \"cc\", \"dd\"\n                                                                                                                          ^\nSyntaxError: '[' was never closed\n",
+      "elapsed_seconds": 4.845,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/149"
     },
     {
       "completion_tokens": 1024,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpf9pnx49g/solution.py\", line 1030, in <module>\n    check(x_or_y)\n    ~~~~~^^^^^^^^\n  File \"/mnt/halo/tmp/tmpf9pnx49g/solution.py\", line 1028, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpf9pnx49g/solution.py\", line 1021, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 4.981,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpcwqk7pku/solution.py\", line 1030, in <module>\n    check(x_or_y)\n    ~~~~~^^^^^^^^\n  File \"/mnt/halo/tmp/tmpcwqk7pku/solution.py\", line 1028, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpcwqk7pku/solution.py\", line 1021, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 4.882,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/150"
     },
     {
       "completion_tokens": 1024,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpuj3g8r6q/solution.py\", line 1007, in <module>\n    check(double_the_difference)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpuj3g8r6q/solution.py\", line 1005, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpuj3g8r6q/solution.py\", line 998, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 5.007,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpa29haxh_/solution.py\", line 1007, in <module>\n    check(double_the_difference)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpa29haxh_/solution.py\", line 1005, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpa29haxh_/solution.py\", line 998, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 4.92,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/151"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpm5w_hzy_/solution.py\", line 49\n    compare([0,5,0,0\n            ^\nSyntaxError: '[' was never closed\n",
-      "elapsed_seconds": 4.872,
+      "detail": "  File \"/mnt/halo/tmp/tmp07donmds/solution.py\", line 49\n    compare([0,5,0,0\n            ^\nSyntaxError: '[' was never closed\n",
+      "elapsed_seconds": 4.83,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/152"
     },
     {
       "completion_tokens": 123,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmph6un3uwh/solution.py\", line 67, in <module>\n    check(Strongest_Extension)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmph6un3uwh/solution.py\", line 65, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmph6un3uwh/solution.py\", line 58, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 0.739,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpsw_8fqgi/solution.py\", line 67, in <module>\n    check(Strongest_Extension)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpsw_8fqgi/solution.py\", line 65, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpsw_8fqgi/solution.py\", line 58, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.698,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/153"
     },
     {
       "completion_tokens": 60,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmprmhdpcso/solution.py\", line 51, in <module>\n    check(cycpattern_check)\n    ~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmprmhdpcso/solution.py\", line 49, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmprmhdpcso/solution.py\", line 42, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 0.444,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpbs1tzitg/solution.py\", line 51, in <module>\n    check(cycpattern_check)\n    ~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpbs1tzitg/solution.py\", line 49, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpbs1tzitg/solution.py\", line 42, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.447,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/154"
     },
     {
       "completion_tokens": 86,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpmnwnxunf/solution.py\", line 53, in <module>\n    check(even_odd_count)\n    ~~~~~^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpmnwnxunf/solution.py\", line 51, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpmnwnxunf/solution.py\", line 44, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 0.561,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp1z3uakqv/solution.py\", line 53, in <module>\n    check(even_odd_count)\n    ~~~~~^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp1z3uakqv/solution.py\", line 51, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp1z3uakqv/solution.py\", line 44, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.526,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/155"
     },
     {
-      "completion_tokens": 1024,
+      "completion_tokens": 241,
       "detail": "",
-      "elapsed_seconds": 4.921,
-      "finish_reason": "length",
+      "elapsed_seconds": 1.225,
+      "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/156"
     },
     {
       "completion_tokens": 1024,
       "detail": "",
-      "elapsed_seconds": 4.941,
+      "elapsed_seconds": 4.917,
       "finish_reason": "length",
       "passed": true,
       "task_id": "HumanEval/157"
@@ -1270,54 +1270,54 @@
     {
       "completion_tokens": 121,
       "detail": "",
-      "elapsed_seconds": 0.733,
+      "elapsed_seconds": 0.702,
       "finish_reason": "stop",
       "passed": true,
       "task_id": "HumanEval/158"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmp90qi9kzy/solution.py\", line 124\n    eat(0, \n       ^\nSyntaxError: '(' was never closed\n",
-      "elapsed_seconds": 4.861,
+      "detail": "  File \"/mnt/halo/tmp/tmpef7asogm/solution.py\", line 124\n    eat(0, \n       ^\nSyntaxError: '(' was never closed\n",
+      "elapsed_seconds": 4.823,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/159"
     },
     {
       "completion_tokens": 166,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpeljtylry/solution.py\", line 77, in <module>\n    check(do_algebra)\n    ~~~~~^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpeljtylry/solution.py\", line 75, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpeljtylry/solution.py\", line 68, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
-      "elapsed_seconds": 0.936,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpgko90oqj/solution.py\", line 77, in <module>\n    check(do_algebra)\n    ~~~~~^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpgko90oqj/solution.py\", line 75, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpgko90oqj/solution.py\", line 68, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+      "elapsed_seconds": 0.894,
       "finish_reason": "stop",
       "passed": false,
       "task_id": "HumanEval/160"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpe_87t81h/solution.py\", line 71\n    assert solve(\"123abc456def\") == \"\n                                    ^\nSyntaxError: unterminated string literal (detected at line 71)\n",
-      "elapsed_seconds": 4.86,
+      "detail": "  File \"/mnt/halo/tmp/tmpjq2t55kw/solution.py\", line 71\n    assert solve(\"123abc456def\") == \"\n                                    ^\nSyntaxError: unterminated string literal (detected at line 71)\n",
+      "elapsed_seconds": 4.85,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/161"
     },
     {
       "completion_tokens": 1024,
-      "detail": "  File \"/mnt/halo/tmp/tmpbrgaqkls/solution.py\", line 41\n    assert string_to_md5('Test123456789012345678901') ==\n                                                        ^\nSyntaxError: invalid syntax\n",
-      "elapsed_seconds": 4.857,
+      "detail": "  File \"/mnt/halo/tmp/tmpqnysyday/solution.py\", line 41\n    assert string_to_md5('Test123456789012345678901') ==\n                                                        ^\nSyntaxError: invalid syntax\n",
+      "elapsed_seconds": 4.835,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/162"
     },
     {
       "completion_tokens": 1024,
-      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp2xs03hlc/solution.py\", line 113, in <module>\n    generate\nNameError: name 'generate' is not defined. Did you mean: 'enumerate'?\n",
-      "elapsed_seconds": 4.865,
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmplclp248l/solution.py\", line 113, in <module>\n    generate\nNameError: name 'generate' is not defined. Did you mean: 'enumerate'?\n",
+      "elapsed_seconds": 4.816,
       "finish_reason": "length",
       "passed": false,
       "task_id": "HumanEval/163"
     }
   ],
-  "solve_rate_pct": 37.8,
-  "solved": 62,
+  "solve_rate_pct": 48.78,
+  "solved": 80,
   "tasks": 164,
   "tool_error_rate_pct": 0.0
 }
