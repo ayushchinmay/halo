@@ -1,0 +1,133 @@
+{
+  "benchmarks": {
+    "humaneval_plus": {
+      "champion": {
+        "loop_or_cutoff_rate_pct": 46.95,
+        "mean_completion_tokens": 511.5,
+        "solve_rate_pct": 35.98,
+        "solved": 59,
+        "tasks": 164,
+        "tool_error_rate_pct": 0.0
+      },
+      "stock": {
+        "loop_or_cutoff_rate_pct": 34.76,
+        "mean_completion_tokens": 414.9,
+        "solve_rate_pct": 48.78,
+        "solved": 80,
+        "tasks": 164,
+        "tool_error_rate_pct": 0.0
+      }
+    },
+    "ifeval_style_20": {
+      "champion": {
+        "loop_or_cutoff_rate_pct": 30.0,
+        "mean_completion_tokens": 100.2,
+        "solve_rate_pct": 80.0,
+        "solved": 16,
+        "tasks": 20,
+        "tool_error_rate_pct": 0.0
+      },
+      "stock": {
+        "loop_or_cutoff_rate_pct": 60.0,
+        "mean_completion_tokens": 112.2,
+        "solve_rate_pct": 55.0,
+        "solved": 11,
+        "tasks": 20,
+        "tool_error_rate_pct": 0.0
+      }
+    },
+    "multi_file_repo_50": {
+      "champion": {
+        "loop_or_cutoff_rate_pct": 0.0,
+        "mean_completion_tokens": 459.6,
+        "solve_rate_pct": 70.0,
+        "solved": 35,
+        "tasks": 50,
+        "tool_error_rate_pct": 1.66
+      },
+      "stock": {
+        "loop_or_cutoff_rate_pct": 50.0,
+        "mean_completion_tokens": 2040.1,
+        "solve_rate_pct": 22.0,
+        "solved": 11,
+        "tasks": 50,
+        "tool_error_rate_pct": 7.34
+      }
+    },
+    "multi_harness_tools_42": {
+      "champion": {
+        "by_harness": {
+          "hermes": {
+            "loop_or_cutoff_rate_pct": 21.43,
+            "mean_completion_tokens": 214.6,
+            "solve_rate_pct": 64.29,
+            "tasks": 14,
+            "tool_error_rate_pct": 11.86
+          },
+          "opencode": {
+            "loop_or_cutoff_rate_pct": 21.43,
+            "mean_completion_tokens": 217.5,
+            "solve_rate_pct": 64.29,
+            "tasks": 14,
+            "tool_error_rate_pct": 10.34
+          },
+          "pi": {
+            "loop_or_cutoff_rate_pct": 14.29,
+            "mean_completion_tokens": 200.4,
+            "solve_rate_pct": 57.14,
+            "tasks": 14,
+            "tool_error_rate_pct": 9.43
+          }
+        },
+        "overall": {
+          "loop_or_cutoff_rate_pct": 19.05,
+          "mean_completion_tokens": 210.8,
+          "solve_rate_pct": 61.9,
+          "solved": 26,
+          "tasks": 42,
+          "tool_error_rate_pct": 10.59
+        }
+      },
+      "stock": {
+        "by_harness": {
+          "hermes": {
+            "loop_or_cutoff_rate_pct": 92.86,
+            "mean_completion_tokens": 580.6,
+            "solve_rate_pct": 7.14,
+            "tasks": 14,
+            "tool_error_rate_pct": 12.96
+          },
+          "opencode": {
+            "loop_or_cutoff_rate_pct": 85.71,
+            "mean_completion_tokens": 562.1,
+            "solve_rate_pct": 7.14,
+            "tasks": 14,
+            "tool_error_rate_pct": 14.29
+          },
+          "pi": {
+            "loop_or_cutoff_rate_pct": 85.71,
+            "mean_completion_tokens": 528.1,
+            "solve_rate_pct": 7.14,
+            "tasks": 14,
+            "tool_error_rate_pct": 13.33
+          }
+        },
+        "overall": {
+          "loop_or_cutoff_rate_pct": 88.1,
+          "mean_completion_tokens": 557.0,
+          "solve_rate_pct": 7.14,
+          "solved": 3,
+          "tasks": 42,
+          "tool_error_rate_pct": 13.51
+        }
+      }
+    }
+  },
+  "champion": "inkling-2-mini-v2b",
+  "champion_app": "ap-yEZdNAWOdjlGPNsUZusaIE",
+  "conditions": "temperature 0, seed 37, one B200, official vLLM inkling-2-mini image; HumanEval+ 1024 max tokens with a second-definition stop; 50 held-out v2 dev repo tasks; 42 held-out tool tasks across Hermes/Pi/OpenCode; 20 IFEval-style checks",
+  "deep_champion_app": "ap-JWm6APT1Lp8rs7BoEqiW9s",
+  "deep_stock_app": "ap-Yqa5V3alV9moWJVww2WYAa",
+  "schema": 1,
+  "stock_app": "ap-3yyqPbCtRwQOsngStmNVLV"
+}

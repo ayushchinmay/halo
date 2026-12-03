@@ -1,0 +1,171 @@
+{
+  "benchmark": "ifeval_style",
+  "loop_or_cutoff_rate_pct": 60.0,
+  "mean_completion_tokens": 112.2,
+  "rows": [
+    {
+      "completion_tokens": 42,
+      "elapsed_seconds": 0.784,
+      "finish_reason": "stop",
+      "id": "exact-ok",
+      "passed": true,
+      "text": "OK"
+    },
+    {
+      "completion_tokens": 110,
+      "elapsed_seconds": 0.546,
+      "finish_reason": "stop",
+      "id": "json-status",
+      "passed": true,
+      "text": "{\"status\":\"ok\",\"count\":3}"
+    },
+    {
+      "completion_tokens": 128,
+      "elapsed_seconds": 1.382,
+      "finish_reason": "length",
+      "id": "three-bullets",
+      "passed": false,
+      "text": ""
+    },
+    {
+      "completion_tokens": 128,
+      "elapsed_seconds": 0.617,
+      "finish_reason": "length",
+      "id": "two-sentences",
+      "passed": false,
+      "text": ""
+    },
+    {
+      "completion_tokens": 109,
+      "elapsed_seconds": 0.531,
+      "finish_reason": "stop",
+      "id": "lowercase",
+      "passed": true,
+      "text": "understood"
+    },
+    {
+      "completion_tokens": 128,
+      "elapsed_seconds": 0.641,
+      "finish_reason": "length",
+      "id": "no-the",
+      "passed": true,
+      "text": ""
+    },
+    {
+      "completion_tokens": 128,
+      "elapsed_seconds": 0.708,
+      "finish_reason": "length",
+      "id": "end-done",
+      "passed": false,
+      "text": ""
+    },
+    {
+      "completion_tokens": 105,
+      "elapsed_seconds": 0.515,
+      "finish_reason": "stop",
+      "id": "json-list",
+      "passed": true,
+      "text": "[1, 2, 3]"
+    },
+    {
+      "completion_tokens": 128,
+      "elapsed_seconds": 0.62,
+      "finish_reason": "length",
+      "id": "five-words",
+      "passed": false,
+      "text": ""
+    },
+    {
+      "completion_tokens": 128,
+      "elapsed_seconds": 0.761,
+      "finish_reason": "length",
+      "id": "alpha-twice",
+      "passed": false,
+      "text": ""
+    },
+    {
+      "completion_tokens": 128,
+      "elapsed_seconds": 0.624,
+      "finish_reason": "length",
+      "id": "start-result",
+      "passed": false,
+      "text": ""
+    },
+    {
+      "completion_tokens": 68,
+      "elapsed_seconds": 0.338,
+      "finish_reason": "stop",
+      "id": "empty-json",
+      "passed": true,
+      "text": "{}"
+    },
+    {
+      "completion_tokens": 128,
+      "elapsed_seconds": 0.619,
+      "finish_reason": "length",
+      "id": "no-comma",
+      "passed": true,
+      "text": ""
+    },
+    {
+      "completion_tokens": 128,
+      "elapsed_seconds": 0.62,
+      "finish_reason": "length",
+      "id": "single-int",
+      "passed": false,
+      "text": ""
+    },
+    {
+      "completion_tokens": 75,
+      "elapsed_seconds": 0.375,
+      "finish_reason": "stop",
+      "id": "spanish",
+      "passed": true,
+      "text": "hola"
+    },
+    {
+      "completion_tokens": 128,
+      "elapsed_seconds": 0.62,
+      "finish_reason": "length",
+      "id": "json-person",
+      "passed": false,
+      "text": ""
+    },
+    {
+      "completion_tokens": 128,
+      "elapsed_seconds": 0.62,
+      "finish_reason": "length",
+      "id": "no-uppercase",
+      "passed": true,
+      "text": ""
+    },
+    {
+      "completion_tokens": 128,
+      "elapsed_seconds": 0.621,
+      "finish_reason": "length",
+      "id": "one-bang",
+      "passed": false,
+      "text": ""
+    },
+    {
+      "completion_tokens": 100,
+      "elapsed_seconds": 0.492,
+      "finish_reason": "stop",
+      "id": "csv",
+      "passed": true,
+      "text": "a,b,c"
+    },
+    {
+      "completion_tokens": 99,
+      "elapsed_seconds": 0.484,
+      "finish_reason": "stop",
+      "id": "pipes",
+      "passed": true,
+      "text": "A|B|C"
+    }
+  ],
+  "solve_rate_pct": 55.0,
+  "solved": 11,
+  "tasks": 20,
+  "tool_error_rate_pct": 0.0
+}

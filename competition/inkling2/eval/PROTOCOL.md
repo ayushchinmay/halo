@@ -175,3 +175,11 @@ threshold (≥5 net) is not met, but the four losses are recorded. The panel is 
 it can only show this regression; it cannot show improvement. Proceed to Step 4 with the trade
 documented. A lower-LR or replay run is the next mitigation if budget remains.
 
+
+## Result 2026-12-03 — v2 champion
+
+v2b (SFT-v1 base + one low-LR epoch on 510 v2 trajectories) is the champion: coding **21/24**,
+panel **59/60**, one tool error, 7,824 completion tokens. v2 SFT alone scored 18/24 and 58/60; the
+SMPO final-turn stage scored 16/24 and 58/60 and was rejected. Deep suite, stock → champion:
+HumanEval+ 48.78% → 35.98%; held-out multi-file repo 22.0% → 70.0%; multi-harness tools 7.14% →
+61.90%; IFEval-style 55.0% → 80.0%. The HumanEval+ regression is recorded, not averaged away.

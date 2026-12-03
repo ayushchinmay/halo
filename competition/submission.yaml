@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Attention-LoRA post-training for coding, tool use and agentic recovery on Inkling-2-Mini"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "A rank-16 attention LoRA trained with Halo on 66 verified coding, tool-use and agentic trajectories, then folded into the packed-expert base with the streaming merge. On a held-out 24-task executable suite it raises task success from 9/24 to 20/24, cuts tool errors from 21 to 8 and completion tokens from 34,873 to 14,287. A 60-case procedural panel regresses from 60/60 to 56/60, all four losses in one constraint family."
+description: "A rank-16 attention LoRA trained with Halo on 510 verified v2 trajectories (multi-file repairs, algorithmic specs, CLI recovery, and tool/agentic workflows under Hermes, Pi and OpenCode schemas), continued for one low-LR epoch from the v1 champion and folded into the packed-expert base with the streaming merge. On the held-out 24-task suite it raises success from 9/24 to 21/24, cuts tool errors from 21 to 1, and completion tokens from 34,873 to 7,824. The 60-case procedural panel moves from 60/60 to 59/60."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -71,7 +71,7 @@ result:
   metric: "24-task coding/tool-recovery success rate"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "fraction"
   baseline: 0.375    # headline number WITHOUT your change (base commit, or the base model)
-  value: 0.833333      # the same WITH it
+  value: 0.875      # the same WITH it
   repeats: 1     # how many times you measured each side. At least 3.
   seed: 37
   conditions: "temperature 0, max_tokens 1024, 10 turns, 120 s/task, official vLLM inkling-2-mini image; one greedy pass per arm"    # anything else that fixes the measurement: batch size, context length, sampling settings
@@ -80,13 +80,13 @@ result:
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
   points:
-  - {label: "fix", baseline: 0.166667, value: 0.833333}
+  - {label: "fix", baseline: 0.166667, value: 1.0}
   - {label: "feature", baseline: 0.166667, value: 1.0}
   - {label: "multi-file", baseline: 0.5, value: 0.75}
-  - {label: "recovery", baseline: 0.75, value: 0.75}
+  - {label: "recovery", baseline: 0.75, value: 1.0}
   - {label: "abstention", baseline: 1.0, value: 1.0}
-  - {label: "long", baseline: 0.0, value: 0.5}
-  - {label: "panel (regression guard)", baseline: 1.0, value: 0.933333}
+  - {label: "long", baseline: 0.0, value: 0.0}
+  - {label: "panel (regression guard)", baseline: 1.0, value: 0.983333}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -111,8 +111,8 @@ optimization:
 finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: "examples/sft/inkling2/inkling2-mini-posttrain.yaml"            # path of the Halo config you trained with
-  command: "python scripts/training/sft.py examples/sft/inkling2/inkling2-mini-posttrain.yaml --report_to=none"           # the training command you ran. Its seed goes in result.seed.
+  recipe: "examples/sft/inkling2/inkling2-mini-v2b.yaml"            # path of the Halo config you trained with
+  command: "python scripts/training/sft.py examples/sft/inkling2/inkling2-mini-v2b.yaml --report_to=none"           # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/inkling2/posttrain/"      # path of the code that generated it
   generated_with: []    # oracle-generated reference trajectories; no teacher model
@@ -166,10 +166,11 @@ artifacts:        # paths with logs, traces or profiles
 - "competition/inkling2/runs/20261202-stock-baseline/"
 - "competition/inkling2/runs/20261202-sft/"
 - "competition/inkling2/runs/20261202-paired/"
+- "competition/inkling2/runs/20261203-v2b/"
 agents:           # coding agents used: - {name: "Claude Code", model: "..."}
 - {name: "Hermes Agent", model: "deepseek-flash"}
 notes: "The serving image in the original plan, public.ecr.aws/whitecircle/halo:vllm-0.1.dev25249, is built on vLLM's inkling-2-small base with transformers 5.22.2 and cannot load Mini's inkling2_loop config (added in 5.24.0). The runs use vLLM's official inkling-2-mini image and pin the model revision. The eval protocol predeclares one greedy pass per arm because temperature is 0; the manifest's three-seed confirmation is still pending."           # free form: anything else the judges should know
-limitations: "One training seed and one adapted checkpoint. The 60-case panel is saturated at stock (60/60) and regresses to 56/60, all four losses in budgeted-kit. No final holdout. Local deployment parity was not run: the available local GPU has 16 GB, below the 19.6 GB merged checkpoint. The reproduce command currently assumes a hosted or Docker-served merged checkpoint."     # free form: where it does not help, what it costs, what you did not test
+limitations: "One continuation seed and one champion checkpoint. v2b wins the 24-task coding gate by one task over SFT-v1 (21 vs 20) and keeps the panel at 59/60; the long category is still 0/2. On the deeper suite it improves held-out multi-file repo success 22.0% to 70.0%, multi-harness tool success 7.1% to 61.9%, and IFEval-style success 55.0% to 80.0%, but regresses HumanEval+ 48.8% to 36.0% (more cutoff tokens). No final holdout beyond the v2 dev split. Local deployment parity was not run: the available local GPU has 16 GB, below the 19.6 GB merged checkpoint. The reproduce command currently assumes a hosted or Docker-served merged checkpoint."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
