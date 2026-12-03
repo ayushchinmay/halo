@@ -1,0 +1,177 @@
+{
+  "actual_cost_usd": null,
+  "authorized_ceiling_usd": 11.0,
+  "coding_exit_code": 0,
+  "coding_stderr_tail": "",
+  "coding_stdout_tail": "{\n  \"by_category\": {\n    \"abstain\": {\n      \"episodes\": 2,\n      \"success\": 2,\n      \"timeouts\": 0,\n      \"tool_errors\": 0\n    },\n    \"feature\": {\n      \"episodes\": 6,\n      \"success\": 6,\n      \"timeouts\": 0,\n      \"tool_errors\": 0\n    },\n    \"fix\": {\n      \"episodes\": 6,\n      \"success\": 6,\n      \"timeouts\": 0,\n      \"tool_errors\": 1\n    },\n    \"long\": {\n      \"episodes\": 2,\n      \"success\": 0,\n      \"timeouts\": 0,\n      \"tool_errors\": 0\n    },\n    \"multi\": {\n      \"episodes\": 4,\n      \"success\": 3,\n      \"timeouts\": 0,\n      \"tool_errors\": 0\n    },\n    \"recover\": {\n      \"episodes\": 4,\n      \"success\": 4,\n      \"timeouts\": 0,\n      \"tool_errors\": 0\n    }\n  },\n  \"decode_seed\": 37,\n  \"model\": \"inkling-2-mini-v2b\",\n  \"observed_tokens\": {\n    \"completion_tokens\": 7824,\n    \"prompt_tokens\": 208085\n  },\n  \"scope\": \"development screening; not a final split\",\n  \"success\": 21,\n  \"success_rate\": 0.875,\n  \"suite\": \"coding-tool-recovery-v1\",\n  \"tasks\": 24,\n  \"timeouts\": 0,\n  \"tool_calls\": 142,\n  \"tool_errors\": 1\n}\n",
+  "coding_summary": {
+    "by_category": {
+      "abstain": {
+        "episodes": 2,
+        "success": 2,
+        "timeouts": 0,
+        "tool_errors": 0
+      },
+      "feature": {
+        "episodes": 6,
+        "success": 6,
+        "timeouts": 0,
+        "tool_errors": 0
+      },
+      "fix": {
+        "episodes": 6,
+        "success": 6,
+        "timeouts": 0,
+        "tool_errors": 1
+      },
+      "long": {
+        "episodes": 2,
+        "success": 0,
+        "timeouts": 0,
+        "tool_errors": 0
+      },
+      "multi": {
+        "episodes": 4,
+        "success": 3,
+        "timeouts": 0,
+        "tool_errors": 0
+      },
+      "recover": {
+        "episodes": 4,
+        "success": 4,
+        "timeouts": 0,
+        "tool_errors": 0
+      }
+    },
+    "decode_seed": 37,
+    "model": "inkling-2-mini-v2b",
+    "observed_tokens": {
+      "completion_tokens": 7824,
+      "prompt_tokens": 208085
+    },
+    "scope": "development screening; not a final split",
+    "success": 21,
+    "success_rate": 0.875,
+    "suite": "coding-tool-recovery-v1",
+    "tasks": 24,
+    "timeouts": 0,
+    "tool_calls": 142,
+    "tool_errors": 1
+  },
+  "cost_bound": {
+    "ceiling_usd": 10.4755,
+    "coding_seconds": 1500,
+    "cpu_cores": 8,
+    "excluded": "volume storage above the included 1 TiB, image egress, taxes",
+    "function_timeout_seconds": 4500,
+    "gpu": "B200:1",
+    "memory_mib": 65536,
+    "panel_seconds": 2100,
+    "rate_card": {
+      "b200_gpu_second": 0.002081,
+      "cpu_core_second": 1.31e-05,
+      "gib_second": 2.22e-06,
+      "read_on": "2026-12-02",
+      "source": "https://modal.com/pricing"
+    },
+    "server_ready_seconds": 900
+  },
+  "cost_readback": "read the workspace usage report after the app; the SDK exposes usage cost only",
+  "elapsed_seconds": 478.631,
+  "image": "vllm/vllm-openai:inkling-2-mini",
+  "image_note": "ECR halo:vllm-0.1.dev25249 is built from vLLM's inkling-2-small base (transformers 5.22.2) and rejects Mini's inkling2_loop config; vLLM's official inkling-2-mini image is used instead.",
+  "modal_app_id": "ap-yEZdNAWOdjlGPNsUZusaIE",
+  "model": "inkling-2-mini-v2b",
+  "model_path": "/mnt/halo/checkpoints/inkling2-v2b-merged",
+  "model_revision": null,
+  "panel_exit_code": 0,
+  "panel_stderr_tail": "",
+  "panel_stdout_tail": "{\n  \"arm\": \"challenger\",\n  \"by_family\": {\n    \"ambiguous-record\": {\n      \"episodes\": 12,\n      \"failure\": 0,\n      \"redundant_calls\": 0,\n      \"success\": 12,\n      \"timeout\": 0\n    },\n    \"budgeted-kit\": {\n      \"episodes\": 12,\n      \"failure\": 1,\n      \"redundant_calls\": 0,\n      \"success\": 11,\n      \"timeout\": 0\n    },\n    \"combined-remainders\": {\n      \"episodes\": 12,\n      \"failure\": 0,\n      \"redundant_calls\": 0,\n      \"success\": 12,\n      \"timeout\": 0\n    },\n    \"reservation-recovery\": {\n      \"episodes\": 12,\n      \"failure\": 0,\n      \"redundant_calls\": 0,\n      \"success\": 12,\n      \"timeout\": 0\n    },\n    \"stable-priority-order\": {\n      \"episodes\": 12,\n      \"failure\": 0,\n      \"redundant_calls\": 0,\n      \"success\": 12,\n      \"timeout\": 0\n    }\n  },\n  \"decode_seed\": 37,\n  \"elapsed_seconds\": 79.424231,\n  \"episodes\": 60,\n  \"model\": \"inkling-2-mini-v2b\",\n  \"observed_tokens\": {\n    \"completion_tokens\": 16530,\n    \"note\": \"lower bounds when any response omitted usage\",\n    \"observed_for_all_episodes\": true,\n    \"prompt_tokens\": 23077\n  },\n  \"panel\": \"complete\",\n  \"scope\": \"descriptive development run; not a promotion decision\"\n}\n",
+  "panel_summary": {
+    "arm": "challenger",
+    "by_family": {
+      "ambiguous-record": {
+        "episodes": 12,
+        "failure": 0,
+        "redundant_calls": 0,
+        "success": 12,
+        "timeout": 0
+      },
+      "budgeted-kit": {
+        "episodes": 12,
+        "failure": 1,
+        "redundant_calls": 0,
+        "success": 11,
+        "timeout": 0
+      },
+      "combined-remainders": {
+        "episodes": 12,
+        "failure": 0,
+        "redundant_calls": 0,
+        "success": 12,
+        "timeout": 0
+      },
+      "reservation-recovery": {
+        "episodes": 12,
+        "failure": 0,
+        "redundant_calls": 0,
+        "success": 12,
+        "timeout": 0
+      },
+      "stable-priority-order": {
+        "episodes": 12,
+        "failure": 0,
+        "redundant_calls": 0,
+        "success": 12,
+        "timeout": 0
+      }
+    },
+    "decode_seed": 37,
+    "elapsed_seconds": 79.424231,
+    "episodes": 60,
+    "model": "inkling-2-mini-v2b",
+    "observed_tokens": {
+      "completion_tokens": 16530,
+      "note": "lower bounds when any response omitted usage",
+      "observed_for_all_episodes": true,
+      "prompt_tokens": 23077
+    },
+    "panel": "complete",
+    "scope": "descriptive development run; not a promotion decision"
+  },
+  "payload_sha256": {
+    "audit_stock_release.py": "d5ab3f3a559782798ee696bb0f8c52ad75887ced5b0586372cdbda605bef0c3d",
+    "coding_eval/__init__.py": "e3b3fc9f70dbb5986d045b9b4390e9658fd67a9dd8fc7a4815db7bd285ee936b",
+    "coding_eval/runner.py": "579cb971a9cafd079780f5af1246a0b6c8a260c17abf2ba5a8614dd674aeecb7",
+    "coding_eval/tasks.py": "0065cbea739a8124363542804051c810a4f5831c40fac40aeb6799326cb48767",
+    "coding_eval/tools.py": "d1631f527048cc8c1c516f38e954d43fdc0f182ba1c09e3102b4bbd0951f0db5",
+    "engineering/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "engineering/ep2_preflight.py": "858462fb7560db8220d138e33c620210ebacc30558ddb6c18aba10044b64f779",
+    "pilot/families.py": "a65b8799bef4f455dafbf4c8e1930ddec0d0633ccbd43809249e30097cfdb614",
+    "pilot/grade.py": "6dd004bbb2e04cbe2a765a815554c4597ffac80bb9955e9746d158cd410d7699",
+    "pilot/prepare.py": "075039e3fa0e654200843159ce2007f1112a4dad4a49b39942bc430085efa277",
+    "pilot/probe_stock_endpoint.py": "2c6871bd96179fee25b359c23e3d4a49ad36c7926d1e3b0f43c960fb85206be7",
+    "pilot/run_panel.py": "7db7501b39074cf1860a0f585364aa21625a6fd72de3901fd6f1245dc510b328"
+  },
+  "phase": "v2b-gate",
+  "run_id": "20261203T011937Z",
+  "scope": "merged v2b continuation model, same 60-case panel + 24-task coding suite; fast gate against stock and SFT-v1",
+  "served_id": "inkling-2-mini-v2b",
+  "server_error": null,
+  "server_exit_code": 0,
+  "server_log_tail": "   127.0.0.1:34493 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:46187 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:59605 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:40285 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:51270 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:60137 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=4) INFO 12-03 01:27:29 [loggers.py:347] Engine 000: Avg prompt throughput: 719.9 tokens/s, Avg generation throughput: 182.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 30 reqs, GPU KV cache usage: 0.2%, Prefix cache hit rate: 80.5%\nINFO:     127.0.0.1:37502 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:40371 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:39400 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:26389 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:18682 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:55351 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:40411 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:64946 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:23707 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:26453 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:47160 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:48461 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:60080 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:61690 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:39645 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:57764 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:40104 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:62860 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:45097 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:22632 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:30602 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:64686 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:22667 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:55205 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:20511 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:53929 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:45917 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:45704 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:40922 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:22707 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:54569 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:19654 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:62038 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=4) INFO 12-03 01:27:39 [loggers.py:347] Engine 000: Avg prompt throughput: 703.3 tokens/s, Avg generation throughput: 182.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 33 reqs, GPU KV cache usage: 0.3%, Prefix cache hit rate: 81.9%\nINFO:     127.0.0.1:28298 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:54409 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:49075 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:44128 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:29184 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:36182 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:48075 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=4) INFO 12-03 01:27:42 [launcher.py:263] [shutdown] API server: shutdown triggered\n(APIServer pid=4) INFO 12-03 01:27:42 [launcher.py:276] [shutdown] API server: stopping engine client mode=abort timeout=0s\n(APIServer pid=4) INFO 12-03 01:27:42 [core_client.py:825] [shutdown] MPClient: start timeout=0s\n(APIServer pid=4) INFO 12-03 01:27:42 [core_client.py:827] [shutdown] MPClient: stopping engine manager\n(APIServer pid=4) INFO 12-03 01:27:42 [utils.py:659] [shutdown] Process manager: send sigterm to process EngineCore\n(EngineCore pid=72) INFO 12-03 01:27:42 [core.py:1712] [shutdown] EngineCore: trigger received signal=SIGTERM\n(EngineCore pid=72) INFO 12-03 01:27:42 [core.py:1910] [shutdown] EngineCore: start mode=abort timeout=0s\n(EngineCore pid=72) INFO 12-03 01:27:42 [core.py:1941] [shutdown] EngineCore: request processing complete; starting resource teardown\n(EngineCore pid=72) INFO 12-03 01:27:42 [core.py:1760] [shutdown] EngineCore: exiting busy loop\n(APIServer pid=4) WARNING 12-03 01:27:42 [utils.py:679] [shutdown] Process manager: force killing remaining processes count=1\n(APIServer pid=4) WARNING 12-03 01:27:42 [utils.py:684] [shutdown] Process manager: force killing remaining process EngineCore pid 72\n(APIServer pid=4) INFO 12-03 01:27:42 [core_client.py:829] [shutdown] MPClient: engine manager stopped\n(APIServer pid=4) INFO 12-03 01:27:42 [core_client.py:830] [shutdown] MPClient: cleaning up background resources\n(APIServer pid=4) INFO 12-03 01:27:42 [core_client.py:832] [shutdown] MPClient: complete\n(APIServer pid=4) INFO 12-03 01:27:42 [launcher.py:285] [shutdown] API server: engine client stopped\n(APIServer pid=4) INFO 12-03 01:27:42 [launcher.py:288] [shutdown] API server: signalling HTTP server shutdown\n(APIServer pid=4) INFO 12-03 01:27:42 [launcher.py:311] [shutdown] API server: shutting down FastAPI HTTP server\nINFO:     Shutting down\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete.\n/usr/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-riz1nd8f'}\n  warnings.warn(\n",
+  "server_ready": true,
+  "server_ready_seconds": 355.103,
+  "sft_v1": {
+    "app_id": "ap-UJBhUflrdJmmNcp1ZYhgNZ",
+    "coding_success": 20,
+    "panel_success": 56
+  },
+  "started_at_utc": "2026-12-03T01:25:39.850440+00:00",
+  "stock_baseline": {
+    "app_id": "ap-3yyqPbCtRwQOsngStmNVLV",
+    "coding_success": 9,
+    "panel_success": 60
+  },
+  "volume": "halo-mini-ep2-smoke"
+}
