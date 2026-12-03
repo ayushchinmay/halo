@@ -1,0 +1,39 @@
+{
+  "by_kind": {
+    "algorithmic": 96,
+    "cli-recovery": 60,
+    "multi-file": 320
+  },
+  "by_track": {
+    "agentic": {
+      "dev": 18,
+      "train": 54
+    },
+    "coding": {
+      "dev": 92,
+      "train": 384
+    },
+    "tooluse": {
+      "dev": 24,
+      "train": 72
+    }
+  },
+  "dev": 134,
+  "dev_file_sha256": "d49c77b57cfbf5bcc49f9222497bd2026b189dfbeb008e585e912ac3abc050a0",
+  "dev_sha256": "9df10352d53dc3793777cfa418c87f33903996aa32e5b43eabf7c021b85962d6",
+  "disjointness": "normalized exact uniqueness and Jaccard <= 0.85 against all 24 coding eval and 60 pilot dev prompts",
+  "harnesses": {
+    "hermes": 56,
+    "opencode": 56,
+    "pi": 56
+  },
+  "positives": "no tool-error observation, no repeated tool call, concise reasoning; generated without a teacher model",
+  "schema": 2,
+  "scope": "v2 synthetic oracle trajectories; no teacher API, no final split",
+  "split_rule": "coding variants divisible by 6 are dev; tool/agentic variant 3 is dev; harnesses stay together",
+  "total": 644,
+  "train": 510,
+  "train_file_sha256": "0a11947f0639d4b70fead520669abec092e7e9b694fb605f3c13e6e1d23cf62b",
+  "train_sha256": "64a89855e11a93483af38cd3a0f6c72d20c10408dbdae8db2879f201730f3c68",
+  "verification": "every coding case fails hidden tests before the repair and passes after; tool/agentic state machines verify final state"
+}

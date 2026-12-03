@@ -1,0 +1,48 @@
+# Stage 2 SMPO on the v2 anti-loop preference set, initialized from the merged v2 SFT base.
+model_name_or_path: /mnt/halo/checkpoints/inkling2-v2-sft-r16-merged
+model_revision: fcd43a4241eb71e9f56f5f4d4bb125438cc613d9
+attn_implementation: sdpa
+moe_balancing: none
+
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+dataset:
+- /mnt/halo/step2-v2/preference/train.jsonl
+tools_field: tools
+test_size: 0.02
+
+beta: 1.0
+target_margin: 0.4
+initial_margin: 0.2
+chosen_sft_ratio: 0.75
+loss_type: smooth_lower_bound
+
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 5.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 1.0
+
+max_length: 6144
+max_prompt_length: 2048
+max_completion_length: 4096
+
+output_dir: /mnt/halo/checkpoints/inkling2-v2-smpo-r16
+save_strategy: steps
+save_steps: 40
+save_total_limit: 2
+save_only_model: true
+eval_strategy: "no"
+logging_steps: 1
+report_to: none
+seed: 42
+data_seed: 42
