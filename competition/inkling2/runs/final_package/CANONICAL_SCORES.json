@@ -1,12 +1,13 @@
 {
  "schema": 1,
- "generated_utc": "2026-12-09T17:40:48Z",
+ "generated_utc": "2026-12-09T20:13:06Z",
  "description": "Canonical White Circle Halo 1.3.0 v2b benchmark receipt. Arms are never blended: Stock, v2b-merged (B200 champion), v2b-repro (RTX PRO 6000 1-command repro).",
  "arms": {
   "stock": {
    "hardware": "B200 (archived reference) / RTX PRO 6000 (matched re-runs)",
    "hf_model": "thinkingmachines/Inkling-2-Mini",
-   "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9"
+   "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+   "matched_rtx_job": "ayushchinmay HF job stock-matched-rtx (6b19a73c27757469b9703641), outputs/stock-rtx-matched/"
   },
   "v2b_merged": {
    "hardware": "B200",
@@ -51,18 +52,37 @@
    ],
    "stock": {
     "arm": "stock",
-    "hardware": "B200",
-    "seeds_run": [
-     37
+    "hardware": "RTX PRO 6000",
+    "three_seed": {
+     "success": [
+      7,
+      6,
+      9
+     ],
+     "mean": 7.33,
+     "sd": 1.53,
+     "mean_pct": 30.54,
+     "seeds": [
+      37,
+      107,
+      271
+     ],
+     "source": "ayushchinmay/v7-stage1:outputs/stock-rtx-matched/coding_seed*.json"
+    },
+    "archived_b200": {
+     "success": 9,
+     "pct": 37.5,
+     "seeds": [
+      37
+     ],
+     "source": "competition/inkling2/runs/20261202-stock-baseline/coding.json"
+    },
+    "sources": [
+     "ayushchinmay/v7-stage1:outputs/stock-rtx-matched/coding_seed37.json",
+     "ayushchinmay/v7-stage1:outputs/stock-rtx-matched/coding_seed107.json",
+     "ayushchinmay/v7-stage1:outputs/stock-rtx-matched/coding_seed271.json"
     ],
-    "success": [
-     9
-    ],
-    "per_seed_pct": [
-     37.5
-    ],
-    "source": "competition/inkling2/runs/20261202-stock-baseline/coding.json",
-    "note": "seed 37 only; Stock was not re-run on seeds 107/271"
+    "note": "matched RTX PRO 6000 re-run of the archived B200 seed-37 baseline"
    },
    "v2b_merged": {
     "arm": "v2b-merged",
@@ -118,16 +138,22 @@
   },
   "humaneval_plus_164": {
    "suite": "humaneval_plus_matched (/164)",
-   "conditions": "T=0, max_tokens=1024, seed 37, one pass",
+   "conditions": "T=0, max_tokens=1024, seed 37, one pass, ast-v1 sanitization",
    "stock": {
     "arm": "stock",
-    "hardware": "B200",
-    "solved": 100,
+    "hardware": "RTX PRO 6000",
+    "solved": 93,
     "tasks": 164,
-    "pct": 60.98,
-    "cutoff_pct": 32.32,
-    "mean_completion_tokens": 724.5,
-    "source": "ayushchinmay/v7-stage1:outputs/v2b-baseline-fix/humaneval-chat-stock.json"
+    "pct": 56.71,
+    "cutoff_pct": 39.02,
+    "mean_completion_tokens": 740.8,
+    "source": "ayushchinmay/v7-stage1:outputs/stock-rtx-matched/humaneval.json",
+    "archived_b200": {
+     "solved": 100,
+     "pct": 60.98,
+     "source": "ayushchinmay/v7-stage1:outputs/v2b-baseline-fix/humaneval-chat-stock.json"
+    },
+    "note": "matched RTX PRO 6000 re-run, T=0, 1024 tokens, ast-v1; B200 archived value kept as reference"
    },
    "v2b_merged": {
     "arm": "v2b-merged",
@@ -160,17 +186,37 @@
    ],
    "stock": {
     "arm": "stock",
-    "hardware": "B200",
-    "seeds_run": [
-     37
+    "hardware": "RTX PRO 6000",
+    "three_seed": {
+     "success": [
+      59,
+      60,
+      60
+     ],
+     "mean": 59.67,
+     "sd": 0.58,
+     "mean_pct": 99.45,
+     "seeds": [
+      37,
+      107,
+      271
+     ],
+     "source": "ayushchinmay/v7-stage1:outputs/stock-rtx-matched/panel_seed*.json"
+    },
+    "archived_b200": {
+     "success": 60,
+     "pct": 100.0,
+     "seeds": [
+      37
+     ],
+     "source": "competition/inkling2/runs/20261202-stock-baseline/panel-rows.json"
+    },
+    "sources": [
+     "ayushchinmay/v7-stage1:outputs/stock-rtx-matched/panel_seed37.json",
+     "ayushchinmay/v7-stage1:outputs/stock-rtx-matched/panel_seed107.json",
+     "ayushchinmay/v7-stage1:outputs/stock-rtx-matched/panel_seed271.json"
     ],
-    "success": [
-     60
-    ],
-    "episodes": 60,
-    "pct": 100.0,
-    "source": "competition/inkling2/runs/20261202-stock-baseline/panel-rows.json",
-    "note": "seed 37 only (60/60)"
+    "note": "matched RTX PRO 6000 re-run of the archived B200 seed-37 baseline (60/60)"
    },
    "v2b_merged": {
     "arm": "v2b-merged",
@@ -350,15 +396,24 @@
    "leakage": "256/510 data-v2 rows share invariant task-instruction grams with these variants",
    "stock": {
     "arm": "stock",
-    "hardware": "B200",
+    "hardware": "RTX PRO 6000",
     "seeds_run": [
      37
     ],
-    "solved": 11,
+    "solved": 10,
     "tasks": 50,
-    "pct": 22.0,
-    "source": "competition/inkling2/runs/20261203-deep/stock-repo.json",
-    "note": "seed 37 only"
+    "pct": 20.0,
+    "cutoff_pct": 42.0,
+    "source": "ayushchinmay/v7-stage1:outputs/stock-rtx-matched/repo_seed37.json",
+    "archived_b200": {
+     "solved": 11,
+     "pct": 22.0,
+     "seeds": [
+      37
+     ],
+     "source": "competition/inkling2/runs/20261203-deep/stock-repo.json"
+    },
+    "note": "matched RTX seed 37 only: seeds 107/271 were dropped by the 60-minute budget guard because Stock Repo episodes are long (1,908 mean tokens, 42% loop/cutoff). Held-out template variants, not an independent distribution."
    },
    "v2b_merged": {
     "arm": "v2b-merged",
@@ -461,6 +516,28 @@
    "ledger_check": "18 tasks in runs/airbench/v2b-hard-coding/ledger.json, 12 UNABLE_TO_SOLVE -> 6 solved",
    "source": "runs/airbench/v2b-hard-coding/"
   }
+ },
+ "matched_rtx_job": {
+  "id": "6b19a73c27757469b9703641",
+  "name": "stock-matched-rtx",
+  "flavor": "rtx-pro-6000",
+  "image": "vllm/vllm-openai:inkling-2-mini",
+  "harness": "ayushchinmay/v7-stage1:stock-rtx-matched/stock_matched_eval.sh",
+  "started_utc": "2026-12-09T19:08:50Z",
+  "finished_utc": "2026-12-09T20:08:51Z",
+  "runtime_secs": 3600,
+  "rate_usd_per_hour": 2.75,
+  "cost_usd": 2.75,
+  "hf_balance_before_usd": 5.1971,
+  "hf_balance_after_usd": 2.4471,
+  "suite_order": [
+   "Coding/24 seeds 37,107,271",
+   "Panel/60 seeds 37,107,271",
+   "HumanEval+/164 seed 37",
+   "Repo/50 seed 37"
+  ],
+  "skipped": "Repo/50 seeds 107 and 271 \u2014 dropped by the internal 60-minute budget guard (4 s left after seed 37)",
+  "other_spend": "none: no Modal, no OpenRouter, no second GPU job"
  },
  "source_roots": {
   "repo": "ayushchinmay/halo-private @ ft-inkling (competition/inkling2/...)",

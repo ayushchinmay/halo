@@ -1,5 +1,7 @@
 # SUBMISSION — ft-inkling
 
+![Matched benchmark comparison: Stock Inkling-2-Mini, the B200 champion and the RTX reproduction](./assets/hero_benchmark_comparison.png)
+
 **Track:** `ft-inkling` · **Model:** `thinkingmachines/Inkling-2-Mini` · **Team lead:** @ayushchinmay
 **Branch of the public fork that holds the final code:** `ft-inkling`
 **Checkpoint:** `ayushchinmay/inkling2-v2b-merged` (5 shards, 19.55 GB) ·
@@ -7,27 +9,28 @@
 
 ## Headline result
 
-24-task coding/tool-recovery suite, temperature 0, max_tokens 1024, 10 turns, **three seeds
-(37 / 107 / 271)**, one B200:
+24-task coding/tool-recovery suite, temperature 0, max_tokens 1024, 10 turns. Stock is now measured on
+the **same RTX PRO 6000** as the reproduction, three seeds (37 / 107 / 271):
 
-> **9/24 (37.5%) → 21/24 (87.5%)**, stable on all three seeds.
-> Tool errors **21 → 1**. Completion tokens **34,873 → 7,824**.
+> **7 / 6 / 9 = 7.33 ± 1.53 of 24 (30.5%) → 21 / 21 / 21 of 24 (87.5%)** on the champion.
+> The archived B200 Stock baseline was 9/24 (37.5%); the matched RTX floor is 7.33.
 
-| Suite (zero-overlap) | Stock | **v2b (B200)** | repro (RTX PRO 6000) |
+| Suite (zero-overlap) | Stock (RTX PRO 6000, matched) | **v2b (B200)** | repro (RTX PRO 6000) |
 |---|---|---|---|
-| Coding /24, 3 seeds | 9/24 (37.5%) | **21 / 21 / 21 (87.5%)** | 21 / 23 / 23 (93.1%) |
-| HumanEval+ /164, T=0 | 100/164 (61.0%) | **118/164 (72.0%)** | 106/164 (64.6%) |
-| Panel /60, 3 seeds | 60/60 (100%) | **59 / 58 / 58 (97.2%)** | 58 / 56 / 56 (94.4%) |
-| Multi-IF /50 (loose/strict) | 70 / 68 | **56 / 54** | 54 / 52 |
+| Coding /24, 3 seeds | 7 / 6 / 9 (30.5%) | **21 / 21 / 21 (87.5%)** | 21 / 23 / 23 (93.1%) |
+| HumanEval+ /164, T=0 | 93/164 (56.7%), cutoff 39.0% | **118/164 (72.0%)** | 106/164 (64.6%) |
+| Panel /60, 3 seeds | 59 / 60 / 60 (99.4%) | **59 / 58 / 58 (97.2%)** | 58 / 56 / 56 (94.4%) |
+| Multi-IF /50 (loose/strict) | **66 / 62** | 56 / 54 | 54 / 52 |
 | MultiChallenge /266 (strict) | 148/266 (55.6%) | **123/254 (48.4%)** | 117/266 (44.0%) |
 
-| Held-out **template variants** (not independent) | Stock | **v2b (B200)** | repro |
+| Held-out **template variants** (not independent) | Stock (RTX) | **v2b (B200)** | repro |
 |---|---|---|---|
-| Repo /50, 3 seeds | 11/50 (22.0%) | **35/50 (70.0%)** | 35 / 35 / 36 (70.7%) |
+| Repo /50 (template variants) | 10/50 (20.0%) — seed 37 only | **35/50 (70.0%)** | 35 / 35 / 36 (70.7%) |
 
 Full per-number provenance, hardware and notes: `competition/inkling2/runs/final_package/CANONICAL_SCORES.json`.
 The repro column is a **separate build**; it reproduces the recipe, not these metrics, and is never
-blended into the champion column.
+blended into the champion column. Stock Repo is one seed: the matched job's 60-minute budget guard
+dropped seeds 107/271 because Stock Repo episodes are long (42% loop/cutoff).
 
 ## Reproduce it (one command, 27 minutes)
 
@@ -72,6 +75,8 @@ quarantined** for prompt overlap and is not cited anywhere.
 
 ## Four engineering findings
 
+![Merge integrity by block and the damping / CoT-drop ledger](./assets/engineering_diagnostics.png)
+
 1. **BF16 sub-ULP truncation vs round-to-nearest-even.** The first merge pass truncated attention
    weights by sub-ULP instead of rounding; loss looked fine, but `‖ΔW‖_F` collapsed toward the
    uniform-truncation floor (0.356). The receipt now asserts RNE: 120/120 keys, block norms
@@ -90,10 +95,13 @@ quarantined** for prompt overlap and is not cited anywhere.
 
 ## What this is not
 
-Not a clean sweep: instruction following regresses (Multi-IF 70/68 → 56/54; MultiChallenge strict
-148/266 → 123/254; cutoff 8.27% → 15.35%), long-horizon tasks stay 0/2, and there is no holdout
-beyond the v2 dev split. Local RTX 5070 Ti Airbench results (6/12 Everyday files, 6/18 Hard coding
-v2, loop guard on 8/18) are unmatched OOD diagnostics and are not claimed as judged results.
+![MultiChallenge grader audit: unguarded vs strict, and the sub-axis breakdown](./assets/multichallenge_audit.png)
+
+Not a clean sweep: instruction following regresses (Multi-IF **66/62 → 56/54** on the same RTX
+hardware; MultiChallenge strict 148/266 → 123/254, cutoff 8.27% → 15.35%), long-horizon tasks stay
+0/2, and there is no holdout beyond the v2 dev split. Local RTX 5070 Ti Airbench results (6/12
+Everyday files, 6/18 Hard coding v2, loop guard on 8/18) are unmatched OOD diagnostics and are not
+claimed as judged results.
 
 ## Still to fill before `final_review: true`
 
