@@ -83,6 +83,7 @@ def run_case(case, endpoint, model, seed, root, timeout):
                                      {"command": {"type": "string"}}, ["command"])]
     messages = [{"role": "system", "content": SYSTEM_PROMPT + " Keep reasoning under 50 words."},
                 {"role": "user", "content": case.prompt}]
+    transcript = []
     turns = calls = errors = completion_tokens = 0
     finished = False
     finish_reason = None
@@ -98,6 +99,11 @@ def run_case(case, endpoint, model, seed, root, timeout):
         usage = response.get("usage", {})
         completion_tokens += usage.get("completion_tokens") or 0
         message = choice.get("message") or {}
+        transcript.append({
+            "role": message.get("role", "assistant"), "content": message.get("content"),
+            "reasoning_content": message.get("reasoning_content"), "tool_calls": message.get("tool_calls"),
+            "finish_reason": finish_reason, "usage": usage,
+        })
         pending = message.get("tool_calls") or []
         if not pending:
             break
@@ -129,8 +135,11 @@ def run_case(case, endpoint, model, seed, root, timeout):
         if finished:
             break
     graded = grade(case, repo, root)
+    last_output = transcript[-1] if transcript else {}
     return {
         "id": case.id, "kind": case.kind, "passed": graded["passed"],
+        "content": last_output.get("content"), "reasoning_content": last_output.get("reasoning_content"),
+        "finish_reason": finish_reason, "usage": last_output.get("usage"), "transcript": transcript,
         "tool_calls": calls, "tool_errors": errors,
         "loop_or_cutoff": (turns >= MAX_TURNS or calls >= MAX_CALLS or finish_reason == "length"
                            or not finished),

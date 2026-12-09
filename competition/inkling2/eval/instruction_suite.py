@@ -93,7 +93,8 @@ def main() -> int:
             "temperature": 0, "seed": args.seed, "max_tokens": 128,
         }, args.timeout)
         choice = response["choices"][0]
-        text = (choice.get("message") or {}).get("content") or ""
+        message = choice.get("message") or {}
+        text = message.get("content") or ""
         usage = response.get("usage", {})
         try:
             passed = bool(check(text))
@@ -101,7 +102,9 @@ def main() -> int:
             passed = False
         rows.append({"id": name, "passed": passed, "finish_reason": choice.get("finish_reason"),
                      "completion_tokens": usage.get("completion_tokens"),
-                     "elapsed_seconds": round(time.monotonic() - started, 3), "text": text[:500]})
+                     "elapsed_seconds": round(time.monotonic() - started, 3), "text": text[:500],
+                     "content": message.get("content"), "reasoning_content": message.get("reasoning_content"),
+                     "usage": usage})
         print(f"{name} pass={passed}", flush=True)
     total = len(rows)
     summary = {"benchmark": "ifeval_style", "tasks": total,

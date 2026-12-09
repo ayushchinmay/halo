@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+modal_eval_bundle/
+data-v3/
+modal_eval_matrix.py
+modal_reproduce_v2b.py

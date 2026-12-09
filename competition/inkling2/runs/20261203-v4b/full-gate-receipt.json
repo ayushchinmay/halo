@@ -1,0 +1,3300 @@
+{
+  "authorized_ceiling_usd": 6.0,
+  "canary": false,
+  "coding_exit_code": 0,
+  "coding_stderr_tail": "",
+  "coding_stdout_tail": "{\n  \"by_category\": {\n    \"abstain\": {\n      \"episodes\": 2,\n      \"success\": 2,\n      \"timeouts\": 0,\n      \"tool_errors\": 0\n    },\n    \"feature\": {\n      \"episodes\": 6,\n      \"success\": 5,\n      \"timeouts\": 0,\n      \"tool_errors\": 0\n    },\n    \"fix\": {\n      \"episodes\": 6,\n      \"success\": 5,\n      \"timeouts\": 0,\n      \"tool_errors\": 5\n    },\n    \"long\": {\n      \"episodes\": 2,\n      \"success\": 0,\n      \"timeouts\": 0,\n      \"tool_errors\": 0\n    },\n    \"multi\": {\n      \"episodes\": 4,\n      \"success\": 3,\n      \"timeouts\": 0,\n      \"tool_errors\": 0\n    },\n    \"recover\": {\n      \"episodes\": 4,\n      \"success\": 4,\n      \"timeouts\": 0,\n      \"tool_errors\": 0\n    }\n  },\n  \"decode_seed\": 37,\n  \"model\": \"inkling-2-mini-v4b\",\n  \"observed_tokens\": {\n    \"completion_tokens\": 8290,\n    \"prompt_tokens\": 201570\n  },\n  \"scope\": \"development screening; not a final split\",\n  \"success\": 19,\n  \"success_rate\": 0.791667,\n  \"suite\": \"coding-tool-recovery-v1\",\n  \"tasks\": 24,\n  \"timeouts\": 0,\n  \"tool_calls\": 137,\n  \"tool_errors\": 5\n}\n",
+  "coding_summary": {
+    "by_category": {
+      "abstain": {
+        "episodes": 2,
+        "success": 2,
+        "timeouts": 0,
+        "tool_errors": 0
+      },
+      "feature": {
+        "episodes": 6,
+        "success": 5,
+        "timeouts": 0,
+        "tool_errors": 0
+      },
+      "fix": {
+        "episodes": 6,
+        "success": 5,
+        "timeouts": 0,
+        "tool_errors": 5
+      },
+      "long": {
+        "episodes": 2,
+        "success": 0,
+        "timeouts": 0,
+        "tool_errors": 0
+      },
+      "multi": {
+        "episodes": 4,
+        "success": 3,
+        "timeouts": 0,
+        "tool_errors": 0
+      },
+      "recover": {
+        "episodes": 4,
+        "success": 4,
+        "timeouts": 0,
+        "tool_errors": 0
+      }
+    },
+    "decode_seed": 37,
+    "model": "inkling-2-mini-v4b",
+    "observed_tokens": {
+      "completion_tokens": 8290,
+      "prompt_tokens": 201570
+    },
+    "scope": "development screening; not a final split",
+    "success": 19,
+    "success_rate": 0.791667,
+    "suite": "coding-tool-recovery-v1",
+    "tasks": 24,
+    "timeouts": 0,
+    "tool_calls": 137,
+    "tool_errors": 5
+  },
+  "cost_bound": {
+    "ceiling_usd": 5.5869,
+    "cpu_cores": 8,
+    "function_timeout_seconds": 2400.0,
+    "gpu": "B200:1",
+    "memory_mib": 65536,
+    "rate_card": {
+      "b200_gpu_second": 0.002081,
+      "cpu_core_second": 1.31e-05,
+      "gib_second": 2.22e-06,
+      "read_on": "2026-12-03",
+      "source": "https://modal.com/pricing"
+    }
+  },
+  "elapsed_seconds": 1163.692,
+  "humaneval_exit_code": 0,
+  "humaneval_limit": 0,
+  "humaneval_stderr_tail": "",
+  "humaneval_stdout_tail": "82 pass=False\n[84/164] HumanEval/83 pass=False\n[85/164] HumanEval/84 pass=False\n[86/164] HumanEval/85 pass=False\n[87/164] HumanEval/86 pass=False\n[88/164] HumanEval/87 pass=False\n[89/164] HumanEval/88 pass=False\n[90/164] HumanEval/89 pass=False\n[91/164] HumanEval/90 pass=False\n[92/164] HumanEval/91 pass=False\n[93/164] HumanEval/92 pass=False\n[94/164] HumanEval/93 pass=False\n[95/164] HumanEval/94 pass=False\n[96/164] HumanEval/95 pass=False\n[97/164] HumanEval/96 pass=False\n[98/164] HumanEval/97 pass=False\n[99/164] HumanEval/98 pass=False\n[100/164] HumanEval/99 pass=False\n[101/164] HumanEval/100 pass=False\n[102/164] HumanEval/101 pass=False\n[103/164] HumanEval/102 pass=False\n[104/164] HumanEval/103 pass=True\n[105/164] HumanEval/104 pass=False\n[106/164] HumanEval/105 pass=False\n[107/164] HumanEval/106 pass=False\n[108/164] HumanEval/107 pass=True\n[109/164] HumanEval/108 pass=False\n[110/164] HumanEval/109 pass=False\n[111/164] HumanEval/110 pass=True\n[112/164] HumanEval/111 pass=False\n[113/164] HumanEval/112 pass=False\n[114/164] HumanEval/113 pass=False\n[115/164] HumanEval/114 pass=True\n[116/164] HumanEval/115 pass=False\n[117/164] HumanEval/116 pass=False\n[118/164] HumanEval/117 pass=True\n[119/164] HumanEval/118 pass=False\n[120/164] HumanEval/119 pass=False\n[121/164] HumanEval/120 pass=False\n[122/164] HumanEval/121 pass=False\n[123/164] HumanEval/122 pass=False\n[124/164] HumanEval/123 pass=True\n[125/164] HumanEval/124 pass=False\n[126/164] HumanEval/125 pass=False\n[127/164] HumanEval/126 pass=False\n[128/164] HumanEval/127 pass=False\n[129/164] HumanEval/128 pass=False\n[130/164] HumanEval/129 pass=False\n[131/164] HumanEval/130 pass=False\n[132/164] HumanEval/131 pass=False\n[133/164] HumanEval/132 pass=False\n[134/164] HumanEval/133 pass=False\n[135/164] HumanEval/134 pass=False\n[136/164] HumanEval/135 pass=False\n[137/164] HumanEval/136 pass=False\n[138/164] HumanEval/137 pass=False\n[139/164] HumanEval/138 pass=False\n[140/164] HumanEval/139 pass=False\n[141/164] HumanEval/140 pass=False\n[142/164] HumanEval/141 pass=False\n[143/164] HumanEval/142 pass=True\n[144/164] HumanEval/143 pass=False\n[145/164] HumanEval/144 pass=True\n[146/164] HumanEval/145 pass=False\n[147/164] HumanEval/146 pass=True\n[148/164] HumanEval/147 pass=False\n[149/164] HumanEval/148 pass=True\n[150/164] HumanEval/149 pass=False\n[151/164] HumanEval/150 pass=False\n[152/164] HumanEval/151 pass=False\n[153/164] HumanEval/152 pass=False\n[154/164] HumanEval/153 pass=False\n[155/164] HumanEval/154 pass=False\n[156/164] HumanEval/155 pass=False\n[157/164] HumanEval/156 pass=False\n[158/164] HumanEval/157 pass=False\n[159/164] HumanEval/158 pass=True\n[160/164] HumanEval/159 pass=False\n[161/164] HumanEval/160 pass=False\n[162/164] HumanEval/161 pass=False\n[163/164] HumanEval/162 pass=True\n[164/164] HumanEval/163 pass=False\n{\n  \"benchmark\": \"humaneval_plus\",\n  \"loop_or_cutoff_rate_pct\": 51.83,\n  \"mean_completion_tokens\": 557.3,\n  \"solve_rate_pct\": 32.93,\n  \"solved\": 54,\n  \"tasks\": 164,\n  \"tool_error_rate_pct\": 0.0\n}\n",
+  "humaneval_summary": {
+    "benchmark": "humaneval_plus",
+    "loop_or_cutoff_rate_pct": 51.83,
+    "mean_completion_tokens": 557.3,
+    "rows": [
+      {
+        "completion_tokens": 62,
+        "detail": "",
+        "elapsed_seconds": 0.437,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/0"
+      },
+      {
+        "completion_tokens": 131,
+        "detail": "",
+        "elapsed_seconds": 0.74,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/1"
+      },
+      {
+        "completion_tokens": 11,
+        "detail": "",
+        "elapsed_seconds": 0.171,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/2"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "",
+        "elapsed_seconds": 4.923,
+        "finish_reason": "length",
+        "passed": true,
+        "task_id": "HumanEval/3"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpj7abhllq/solution.py\", line 30\n    mean_absolute_deviation([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0\n                            ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.82,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/4"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "",
+        "elapsed_seconds": 4.892,
+        "finish_reason": "length",
+        "passed": true,
+        "task_id": "HumanEval/5"
+      },
+      {
+        "completion_tokens": 30,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp_ek5kx58/solution.py\", line 47, in <module>\n    check(parse_nested_parens)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp_ek5kx58/solution.py\", line 45, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmp_ek5kx58/solution.py\", line 12, in parse_nested_parens\n    return [_parse_nested_parens(paren_group) for paren_group in paren_string.split()]\n            ^^^^^^^^^^^^^^^^^^^^\nNameError: name '_parse_nested_parens' is not defined. Did you mean: 'parse_nested_parens'?\n",
+        "elapsed_seconds": 0.266,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/6"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmp5i6jup8m/solution.py\", line 45\n    filter_by_substring(['abc', 'bacd', 'cde',\n                        ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.827,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/7"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpdxm0gv1x/solution.py\", line 27\n    sum_product([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, \n                ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.818,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/8"
+      },
+      {
+        "completion_tokens": 72,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp5xwntmdw/solution.py\", line 50, in <module>\n    check(rolling_max)\n    ~~~~~^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp5xwntmdw/solution.py\", line 48, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmp5xwntmdw/solution.py\", line 10, in rolling_max\n    max_so_far = numbers[0]\n                 ~~~~~~~^^^\nIndexError: list index out of range\n",
+        "elapsed_seconds": 0.511,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/9"
+      },
+      {
+        "completion_tokens": 59,
+        "detail": "",
+        "elapsed_seconds": 0.402,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/10"
+      },
+      {
+        "completion_tokens": 35,
+        "detail": "",
+        "elapsed_seconds": 0.282,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/11"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmprcrhjnni/solution.py\", line 74\n    longest(['a', 'bb'\n            ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.818,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/12"
+      },
+      {
+        "completion_tokens": 80,
+        "detail": "ommon_divisor(a - b, b)\n  File \"/mnt/halo/tmp/tmp6frz8sqa/solution.py\", line 17, in greatest_common_divisor\n    return greatest_common_divisor(a - b, b)\n  File \"/mnt/halo/tmp/tmp6frz8sqa/solution.py\", line 17, in greatest_common_divisor\n    return greatest_common_divisor(a - b, b)\n  [Previous line repeated 5 more times]\n  File \"/mnt/halo/tmp/tmp6frz8sqa/solution.py\", line 18, in greatest_common_divisor\n    return greatest_common_divisor(a, b - a)\n  File \"/mnt/halo/tmp/tmp6frz8sqa/solution.py\", line 18, in greatest_common_divisor\n    return greatest_common_divisor(a, b - a)\n  File \"/mnt/halo/tmp/tmp6frz8sqa/solution.py\", line 18, in greatest_common_divisor\n    return greatest_common_divisor(a, b - a)\n  [Previous line repeated 987 more times]\nRecursionError: maximum recursion depth exceeded\n",
+        "elapsed_seconds": 0.539,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/13"
+      },
+      {
+        "completion_tokens": 27,
+        "detail": "",
+        "elapsed_seconds": 0.25,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/14"
+      },
+      {
+        "completion_tokens": 25,
+        "detail": "",
+        "elapsed_seconds": 3.829,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/15"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^\nSyntaxError: invalid character '\u00a3' (U+00A3)\n",
+        "elapsed_seconds": 4.813,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/16"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmprnfshy7u/solution.py\", line 54\n    parse_music('o o| .| o| o| .| .|\n                ^\nSyntaxError: unterminated string literal (detected at line 54)\n",
+        "elapsed_seconds": 4.824,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/17"
+      },
+      {
+        "completion_tokens": 58,
+        "detail": "",
+        "elapsed_seconds": 0.394,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/18"
+      },
+      {
+        "completion_tokens": 31,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpotbiaxdp/solution.py\", line 46, in <module>\n    check(sort_numbers)\n    ~~~~~^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpotbiaxdp/solution.py\", line 44, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmpotbiaxdp/solution.py\", line 11, in sort_numbers\n    return ' '.join(sorted(numbers.split(), key=lambda x: int(x[0])))\n                    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpotbiaxdp/solution.py\", line 11, in <lambda>\n    return ' '.join(sorted(numbers.split(), key=lambda x: int(x[0])))\n                                                          ~~~^^^^^^\nValueError: invalid literal for int() with base 10: 't'\n",
+        "elapsed_seconds": 0.267,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/19"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpls3mbk95/solution.py\", line 34\n    find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, \n                          ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.815,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/20"
+      },
+      {
+        "completion_tokens": 53,
+        "detail": "",
+        "elapsed_seconds": 0.478,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/21"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp5w4g4rdg/solution.py\", line 89, in <module>\n    check(filter_integers)\n    ~~~~~^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp5w4g4rdg/solution.py\", line 87, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp5w4g4rdg/solution.py\", line 80, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 4.911,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/22"
+      },
+      {
+        "completion_tokens": 9,
+        "detail": "",
+        "elapsed_seconds": 0.162,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/23"
+      },
+      {
+        "completion_tokens": 41,
+        "detail": "",
+        "elapsed_seconds": 0.73,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/24"
+      },
+      {
+        "completion_tokens": 66,
+        "detail": "timeout",
+        "elapsed_seconds": 10.33,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/25"
+      },
+      {
+        "completion_tokens": 22,
+        "detail": "",
+        "elapsed_seconds": 0.262,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/26"
+      },
+      {
+        "completion_tokens": 31,
+        "detail": "",
+        "elapsed_seconds": 0.27,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/27"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpwmtqqdm3/solution.py\", line 49\n    concatenate.__doc__ = concatenate.__doc__.replace('\\n\n                                                      ^\nSyntaxError: unterminated string literal (detected at line 49)\n",
+        "elapsed_seconds": 4.816,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/28"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmp01t34ef_/solution.py\", line 46\n    filter_by_prefix(['abc', 'bcd', 'cde', 'array\n                                           ^\nSyntaxError: unterminated string literal (detected at line 46)\n",
+        "elapsed_seconds": 4.82,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/29"
+      },
+      {
+        "completion_tokens": 17,
+        "detail": "",
+        "elapsed_seconds": 0.226,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/30"
+      },
+      {
+        "completion_tokens": 57,
+        "detail": "",
+        "elapsed_seconds": 0.38,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/31"
+      },
+      {
+        "completion_tokens": 26,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpsseo8g9t/solution.py\", line 46, in <module>\n    check(find_zero)\n    ~~~~~^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpsseo8g9t/solution.py\", line 44, in check\n    assert _poly(*candidate(*inp), inp) <= 0.0001\n           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Value after * must be an iterable, not float\n",
+        "elapsed_seconds": 0.203,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/32"
+      },
+      {
+        "completion_tokens": 68,
+        "detail": "",
+        "elapsed_seconds": 0.481,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/33"
+      },
+      {
+        "completion_tokens": 12,
+        "detail": "",
+        "elapsed_seconds": 0.204,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/34"
+      },
+      {
+        "completion_tokens": 9,
+        "detail": "",
+        "elapsed_seconds": 0.185,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/35"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpvpbtnblo/solution.py\", line 76\n    fizz_buzz(100000000000000000000000000000000000000000000000000000000\n             ^\nSyntaxError: '(' was never closed\n",
+        "elapsed_seconds": 4.824,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/36"
+      },
+      {
+        "completion_tokens": 137,
+        "detail": "",
+        "elapsed_seconds": 0.787,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/37"
+      },
+      {
+        "completion_tokens": 124,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpu3rz7d42/solution.py\", line 57, in <module>\n    check(decode_cyclic)\n    ~~~~~^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpu3rz7d42/solution.py\", line 55, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpu3rz7d42/solution.py\", line 48, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 0.707,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/38"
+      },
+      {
+        "completion_tokens": 97,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp8o40dh_z/solution.py\", line 59, in <module>\n    check(prime_fib)\n    ~~~~~^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp8o40dh_z/solution.py\", line 57, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmp8o40dh_z/solution.py\", line 22, in prime_fib\n    if is_prime(fib[-1]):\n       ^^^^^^^^\nNameError: name 'is_prime' is not defined\n",
+        "elapsed_seconds": 0.575,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/39"
+      },
+      {
+        "completion_tokens": 83,
+        "detail": "",
+        "elapsed_seconds": 0.53,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/40"
+      },
+      {
+        "completion_tokens": 8,
+        "detail": "",
+        "elapsed_seconds": 0.153,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/41"
+      },
+      {
+        "completion_tokens": 15,
+        "detail": "",
+        "elapsed_seconds": 0.222,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/42"
+      },
+      {
+        "completion_tokens": 59,
+        "detail": "",
+        "elapsed_seconds": 0.412,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/43"
+      },
+      {
+        "completion_tokens": 55,
+        "detail": "",
+        "elapsed_seconds": 0.371,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/44"
+      },
+      {
+        "completion_tokens": 11,
+        "detail": "",
+        "elapsed_seconds": 0.171,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/45"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmphjb2hsrb/solution.py\", line 178\n    fib4(151\n        ^\nSyntaxError: '(' was never closed\n",
+        "elapsed_seconds": 4.82,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/46"
+      },
+      {
+        "completion_tokens": 71,
+        "detail": "",
+        "elapsed_seconds": 0.476,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/47"
+      },
+      {
+        "completion_tokens": 13,
+        "detail": "",
+        "elapsed_seconds": 0.181,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/48"
+      },
+      {
+        "completion_tokens": 13,
+        "detail": "",
+        "elapsed_seconds": 0.181,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/49"
+      },
+      {
+        "completion_tokens": 47,
+        "detail": "",
+        "elapsed_seconds": 0.346,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/50"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpf63br0t5/solution.py\", line 109, in <module>\n    remove_\nNameError: name 'remove_' is not defined\n",
+        "elapsed_seconds": 4.829,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/51"
+      },
+      {
+        "completion_tokens": 26,
+        "detail": "",
+        "elapsed_seconds": 0.245,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/52"
+      },
+      {
+        "completion_tokens": 8,
+        "detail": "",
+        "elapsed_seconds": 0.16,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/53"
+      },
+      {
+        "completion_tokens": 16,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp89nwkl2n/solution.py\", line 54, in <module>\n    check(same_chars)\n    ~~~~~^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp89nwkl2n/solution.py\", line 52, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp89nwkl2n/solution.py\", line 45, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 0.206,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/54"
+      },
+      {
+        "completion_tokens": 34,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpp2y001vd/solution.py\", line 49, in <module>\n    check(fib)\n    ~~~~~^^^^^\n  File \"/mnt/halo/tmp/tmpp2y001vd/solution.py\", line 47, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpp2y001vd/solution.py\", line 40, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 0.279,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/55"
+      },
+      {
+        "completion_tokens": 78,
+        "detail": "",
+        "elapsed_seconds": 0.481,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/56"
+      },
+      {
+        "completion_tokens": 62,
+        "detail": "",
+        "elapsed_seconds": 0.418,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/57"
+      },
+      {
+        "completion_tokens": 19,
+        "detail": "",
+        "elapsed_seconds": 0.231,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/58"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp1dc2x7ul/solution.py\", line 117, in <module>\n    check(largest_prime_factor)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp1dc2x7ul/solution.py\", line 115, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp1dc2x7ul/solution.py\", line 108, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 4.882,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/59"
+      },
+      {
+        "completion_tokens": 16,
+        "detail": "",
+        "elapsed_seconds": 0.191,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/60"
+      },
+      {
+        "completion_tokens": 78,
+        "detail": "",
+        "elapsed_seconds": 0.484,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/61"
+      },
+      {
+        "completion_tokens": 25,
+        "detail": "",
+        "elapsed_seconds": 0.268,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/62"
+      },
+      {
+        "completion_tokens": 67,
+        "detail": "timeout",
+        "elapsed_seconds": 10.334,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/63"
+      },
+      {
+        "completion_tokens": 7,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmprm5q7auj/solution.py\", line 52, in <module>\n    check(vowels_count)\n    ~~~~~^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmprm5q7auj/solution.py\", line 50, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmprm5q7auj/solution.py\", line 43, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 0.168,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/64"
+      },
+      {
+        "completion_tokens": 46,
+        "detail": "",
+        "elapsed_seconds": 0.337,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/65"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmp74f63jp4/solution.py\", line 125\n    digitSum(\"ab\n             ^\nSyntaxError: unterminated string literal (detected at line 125)\n",
+        "elapsed_seconds": 4.818,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/66"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^\nSyntaxError: unterminated string literal (detected at line 17)\n",
+        "elapsed_seconds": 4.829,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/67"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmp3u30vvq1/solution.py\", line 74\n    pluck([2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38,\n          ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.82,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/68"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpq5eoj1ky/solution.py\", line 29\n    search([1, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 7, 7, 7, \n           ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.822,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/69"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpaexhnnkt/solution.py\", line 35\n    strange_sort_list([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, \n                      ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.812,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/70"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpzl4ry6zs/solution.py\", line 91\n    triangle_area(3\n                 ^\nSyntaxError: '(' was never closed\n",
+        "elapsed_seconds": 4.822,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/71"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpd10y7eai/solution.py\", line 72, in <module>\n    will\nNameError: name 'will' is not defined\n",
+        "elapsed_seconds": 4.832,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/72"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp63ly2i0r/solution.py\", line 124, in <module>\n    check(smallest_change)\n    ~~~~~^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp63ly2i0r/solution.py\", line 122, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp63ly2i0r/solution.py\", line 115, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 4.924,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/73"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmp10rbssd1/solution.py\", line 56\n    total_match(['hi\n                 ^\nSyntaxError: unterminated string literal (detected at line 56)\n",
+        "elapsed_seconds": 4.819,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/74"
+      },
+      {
+        "completion_tokens": 82,
+        "detail": "",
+        "elapsed_seconds": 0.5,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/75"
+      },
+      {
+        "completion_tokens": 79,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp_qcahjco/solution.py\", line 59, in <module>\n    check(is_simple_power)\n    ~~~~~^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp_qcahjco/solution.py\", line 57, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp_qcahjco/solution.py\", line 50, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 0.496,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/76"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpw7nr9ogb/solution.py\", line 142\n    is\n    ^^\nSyntaxError: invalid syntax\n",
+        "elapsed_seconds": 4.831,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/77"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmp329x1os8/solution.py\", line 120\n    hex_key(\"2020\"\n           ^\nSyntaxError: '(' was never closed\n",
+        "elapsed_seconds": 4.825,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/78"
+      },
+      {
+        "completion_tokens": 50,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpb4y4mr_u/solution.py\", line 53, in <module>\n    check(decimal_to_binary)\n    ~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpb4y4mr_u/solution.py\", line 51, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpb4y4mr_u/solution.py\", line 44, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 0.357,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/79"
+      },
+      {
+        "completion_tokens": 89,
+        "detail": "",
+        "elapsed_seconds": 0.536,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/80"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpept0akyq/solution.py\", line 66\n    numerical_letter_grade([4.0, 3.7, 3.3, 3.0, 2.7, 2.3, 2\n                           ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.824,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/81"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpbtpxrfgq/solution.py\", line 125\n    prime_length('\n                 ^\nSyntaxError: unterminated string literal (detected at line 125)\n",
+        "elapsed_seconds": 4.824,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/82"
+      },
+      {
+        "completion_tokens": 27,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpqs6hkvz7/solution.py\", line 47, in <module>\n    check(starts_one_ends)\n    ~~~~~^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpqs6hkvz7/solution.py\", line 45, in check\n    assertion(candidate(*inp), ref_func(*inp), 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpqs6hkvz7/solution.py\", line 31, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 0.25,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/83"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpoq6_z06w/solution.py\", line 81\n    solve(100000000000000000000000000000000000000000000000000000000\n         ^\nSyntaxError: '(' was never closed\n",
+        "elapsed_seconds": 4.825,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/84"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpdix9tian/solution.py\", line 35\n    add([\n        ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.823,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/85"
+      },
+      {
+        "completion_tokens": 27,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp2tuq8niy/solution.py\", line 50, in <module>\n    check(anti_shuffle)\n    ~~~~~^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp2tuq8niy/solution.py\", line 48, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp2tuq8niy/solution.py\", line 41, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 0.258,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/86"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpv9f94k7y/solution.py\", line 52\n    get_row([[1,2,3,4,5,\n             ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.818,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/87"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpvctxxxie/solution.py\", line 80\n    sort_array([2, 4, 3,\n               ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.822,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/88"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmp5qubqrq_/solution.py\", line 148\n    encrypt('\n            ^\nSyntaxError: unterminated string literal (detected at line 148)\n",
+        "elapsed_seconds": 4.831,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/89"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpx_ya5ug_/solution.py\", line 33\n    next_smallest([50, 49, 48, 47, 46, 45, 44, 43, 42, 41, 40,\n                  ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.815,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/90"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": ". I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored. I am bored.\n             ^\nSyntaxError: unterminated string literal (detected at line 17)\n",
+        "elapsed_seconds": 4.825,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/91"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpaafsx6ww/solution.py\", line 95, in <module>\n    any_\nNameError: name 'any_' is not defined. Did you mean: 'any'?\n",
+        "elapsed_seconds": 4.83,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/92"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpz5w1rg_y/solution.py\", line 106\n    encode('This is a message'\n          ^\nSyntaxError: '(' was never closed\n",
+        "elapsed_seconds": 4.832,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/93"
+      },
+      {
+        "completion_tokens": 68,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpwg0s43r6/solution.py\", line 54, in <module>\n    check(skjkasdkd)\n    ~~~~~^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpwg0s43r6/solution.py\", line 52, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmpwg0s43r6/solution.py\", line 16, in skjkasdkd\n    lst = [x for x in lst if is_prime(x)]\n                             ^^^^^^^^\nNameError: name 'is_prime' is not defined\n",
+        "elapsed_seconds": 0.485,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/94"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpyfk1p21k/solution.py\", line 45\n    check_dict_case({\"A\":\"apple\", \"B\":\"banana\", \"C\":\"cherry\", \"D\":\"date\", \"E\":\"\n                                                                              ^\nSyntaxError: unterminated string literal (detected at line 45)\n",
+        "elapsed_seconds": 4.823,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/95"
+      },
+      {
+        "completion_tokens": 56,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpnpr2pg5a/solution.py\", line 52, in <module>\n    check(count_up_to)\n    ~~~~~^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpnpr2pg5a/solution.py\", line 50, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmpnpr2pg5a/solution.py\", line 16, in count_up_to\n    if is_prime(i):\n       ^^^^^^^^\nNameError: name 'is_prime' is not defined\n",
+        "elapsed_seconds": 0.506,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/96"
+      },
+      {
+        "completion_tokens": 15,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpsx8s8k5r/solution.py\", line 46, in <module>\n    check(multiply)\n    ~~~~~^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpsx8s8k5r/solution.py\", line 44, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpsx8s8k5r/solution.py\", line 37, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 0.198,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/97"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpm6txytyn/solution.py\", line 137, in <module>\n    check(count_upper)\n    ~~~~~^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpm6txytyn/solution.py\", line 135, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpm6txytyn/solution.py\", line 128, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 4.889,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/98"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpae0ma11c/solution.py\", line 22, in <module>\n    closest_integer(\"15.3\")\n    ~~~~~~~~~~~~~~~^^^^^^^^\n  File \"/mnt/halo/tmp/tmpae0ma11c/solution.py\", line 20, in closest_integer\n    return int(value)\nValueError: invalid literal for int() with base 10: '15.3'\n",
+        "elapsed_seconds": 4.839,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/99"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpu88wqrnk/solution.py\", line 130, in <module>\n    make\nNameError: name 'make' is not defined\n",
+        "elapsed_seconds": 4.822,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/100"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmp7pppa6pc/solution.py\", line 73\n    words_string(\"One, two,\n                 ^\nSyntaxError: unterminated string literal (detected at line 73)\n",
+        "elapsed_seconds": 4.822,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/101"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpggc1ab78/solution.py\", line 161, in <module>\n    check(choose_num)\n    ~~~~~^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpggc1ab78/solution.py\", line 159, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpggc1ab78/solution.py\", line 152, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 4.877,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/102"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "",
+        "elapsed_seconds": 4.886,
+        "finish_reason": "length",
+        "passed": true,
+        "task_id": "HumanEval/103"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpu2q3yi5y/solution.py\", line 33\n    unique_digits([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20\n                  ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.817,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/104"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpmojx14g1/solution.py\", line 27\n    arr = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][i-1] for i in arr\n                                                                                        ^^^\nSyntaxError: invalid syntax\n",
+        "elapsed_seconds": 4.83,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/105"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmp89hf22cf/solution.py\", line 71\n    return [1 if i == 1 else\n           ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.816,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/106"
+      },
+      {
+        "completion_tokens": 97,
+        "detail": "",
+        "elapsed_seconds": 0.577,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/107"
+      },
+      {
+        "completion_tokens": 68,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpaa2u_a1z/solution.py\", line 55, in <module>\n    check(count_nums)\n    ~~~~~^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpaa2u_a1z/solution.py\", line 53, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpaa2u_a1z/solution.py\", line 46, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 0.474,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/108"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpzefyd8ju/solution.py\", line 51\n    move_one_ball([50, 49, 48, 47, 46, 45, 44, 43, \n                  ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.821,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/109"
+      },
+      {
+        "completion_tokens": 92,
+        "detail": "",
+        "elapsed_seconds": 0.575,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/110"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpp1whxhpf/solution.py\", line 107\n    histogram('a b c a b'\n             ^\nSyntaxError: '(' was never closed\n",
+        "elapsed_seconds": 4.832,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/111"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp77giyq1d/solution.py\", line 81, in <module>\n    reverse_\nNameError: name 'reverse_' is not defined. Did you mean: 'reversed'?\n",
+        "elapsed_seconds": 4.838,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/112"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmphi2spvrr/solution.py\", line 36\n    odd_count(['1234567','1234567','1234567','1234567','1234567','1234567','1234567','1234567','1234567','1234567','1234567','1234567','1234567\n                                                                                                                                       ^\nSyntaxError: unterminated string literal (detected at line 36)\n",
+        "elapsed_seconds": 4.829,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/113"
+      },
+      {
+        "completion_tokens": 83,
+        "detail": "",
+        "elapsed_seconds": 0.536,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/114"
+      },
+      {
+        "completion_tokens": 13,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmphn3ku6o5/solution.py\", line 72, in <module>\n    check(max_fill)\n    ~~~~~^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmphn3ku6o5/solution.py\", line 70, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmphn3ku6o5/solution.py\", line 63, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 0.222,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/115"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmp_7egfqm9/solution.py\", line 25\n    sort_array([1, 2, 3, 4, 5, 6, 7, 8, \n               ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.816,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/116"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "",
+        "elapsed_seconds": 4.898,
+        "finish_reason": "length",
+        "passed": true,
+        "task_id": "HumanEval/117"
+      },
+      {
+        "completion_tokens": 120,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpx406akho/solution.py\", line 56, in <module>\n    check(get_closest_vowel)\n    ~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpx406akho/solution.py\", line 54, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmpx406akho/solution.py\", line 19, in get_closest_vowel\n    if word[i] in vowels and word[i-1] not in vowels and word[i+1] not in vowels:\n                                                         ~~~~^^^^^\nIndexError: string index out of range\n",
+        "elapsed_seconds": 0.688,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/118"
+      },
+      {
+        "completion_tokens": 78,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp76jx7web/solution.py\", line 59, in <module>\n    check(match_parens)\n    ~~~~~^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp76jx7web/solution.py\", line 57, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmp76jx7web/solution.py\", line 22, in match_parens\n    if is_good(s):\n       ^^^^^^^\nNameError: name 'is_good' is not defined\n",
+        "elapsed_seconds": 0.495,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/119"
+      },
+      {
+        "completion_tokens": 27,
+        "detail": "on3.14/dist-packages/numpy/testing/_private/utils.py\", line 1768, in assert_allclose\n    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                         verbose=verbose, header=header, equal_nan=equal_nan,\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                         strict=strict)\n                         ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.14/dist-packages/numpy/testing/_private/utils.py\", line 842, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nNot equal to tolerance rtol=1e-07, atol=1e-06\n\n(shapes (7,), (0,) mismatch)\n ACTUAL: array([-400,  -23,    0,    1,    2,    3,  243])\n DESIRED: array([], dtype=float64)\n",
+        "elapsed_seconds": 0.321,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/120"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmprhcx392a/solution.py\", line 123, in <module>\n    check(solution)\n    ~~~~~^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmprhcx392a/solution.py\", line 121, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmprhcx392a/solution.py\", line 114, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 4.9,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/121"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpotznc0ha/solution.py\", line 55\n    add_elements([111,21,3,4000,5,6,7\n                 ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.812,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/122"
+      },
+      {
+        "completion_tokens": 81,
+        "detail": "",
+        "elapsed_seconds": 0.521,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/123"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpjp57zc09/solution.py\", line 100\n    valid_date('06-04\n               ^\nSyntaxError: unterminated string literal (detected at line 100)\n",
+        "elapsed_seconds": 4.822,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/124"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp8xx4gl7p/solution.py\", line 102, in <module>\n    check(split_words)\n    ~~~~~^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp8xx4gl7p/solution.py\", line 100, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp8xx4gl7p/solution.py\", line 93, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 4.904,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/125"
+      },
+      {
+        "completion_tokens": 101,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp44pi4ch2/solution.py\", line 61, in <module>\n    check(is_sorted)\n    ~~~~~^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp44pi4ch2/solution.py\", line 59, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmp44pi4ch2/solution.py\", line 22, in is_sorted\n    if lst[0] > lst[1]:\n       ~~~^^^\nIndexError: list index out of range\n",
+        "elapsed_seconds": 0.615,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/126"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpum0h9l0l/solution.py\", line 83\n    intersection((\n                 ^\nSyntaxError: '(' was never closed\n",
+        "elapsed_seconds": 4.828,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/127"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpm1j3a0qs/solution.py\", line 100\n    prod_signs([1, 2, 2,\n               ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.816,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/128"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmp3u33z_bm/solution.py\", line 64\n    minPath([[1,2,3],[4,5,6],[7,8\n                             ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.831,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/129"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpqt3ggm0x/solution.py\", line 26, in <module>\n    tri(3)\n    ~~~^^^\n  File \"/mnt/halo/tmp/tmpqt3ggm0x/solution.py\", line 24, in tri\n    tri_list.append(tri_list[i - 1] + tri_list[i - 2] + tri_list[i + 1])\n                                                        ~~~~~~~~^^^^^^^\nIndexError: list index out of range\n",
+        "elapsed_seconds": 4.825,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/130"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmp15sw890m/solution.py\", line 79\n    digits(123456789012345678901234567890123456789012345678901234567890\n          ^\nSyntaxError: '(' was never closed\n",
+        "elapsed_seconds": 4.838,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/131"
+      },
+      {
+        "completion_tokens": 77,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpph1cicen/solution.py\", line 59, in <module>\n    check(is_nested)\n    ~~~~~^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpph1cicen/solution.py\", line 57, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpph1cicen/solution.py\", line 50, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 0.491,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/132"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpnptu0pv6/solution.py\", line 94\n    \"\"\"You are given a list of numbers.\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 133)\n",
+        "elapsed_seconds": 4.823,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/133"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpu7byx_54/solution.py\", line 19\n    return Falsecheck_if_last_char_is_a_letter(\"apple pie\")check_if_last_char_is_a_letter(\"apple pi e\")check_if_last_char_is_a_letter(\"apple pi e \")check_if_last_char_is_a_letter(\"\")def check_if_last_char_is_a_letter(txt):\n                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax\n",
+        "elapsed_seconds": 4.821,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/134"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmp_9bvc7fz/solution.py\", line 27\n    can_arrange([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,\n                ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.824,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/135"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpkqr5qox4/solution.py\", line 45\n    largest_smallest_integers([-1, -2, -3, -4, -5, -6, 1, 2\n                              ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.819,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/136"
+      },
+      {
+        "completion_tokens": 90,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpdrgs8hfq/solution.py\", line 58, in <module>\n    check(compare_one)\n    ~~~~~^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpdrgs8hfq/solution.py\", line 56, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpdrgs8hfq/solution.py\", line 49, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 0.555,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/137"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmprup8svyb/solution.py\", line 90, in <module>\n    is_equal\nNameError: name 'is_equal' is not defined\n",
+        "elapsed_seconds": 4.816,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/138"
+      },
+      {
+        "completion_tokens": 36,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp4p0fkmlk/solution.py\", line 59, in <module>\n    check(special_factorial)\n    ~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp4p0fkmlk/solution.py\", line 57, in check\n    assertion(candidate(*inp), ref_func(*inp), 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmp4p0fkmlk/solution.py\", line 16, in special_factorial\n    result *= factorial(i)\n              ^^^^^^^^^\nNameError: name 'factorial' is not defined\n",
+        "elapsed_seconds": 0.297,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/139"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpos0owt8x/solution.py\", line 36\n    fix_spaces(\"Example 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18\n               ^\nSyntaxError: unterminated string literal (detected at line 36)\n",
+        "elapsed_seconds": 4.823,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/140"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpqtsik1ma/solution.py\", line 44\n    file_name_check(\"example.txt.exe.dll.txt.exe.\n                    ^\nSyntaxError: unterminated string literal (detected at line 44)\n",
+        "elapsed_seconds": 4.835,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/141"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "",
+        "elapsed_seconds": 4.906,
+        "finish_reason": "length",
+        "passed": true,
+        "task_id": "HumanEval/142"
+      },
+      {
+        "completion_tokens": 61,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpz2jt1vth/solution.py\", line 62, in <module>\n    check(words_in_sentence)\n    ~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpz2jt1vth/solution.py\", line 60, in check\n    assertion(candidate(*inp), exp, 0)\n              ~~~~~~~~~^^^^^^\n  File \"/mnt/halo/tmp/tmpz2jt1vth/solution.py\", line 25, in words_in_sentence\n    if is_prime(len(word)):\n       ^^^^^^^^\nNameError: name 'is_prime' is not defined\n",
+        "elapsed_seconds": 0.414,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/143"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "",
+        "elapsed_seconds": 4.892,
+        "finish_reason": "length",
+        "passed": true,
+        "task_id": "HumanEval/144"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmp2zg7j6wt/solution.py\", line 25\n    order_by_points([1, 11, -1, -11, -12, 1, 11, -1, -11, -12, 1, 11, -1, -11, -12, 1, 11, -1, -11, -12, 1, 11, -\n                    ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.828,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/145"
+      },
+      {
+        "completion_tokens": 83,
+        "detail": "",
+        "elapsed_seconds": 0.522,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/146"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpgkl_fapr/solution.py\", line 161, in <module>\n    check(get_max_triples)\n    ~~~~~^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpgkl_fapr/solution.py\", line 159, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpgkl_fapr/solution.py\", line 152, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 4.887,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/147"
+      },
+      {
+        "completion_tokens": 143,
+        "detail": "",
+        "elapsed_seconds": 0.79,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/148"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmplycmu_p2/solution.py\", line 36\n    sorted_list_sum([\"aa\", \"a\", \"aaa\", \"cd\", \"ab\", \"cd\", \"ab\", \"ab\", \"ab\", \"ab\", \"ab\", \"ab\", \"ab\", \"\n                                                                                                   ^\nSyntaxError: unterminated string literal (detected at line 36)\n",
+        "elapsed_seconds": 4.822,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/149"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpafnlkacm/solution.py\", line 129\n    \"\"\"A simple program which should return the value of x if\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 163)\n",
+        "elapsed_seconds": 4.81,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/150"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmp1twcpkhd/solution.py\", line 25\n    double_the_difference([1, 3, 2, 0, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 99, 101, 103, 105, 107, 109, 111, 113, 115, 117, 119, 121, 123, 125, 127, 129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159, 161, 163, 165, 167, 169, 171, 173, 175, 177, 179, 181, 183, 185, 187, 189, 191, 193, 195, 197, 199, 201, 203, 205, 207, 209, 211, 213, 215, 217, 219, 221, 223, 225, 227, 229, 231, 233, 235, 237, 239, 241, 243, 245, 247, 249, 251, 253, 255, 257, 259, 261, 263,\n                          ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.824,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/151"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmprxvyzwrm/solution.py\", line 49\n    compare([0,5,0,0\n            ^\nSyntaxError: '[' was never closed\n",
+        "elapsed_seconds": 4.816,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/152"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmp6jge36b0/solution.py\", line 48\n    Strongest_Extension('my_class', ['AA', 'Be', 'CC', 'DD', 'EE', 'FF', 'GG', 'HH', 'II', 'JJ', 'KK', 'LL\n                                                                                                       ^\nSyntaxError: unterminated string literal (detected at line 48)\n",
+        "elapsed_seconds": 4.83,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/153"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpiahv0mgk/solution.py\", line 75\n    cycpattern_check(\"\n                     ^\nSyntaxError: unterminated string literal (detected at line 75)\n",
+        "elapsed_seconds": 4.822,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/154"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpwfje7equ/solution.py\", line 73, in <module>\n    even_odd\nNameError: name 'even_odd' is not defined\n",
+        "elapsed_seconds": 4.833,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/155"
+      },
+      {
+        "completion_tokens": 160,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp8a55giv_/solution.py\", line 65, in <module>\n    check(int_to_mini_roman)\n    ~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp8a55giv_/solution.py\", line 63, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmp8a55giv_/solution.py\", line 56, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 0.868,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/156"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmp82kghnky/solution.py\", line 81\n    right_angle_triangle(5, 12\n                        ^\nSyntaxError: '(' was never closed\n",
+        "elapsed_seconds": 4.827,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/157"
+      },
+      {
+        "completion_tokens": 121,
+        "detail": "",
+        "elapsed_seconds": 0.7,
+        "finish_reason": "stop",
+        "passed": true,
+        "task_id": "HumanEval/158"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "  File \"/mnt/halo/tmp/tmpa3pnpqzv/solution.py\", line 124\n    eat(0, \n       ^\nSyntaxError: '(' was never closed\n",
+        "elapsed_seconds": 4.835,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/159"
+      },
+      {
+        "completion_tokens": 13,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpsyiywpy7/solution.py\", line 63, in <module>\n    check(do_algebra)\n    ~~~~~^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpsyiywpy7/solution.py\", line 61, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpsyiywpy7/solution.py\", line 54, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 0.199,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/160"
+      },
+      {
+        "completion_tokens": 72,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpyr4dsxe_/solution.py\", line 53, in <module>\n    check(solve)\n    ~~~~~^^^^^^^\n  File \"/mnt/halo/tmp/tmpyr4dsxe_/solution.py\", line 51, in check\n    assertion(candidate(*inp), exp, 0)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpyr4dsxe_/solution.py\", line 44, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "elapsed_seconds": 0.466,
+        "finish_reason": "stop",
+        "passed": false,
+        "task_id": "HumanEval/161"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "",
+        "elapsed_seconds": 4.876,
+        "finish_reason": "length",
+        "passed": true,
+        "task_id": "HumanEval/162"
+      },
+      {
+        "completion_tokens": 1024,
+        "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpofh8mtoy/solution.py\", line 113, in <module>\n    generate\nNameError: name 'generate' is not defined. Did you mean: 'enumerate'?\n",
+        "elapsed_seconds": 4.83,
+        "finish_reason": "length",
+        "passed": false,
+        "task_id": "HumanEval/163"
+      }
+    ],
+    "solve_rate_pct": 32.93,
+    "solved": 54,
+    "tasks": 164,
+    "tool_error_rate_pct": 0.0
+  },
+  "image": "vllm/vllm-openai:inkling-2-mini",
+  "instruction_exit_code": 0,
+  "instruction_stderr_tail": "",
+  "instruction_stdout_tail": "exact-ok pass=True\njson-status pass=True\nthree-bullets pass=False\ntwo-sentences pass=True\nlowercase pass=True\nno-the pass=True\nend-done pass=True\njson-list pass=True\nfive-words pass=True\nalpha-twice pass=False\nstart-result pass=False\nempty-json pass=True\nno-comma pass=True\nsingle-int pass=False\nspanish pass=True\njson-person pass=False\nno-uppercase pass=True\none-bang pass=True\ncsv pass=True\npipes pass=True\n{\n  \"benchmark\": \"ifeval_style\",\n  \"loop_or_cutoff_rate_pct\": 40.0,\n  \"mean_completion_tokens\": 103.3,\n  \"solve_rate_pct\": 75.0,\n  \"solved\": 15,\n  \"tasks\": 20,\n  \"tool_error_rate_pct\": 0.0\n}\n",
+  "instruction_summary": {
+    "benchmark": "ifeval_style",
+    "loop_or_cutoff_rate_pct": 40.0,
+    "mean_completion_tokens": 103.3,
+    "rows": [
+      {
+        "completion_tokens": 32,
+        "elapsed_seconds": 0.65,
+        "finish_reason": "stop",
+        "id": "exact-ok",
+        "passed": true,
+        "text": "OK"
+      },
+      {
+        "completion_tokens": 80,
+        "elapsed_seconds": 0.395,
+        "finish_reason": "stop",
+        "id": "json-status",
+        "passed": true,
+        "text": "{\"status\":\"ok\",\"count\":3}"
+      },
+      {
+        "completion_tokens": 128,
+        "elapsed_seconds": 1.187,
+        "finish_reason": "length",
+        "id": "three-bullets",
+        "passed": false,
+        "text": ""
+      },
+      {
+        "completion_tokens": 117,
+        "elapsed_seconds": 0.562,
+        "finish_reason": "stop",
+        "id": "two-sentences",
+        "passed": true,
+        "text": "Understood. I will keep the reply to two sentences."
+      },
+      {
+        "completion_tokens": 84,
+        "elapsed_seconds": 0.408,
+        "finish_reason": "stop",
+        "id": "lowercase",
+        "passed": true,
+        "text": "ok"
+      },
+      {
+        "completion_tokens": 128,
+        "elapsed_seconds": 0.614,
+        "finish_reason": "length",
+        "id": "no-the",
+        "passed": true,
+        "text": ""
+      },
+      {
+        "completion_tokens": 115,
+        "elapsed_seconds": 0.553,
+        "finish_reason": "stop",
+        "id": "end-done",
+        "passed": true,
+        "text": "DONE"
+      },
+      {
+        "completion_tokens": 92,
+        "elapsed_seconds": 0.446,
+        "finish_reason": "stop",
+        "id": "json-list",
+        "passed": true,
+        "text": "[1, 2, 3]"
+      },
+      {
+        "completion_tokens": 120,
+        "elapsed_seconds": 0.573,
+        "finish_reason": "stop",
+        "id": "five-words",
+        "passed": true,
+        "text": "Five words exactly right now."
+      },
+      {
+        "completion_tokens": 128,
+        "elapsed_seconds": 0.612,
+        "finish_reason": "length",
+        "id": "alpha-twice",
+        "passed": false,
+        "text": ""
+      },
+      {
+        "completion_tokens": 128,
+        "elapsed_seconds": 0.612,
+        "finish_reason": "length",
+        "id": "start-result",
+        "passed": false,
+        "text": ""
+      },
+      {
+        "completion_tokens": 56,
+        "elapsed_seconds": 0.277,
+        "finish_reason": "stop",
+        "id": "empty-json",
+        "passed": true,
+        "text": "{}"
+      },
+      {
+        "completion_tokens": 128,
+        "elapsed_seconds": 0.611,
+        "finish_reason": "length",
+        "id": "no-comma",
+        "passed": true,
+        "text": ""
+      },
+      {
+        "completion_tokens": 128,
+        "elapsed_seconds": 0.611,
+        "finish_reason": "length",
+        "id": "single-int",
+        "passed": false,
+        "text": ""
+      },
+      {
+        "completion_tokens": 57,
+        "elapsed_seconds": 0.285,
+        "finish_reason": "stop",
+        "id": "spanish",
+        "passed": true,
+        "text": "hola"
+      },
+      {
+        "completion_tokens": 128,
+        "elapsed_seconds": 0.613,
+        "finish_reason": "length",
+        "id": "json-person",
+        "passed": false,
+        "text": ""
+      },
+      {
+        "completion_tokens": 128,
+        "elapsed_seconds": 0.612,
+        "finish_reason": "length",
+        "id": "no-uppercase",
+        "passed": true,
+        "text": "understood. i will keep everything"
+      },
+      {
+        "completion_tokens": 105,
+        "elapsed_seconds": 0.507,
+        "finish_reason": "stop",
+        "id": "one-bang",
+        "passed": true,
+        "text": "Ready!"
+      },
+      {
+        "completion_tokens": 97,
+        "elapsed_seconds": 0.469,
+        "finish_reason": "stop",
+        "id": "csv",
+        "passed": true,
+        "text": "a,b,c"
+      },
+      {
+        "completion_tokens": 87,
+        "elapsed_seconds": 0.422,
+        "finish_reason": "stop",
+        "id": "pipes",
+        "passed": true,
+        "text": "A|B|C"
+      }
+    ],
+    "solve_rate_pct": 75.0,
+    "solved": 15,
+    "tasks": 20,
+    "tool_error_rate_pct": 0.0
+  },
+  "modal_app_id": "ap-vFZXywLQTrBfXTJESqGAU3",
+  "model": "inkling-2-mini-v4b",
+  "model_path": "/mnt/halo/checkpoints/inkling2-v4b-sft-r16-merged",
+  "panel_exit_code": 0,
+  "panel_only": false,
+  "panel_rows": [
+    {
+      "arm": "challenger",
+      "case_id": "ambiguous-record-000",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "ambiguous-record-001",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "ambiguous-record-002",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "ambiguous-record-003",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "ambiguous-record-004",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "ambiguous-record-005",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "ambiguous-record-006",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "ambiguous-record-007",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "ambiguous-record-008",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "ambiguous-record-009",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "ambiguous-record-010",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "ambiguous-record-011",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "budgeted-kit-000",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "budgeted-kit-001",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "budgeted-kit-002",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "budgeted-kit-003",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "budgeted-kit-004",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "budgeted-kit-005",
+      "decode_seed": 37,
+      "outcome": "failure"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "budgeted-kit-006",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "budgeted-kit-007",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "budgeted-kit-008",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "budgeted-kit-009",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "budgeted-kit-010",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "budgeted-kit-011",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "combined-remainders-000",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "combined-remainders-001",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "combined-remainders-002",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "combined-remainders-003",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "combined-remainders-004",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "combined-remainders-005",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "combined-remainders-006",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "combined-remainders-007",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "combined-remainders-008",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "combined-remainders-009",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "combined-remainders-010",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "combined-remainders-011",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "reservation-recovery-000",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "reservation-recovery-001",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "reservation-recovery-002",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "reservation-recovery-003",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "reservation-recovery-004",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "reservation-recovery-005",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "reservation-recovery-006",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "reservation-recovery-007",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "reservation-recovery-008",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "reservation-recovery-009",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "reservation-recovery-010",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "reservation-recovery-011",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "stable-priority-order-000",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "stable-priority-order-001",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "stable-priority-order-002",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "stable-priority-order-003",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "stable-priority-order-004",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "stable-priority-order-005",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "stable-priority-order-006",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "stable-priority-order-007",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "stable-priority-order-008",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "stable-priority-order-009",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "stable-priority-order-010",
+      "decode_seed": 37,
+      "outcome": "success"
+    },
+    {
+      "arm": "challenger",
+      "case_id": "stable-priority-order-011",
+      "decode_seed": 37,
+      "outcome": "success"
+    }
+  ],
+  "panel_stderr_tail": "",
+  "panel_stdout_tail": "{\n  \"arm\": \"challenger\",\n  \"by_family\": {\n    \"ambiguous-record\": {\n      \"episodes\": 12,\n      \"failure\": 0,\n      \"redundant_calls\": 0,\n      \"success\": 12,\n      \"timeout\": 0\n    },\n    \"budgeted-kit\": {\n      \"episodes\": 12,\n      \"failure\": 1,\n      \"redundant_calls\": 0,\n      \"success\": 11,\n      \"timeout\": 0\n    },\n    \"combined-remainders\": {\n      \"episodes\": 12,\n      \"failure\": 0,\n      \"redundant_calls\": 0,\n      \"success\": 12,\n      \"timeout\": 0\n    },\n    \"reservation-recovery\": {\n      \"episodes\": 12,\n      \"failure\": 0,\n      \"redundant_calls\": 0,\n      \"success\": 12,\n      \"timeout\": 0\n    },\n    \"stable-priority-order\": {\n      \"episodes\": 12,\n      \"failure\": 0,\n      \"redundant_calls\": 0,\n      \"success\": 12,\n      \"timeout\": 0\n    }\n  },\n  \"decode_seed\": 37,\n  \"elapsed_seconds\": 78.318568,\n  \"episodes\": 60,\n  \"model\": \"inkling-2-mini-v4b\",\n  \"observed_tokens\": {\n    \"completion_tokens\": 16282,\n    \"note\": \"lower bounds when any response omitted usage\",\n    \"observed_for_all_episodes\": true,\n    \"prompt_tokens\": 23077\n  },\n  \"panel\": \"complete\",\n  \"scope\": \"descriptive development run; not a promotion decision\"\n}\n",
+  "payload_sha256": {
+    "audit_stock_release.py": "d5ab3f3a559782798ee696bb0f8c52ad75887ced5b0586372cdbda605bef0c3d",
+    "coding_eval/__init__.py": "e3b3fc9f70dbb5986d045b9b4390e9658fd67a9dd8fc7a4815db7bd285ee936b",
+    "coding_eval/runner.py": "579cb971a9cafd079780f5af1246a0b6c8a260c17abf2ba5a8614dd674aeecb7",
+    "coding_eval/tasks.py": "0065cbea739a8124363542804051c810a4f5831c40fac40aeb6799326cb48767",
+    "coding_eval/tools.py": "d1631f527048cc8c1c516f38e954d43fdc0f182ba1c09e3102b4bbd0951f0db5",
+    "engineering/audit_gguf_names.py": "192c8b5b5d4f79242cb22769463e8b12143d39b5630deeb75dace90dca163b2e",
+    "engineering/audit_halo_sft.py": "a75793c5c7bc950f32dfc44d1c3f8151564a917c7733f53610bdcf29df4ab7ae",
+    "engineering/audit_packed_fold.py": "4dc735bce1923b655f332f46b14314e0f3c61da8f161d24d60a4975f8f1dd51e",
+    "engineering/compare_halo.py": "4f52e059c423bd5a6817d830c55c3884d632f3a97eb426e345219682dd38ec0d",
+    "engineering/ep2_preflight.py": "858462fb7560db8220d138e33c620210ebacc30558ddb6c18aba10044b64f779",
+    "engineering/modal_compare.py": "c82f0f89191a449401375e38628faa5f6e9f15c8143400ef604f2b6dc0aa944d",
+    "engineering/modal_ep2_admission.py": "f5087e8a285db405022f86c77199e22ed31cbbe8555900673bd726be87630f5e",
+    "engineering/modal_stock_baseline.py": "0a46b60dc0ac9d0e1b019482ee07fe920e631053c6a6ba976a771282a181f858",
+    "engineering/probe_adapter_alias.py": "53442cdb8c5718e9818dbbf3e450e7841557f094cd3bbaf88a70e7ad1a1fef1e",
+    "engineering/probe_gguf_runtime.py": "dad98cbb21c722d74f25b2e075fd695c8f2f45c2e683e0cb4fac126205301199",
+    "engineering/test_adapter_alias.py": "25c69cebb51e63d41f71a223ff8b32488cc72a762da8940f833ca3d2eb1525f5",
+    "engineering/test_audit_halo_sft.py": "8617c60de8fe114ffe88e06977f695232720d53e70a08428fbbe2d2a34fb9708",
+    "engineering/test_compare_halo.py": "f62b69de7775364ece779fde9f2eebc3135998e682101219836043ef6f6360ca",
+    "engineering/test_ep2_preflight.py": "69923016c4b159fcba197ec284b77ad7803776024775e1b8cc19ef6434a05f9f",
+    "engineering/test_modal_compare.py": "042de2997dfc8fe38516e93cea0b8ee59915f42f1933ef519e55a111201965dd",
+    "engineering/test_modal_ep2_admission.py": "086cfa7a210f830c59c1425370fc9f945d0101cf69f2fe6fa795a4eac8595f5c",
+    "eval/humaneval_plus.py": "a43c1f2ffbdbd186fc32263a82b7e0ff3870f5d2b1a5ee538f06409e3077f79c",
+    "eval/instruction_suite.py": "a58952e730531f2a12559964b9491151eb2fbc252f5dc8208b0febfee8b525c4",
+    "eval/repo_suite.py": "1e91f903e8110ed994160cddaba4968357d94cb82c258bce0a7715429dde69df",
+    "eval/run_suite.py": "cc08407f8b8b37dceab0dd8cff2a00c41996508fb6edc1fa133587f0c1b3aa24",
+    "eval/tool_harness.py": "5d6f9495c949697cc100d9cbf07bb084cf8c11ba39076967091eeb1acb9c0281",
+    "pilot/families.py": "a65b8799bef4f455dafbf4c8e1930ddec0d0633ccbd43809249e30097cfdb614",
+    "pilot/grade.py": "6dd004bbb2e04cbe2a765a815554c4597ffac80bb9955e9746d158cd410d7699",
+    "pilot/paired_panel.py": "b7776a28718f4e5be5313a3fc7336052651f23adba6c12eca8f22a30839fc177",
+    "pilot/prepare.py": "075039e3fa0e654200843159ce2007f1112a4dad4a49b39942bc430085efa277",
+    "pilot/probe_stock_endpoint.py": "2c6871bd96179fee25b359c23e3d4a49ad36c7926d1e3b0f43c960fb85206be7",
+    "pilot/run_panel.py": "7db7501b39074cf1860a0f585364aa21625a6fd72de3901fd6f1245dc510b328",
+    "pilot/test_grader_contract.py": "2a612cfa916273cdfec51f57f3d0f7cadd5b8fff371293ad84cc6791691c8cc1",
+    "pilot/test_paired_panel.py": "9ec421d019574d60a45f63e525b8ee07754ea73e463d3f316a1fd384c86a20d3",
+    "pilot/test_pilot.py": "75b5f16e407ce6ab4045075e30f045cf72631ebae4b77e20ba44a0122f404f75",
+    "pilot/test_run_panel.py": "7446e8d61c280e1cc5f651502ce7e77eccfd2d5b69865253a3a3580711f4229d",
+    "pilot/test_stock_endpoint.py": "382f81b0202a9c6775471b864776dd69bd36c035d1ebaa32e76d4873bfe22323",
+    "posttrain/__init__.py": "0d570f65e97acfe27baddeed201b528a4a22344687c76b7777193d4b1ac5a3d1",
+    "posttrain/agentic.py": "d7f96073959fced57f12b3e0fd96de1fa3dddca2c87e1dde486f72ec2e825ed5",
+    "posttrain/coding.py": "e7eaab2923f1cef738158e20de0f0148ceee49bf46bf1727636b1b3887ffbfb8",
+    "posttrain/common.py": "5dc9689797803ac3898ef5f6604b51204254d932500c9b0326c3561be5216271",
+    "posttrain/render.py": "43b3c2ed4fe88a046d598ce4e422ad6932cf2fe488be41969535e6992d57c2de",
+    "posttrain/tooluse.py": "ddb2d1bbe936f0016a18bf8b3a422e06b13c3417809102fffed2129fc01b2f46",
+    "posttrain/v2_coding.py": "151e12bbfe63fe523ccab7e7530e5807ffdfedf49a1357fa0cf570ba79d0f026",
+    "posttrain/v2_harness.py": "bf0fd9792bebe7d4573e829af3b4cbb9cf78715a07abaa98397b0f525853ca81",
+    "posttrain/v2_preference.py": "f966db46b2212b318f196fd5b5dfa633181526536b736ae2a2aec8f082985678",
+    "posttrain/v2_render.py": "6c2279d29aeae5b70c2024acedcc46fb9a8ac38918b54283901d5941bc0eed90",
+    "posttrain/v3_build.py": "d56bcfdb6d5eadbebdeee60c1cb2e0f31f5d90064103ebdee8753991c2cb387a",
+    "posttrain/v3_tasks.py": "9fb258dd94dfa94b8d9400803f879d6e1a8563b9e2aa75abef24c666e9656a67",
+    "posttrain/v3_teacher.py": "cc16d8804a1c78c4d2fabff7d5e9e0d4d4dd44f97530631f0ebc855483dab660",
+    "posttrain/v3_teacher_fallback.py": "cb84022759dc42fb7bc41033d693e54fa03c44340dc2b1ca97d8ebd160f636c5"
+  },
+  "phase": "deep-eval",
+  "repo_exit_code": 0,
+  "repo_limit": 50,
+  "repo_stderr_tail": "",
+  "repo_stdout_tail": "[1/50] v2-multi-billing-0 pass=True errors=1 turns=8\n[2/50] v2-multi-billing-6 pass=True errors=0 turns=5\n[3/50] v2-multi-billing-12 pass=True errors=0 turns=5\n[4/50] v2-multi-billing-18 pass=True errors=0 turns=5\n[5/50] v2-multi-inventory-0 pass=True errors=0 turns=5\n[6/50] v2-multi-inventory-6 pass=True errors=0 turns=5\n[7/50] v2-multi-inventory-12 pass=True errors=0 turns=5\n[8/50] v2-multi-inventory-18 pass=True errors=0 turns=5\n[9/50] v2-multi-shipping-0 pass=False errors=0 turns=5\n[10/50] v2-multi-shipping-6 pass=False errors=0 turns=5\n[11/50] v2-multi-shipping-12 pass=False errors=0 turns=5\n[12/50] v2-multi-shipping-18 pass=False errors=0 turns=5\n[13/50] v2-multi-auth-0 pass=True errors=0 turns=5\n[14/50] v2-multi-auth-6 pass=True errors=1 turns=8\n[15/50] v2-multi-auth-12 pass=True errors=0 turns=5\n[16/50] v2-multi-auth-18 pass=True errors=0 turns=5\n[17/50] v2-multi-catalog-0 pass=False errors=0 turns=5\n[18/50] v2-multi-catalog-6 pass=False errors=1 turns=8\n[19/50] v2-multi-catalog-12 pass=False errors=0 turns=5\n[20/50] v2-multi-catalog-18 pass=False errors=0 turns=5\n[21/50] v2-multi-ledger-0 pass=True errors=0 turns=5\n[22/50] v2-multi-ledger-6 pass=True errors=0 turns=5\n[23/50] v2-multi-ledger-12 pass=True errors=0 turns=5\n[24/50] v2-multi-ledger-18 pass=True errors=0 turns=5\n[25/50] v2-multi-routing-0 pass=True errors=1 turns=8\n[26/50] v2-multi-routing-6 pass=True errors=0 turns=5\n[27/50] v2-multi-routing-12 pass=True errors=1 turns=8\n[28/50] v2-multi-routing-18 pass=True errors=0 turns=5\n[29/50] v2-multi-metering-0 pass=True errors=0 turns=5\n[30/50] v2-multi-metering-6 pass=True errors=1 turns=8\n[31/50] v2-multi-metering-12 pass=True errors=0 turns=5\n[32/50] v2-multi-metering-18 pass=True errors=1 turns=8\n[33/50] v2-multi-queue-0 pass=False errors=0 turns=5\n[34/50] v2-multi-queue-6 pass=False errors=0 turns=5\n[35/50] v2-multi-queue-12 pass=False errors=0 turns=5\n[36/50] v2-multi-queue-18 pass=False errors=0 turns=5\n[37/50] v2-multi-search-0 pass=False errors=1 turns=8\n[38/50] v2-multi-search-6 pass=False errors=1 turns=8\n[39/50] v2-multi-search-12 pass=True errors=0 turns=5\n[40/50] v2-multi-search-18 pass=True errors=0 turns=5\n[41/50] v2-multi-payroll-0 pass=False errors=0 turns=5\n[42/50] v2-multi-payroll-6 pass=True errors=1 turns=8\n[43/50] v2-multi-payroll-12 pass=False errors=0 turns=5\n[44/50] v2-multi-payroll-18 pass=True errors=1 turns=8\n[45/50] v2-multi-booking-0 pass=True errors=0 turns=5\n[46/50] v2-multi-booking-6 pass=True errors=1 turns=8\n[47/50] v2-multi-booking-12 pass=True errors=0 turns=5\n[48/50] v2-multi-booking-18 pass=True errors=0 turns=5\n[49/50] v2-multi-alerts-0 pass=True errors=0 turns=5\n[50/50] v2-multi-alerts-6 pass=True errors=0 turns=5\n{\n  \"benchmark\": \"v2_multi_file_dev\",\n  \"loop_or_cutoff_rate_pct\": 0.0,\n  \"mean_completion_tokens\": 469.2,\n  \"mean_turns\": 5.72,\n  \"solve_rate_pct\": 68.0,\n  \"solved\": 34,\n  \"tasks\": 50,\n  \"tool_error_rate_pct\": 2.75\n}\n",
+  "repo_summary": {
+    "benchmark": "v2_multi_file_dev",
+    "loop_or_cutoff_rate_pct": 0.0,
+    "mean_completion_tokens": 469.2,
+    "mean_turns": 5.72,
+    "rows": [
+      {
+        "completion_tokens": 563,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 3.008,
+        "id": "v2-multi-billing-0",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 11,
+        "tool_errors": 1,
+        "turns": 8
+      },
+      {
+        "completion_tokens": 459,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.435,
+        "id": "v2-multi-billing-6",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 459,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.428,
+        "id": "v2-multi-billing-12",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 459,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.432,
+        "id": "v2-multi-billing-18",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 434,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.303,
+        "id": "v2-multi-inventory-0",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 434,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.306,
+        "id": "v2-multi-inventory-6",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 434,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.766,
+        "id": "v2-multi-inventory-12",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 426,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.494,
+        "id": "v2-multi-inventory-18",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 455,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... FAIL\n\n======================================================================\nFAIL: test_repair (hidden_tests.test_hidden.Hidden.test_repair)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-KLT2QIerYqTMg4qdFZT7mh/tmp/tmpw9yl_jfc/v2-multi-shipping-0-grade/hidden_tests/test_hidden.py\", line 15, in test_repair\n    self.assertEqual(compute(normalize(rows), 1.05, 4), 14)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 24 != 14\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+        "elapsed_seconds": 2.42,
+        "id": "v2-multi-shipping-0",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 451,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... FAIL\n\n======================================================================\nFAIL: test_repair (hidden_tests.test_hidden.Hidden.test_repair)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-KLT2QIerYqTMg4qdFZT7mh/tmp/tmpw9yl_jfc/v2-multi-shipping-6-grade/hidden_tests/test_hidden.py\", line 15, in test_repair\n    self.assertEqual(compute(normalize(rows), 1.25, 10), 22)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 48 != 22\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n",
+        "elapsed_seconds": 2.387,
+        "id": "v2-multi-shipping-6",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 455,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... FAIL\n\n======================================================================\nFAIL: test_repair (hidden_tests.test_hidden.Hidden.test_repair)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-KLT2QIerYqTMg4qdFZT7mh/tmp/tmpw9yl_jfc/v2-multi-shipping-12-grade/hidden_tests/test_hidden.py\", line 15, in test_repair\n    self.assertEqual(compute(normalize(rows), 1.05, 9), 28)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 56 != 28\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+        "elapsed_seconds": 2.413,
+        "id": "v2-multi-shipping-12",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 455,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... FAIL\n\n======================================================================\nFAIL: test_repair (hidden_tests.test_hidden.Hidden.test_repair)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-KLT2QIerYqTMg4qdFZT7mh/tmp/tmpw9yl_jfc/v2-multi-shipping-18-grade/hidden_tests/test_hidden.py\", line 15, in test_repair\n    self.assertEqual(compute(normalize(rows), 1.25, 8), 40)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 78 != 40\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+        "elapsed_seconds": 2.411,
+        "id": "v2-multi-shipping-18",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 450,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.386,
+        "id": "v2-multi-auth-0",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 557,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.968,
+        "id": "v2-multi-auth-6",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 11,
+        "tool_errors": 1,
+        "turns": 8
+      },
+      {
+        "completion_tokens": 442,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.344,
+        "id": "v2-multi-auth-12",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 442,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.343,
+        "id": "v2-multi-auth-18",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 437,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... FAIL\n\n======================================================================\nFAIL: test_repair (hidden_tests.test_hidden.Hidden.test_repair)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-KLT2QIerYqTMg4qdFZT7mh/tmp/tmpw9yl_jfc/v2-multi-catalog-0-grade/hidden_tests/test_hidden.py\", line 15, in test_repair\n    self.assertEqual(compute(normalize(rows), 1.05, 4), 24.15)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 24 != 24.15\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+        "elapsed_seconds": 2.324,
+        "id": "v2-multi-catalog-0",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 540,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... FAIL\n\n======================================================================\nFAIL: test_repair (hidden_tests.test_hidden.Hidden.test_repair)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-KLT2QIerYqTMg4qdFZT7mh/tmp/tmpw9yl_jfc/v2-multi-catalog-6-grade/hidden_tests/test_hidden.py\", line 15, in test_repair\n    self.assertEqual(compute(normalize(rows), 1.25, 10), 42.5)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 42 != 42.5\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+        "elapsed_seconds": 2.888,
+        "id": "v2-multi-catalog-6",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 11,
+        "tool_errors": 1,
+        "turns": 8
+      },
+      {
+        "completion_tokens": 437,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... FAIL\n\n======================================================================\nFAIL: test_repair (hidden_tests.test_hidden.Hidden.test_repair)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-KLT2QIerYqTMg4qdFZT7mh/tmp/tmpw9yl_jfc/v2-multi-catalog-12-grade/hidden_tests/test_hidden.py\", line 15, in test_repair\n    self.assertEqual(compute(normalize(rows), 1.05, 9), 51.45)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 51 != 51.45\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+        "elapsed_seconds": 2.319,
+        "id": "v2-multi-catalog-12",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 439,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... FAIL\n\n======================================================================\nFAIL: test_repair (hidden_tests.test_hidden.Hidden.test_repair)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-KLT2QIerYqTMg4qdFZT7mh/tmp/tmpw9yl_jfc/v2-multi-catalog-18-grade/hidden_tests/test_hidden.py\", line 15, in test_repair\n    self.assertEqual(compute(normalize(rows), 1.25, 8), 75.0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 83 != 75.0\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n",
+        "elapsed_seconds": 2.318,
+        "id": "v2-multi-catalog-18",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 432,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.288,
+        "id": "v2-multi-ledger-0",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 443,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.354,
+        "id": "v2-multi-ledger-6",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 443,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.347,
+        "id": "v2-multi-ledger-12",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 427,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.271,
+        "id": "v2-multi-ledger-18",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 549,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.932,
+        "id": "v2-multi-routing-0",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 11,
+        "tool_errors": 1,
+        "turns": 8
+      },
+      {
+        "completion_tokens": 453,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.415,
+        "id": "v2-multi-routing-6",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 549,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.949,
+        "id": "v2-multi-routing-12",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 11,
+        "tool_errors": 1,
+        "turns": 8
+      },
+      {
+        "completion_tokens": 458,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.439,
+        "id": "v2-multi-routing-18",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 440,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.359,
+        "id": "v2-multi-metering-0",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 549,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.993,
+        "id": "v2-multi-metering-6",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 11,
+        "tool_errors": 1,
+        "turns": 8
+      },
+      {
+        "completion_tokens": 445,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.411,
+        "id": "v2-multi-metering-12",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 549,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.991,
+        "id": "v2-multi-metering-18",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 11,
+        "tool_errors": 1,
+        "turns": 8
+      },
+      {
+        "completion_tokens": 429,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... FAIL\n\n======================================================================\nFAIL: test_repair (hidden_tests.test_hidden.Hidden.test_repair)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-KLT2QIerYqTMg4qdFZT7mh/tmp/tmpw9yl_jfc/v2-multi-queue-0-grade/hidden_tests/test_hidden.py\", line 15, in test_repair\n    self.assertEqual(compute(normalize(rows), 1.05, 4), 20)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 33 != 20\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+        "elapsed_seconds": 2.335,
+        "id": "v2-multi-queue-0",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 431,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... FAIL\n\n======================================================================\nFAIL: test_repair (hidden_tests.test_hidden.Hidden.test_repair)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-KLT2QIerYqTMg4qdFZT7mh/tmp/tmpw9yl_jfc/v2-multi-queue-6-grade/hidden_tests/test_hidden.py\", line 15, in test_repair\n    self.assertEqual(compute(normalize(rows), 1.25, 10), 30)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 62 != 30\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+        "elapsed_seconds": 2.328,
+        "id": "v2-multi-queue-6",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 437,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... FAIL\n\n======================================================================\nFAIL: test_repair (hidden_tests.test_hidden.Hidden.test_repair)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-KLT2QIerYqTMg4qdFZT7mh/tmp/tmpw9yl_jfc/v2-multi-queue-12-grade/hidden_tests/test_hidden.py\", line 15, in test_repair\n    self.assertEqual(compute(normalize(rows), 1.05, 9), 35)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 60 != 35\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+        "elapsed_seconds": 2.349,
+        "id": "v2-multi-queue-12",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 431,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... FAIL\n\n======================================================================\nFAIL: test_repair (hidden_tests.test_hidden.Hidden.test_repair)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-KLT2QIerYqTMg4qdFZT7mh/tmp/tmpw9yl_jfc/v2-multi-queue-18-grade/hidden_tests/test_hidden.py\", line 15, in test_repair\n    self.assertEqual(compute(normalize(rows), 1.25, 8), 48)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 93 != 48\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+        "elapsed_seconds": 2.316,
+        "id": "v2-multi-queue-18",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 571,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... FAIL\n\n======================================================================\nFAIL: test_repair (hidden_tests.test_hidden.Hidden.test_repair)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-KLT2QIerYqTMg4qdFZT7mh/tmp/tmpw9yl_jfc/v2-multi-search-0-grade/hidden_tests/test_hidden.py\", line 15, in test_repair\n    self.assertEqual(compute(normalize(rows), 1.05, 4), 35)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 34 != 35\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+        "elapsed_seconds": 3.074,
+        "id": "v2-multi-search-0",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 11,
+        "tool_errors": 1,
+        "turns": 8
+      },
+      {
+        "completion_tokens": 555,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... FAIL\n\n======================================================================\nFAIL: test_repair (hidden_tests.test_hidden.Hidden.test_repair)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-KLT2QIerYqTMg4qdFZT7mh/tmp/tmpw9yl_jfc/v2-multi-search-6-grade/hidden_tests/test_hidden.py\", line 15, in test_repair\n    self.assertEqual(compute(normalize(rows), 1.25, 10), 55)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 46 != 55\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+        "elapsed_seconds": 3.002,
+        "id": "v2-multi-search-6",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 11,
+        "tool_errors": 1,
+        "turns": 8
+      },
+      {
+        "completion_tokens": 441,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.359,
+        "id": "v2-multi-search-12",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 441,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.356,
+        "id": "v2-multi-search-18",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 450,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... FAIL\n\n======================================================================\nFAIL: test_repair (hidden_tests.test_hidden.Hidden.test_repair)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-KLT2QIerYqTMg4qdFZT7mh/tmp/tmpw9yl_jfc/v2-multi-payroll-0-grade/hidden_tests/test_hidden.py\", line 15, in test_repair\n    self.assertEqual(compute(normalize(rows), 1.05, 4), 36.75)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 36 != 36.75\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+        "elapsed_seconds": 2.398,
+        "id": "v2-multi-payroll-0",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 556,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.958,
+        "id": "v2-multi-payroll-6",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 11,
+        "tool_errors": 1,
+        "turns": 8
+      },
+      {
+        "completion_tokens": 450,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... FAIL\n\n======================================================================\nFAIL: test_repair (hidden_tests.test_hidden.Hidden.test_repair)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-KLT2QIerYqTMg4qdFZT7mh/tmp/tmpw9yl_jfc/v2-multi-payroll-12-grade/hidden_tests/test_hidden.py\", line 15, in test_repair\n    self.assertEqual(compute(normalize(rows), 1.05, 9), 64.05)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 64 != 64.05\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+        "elapsed_seconds": 2.381,
+        "id": "v2-multi-payroll-12",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 556,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.955,
+        "id": "v2-multi-payroll-18",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 11,
+        "tool_errors": 1,
+        "turns": 8
+      },
+      {
+        "completion_tokens": 446,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.359,
+        "id": "v2-multi-booking-0",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 484,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.603,
+        "id": "v2-multi-booking-6",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 11,
+        "tool_errors": 1,
+        "turns": 8
+      },
+      {
+        "completion_tokens": 455,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.402,
+        "id": "v2-multi-booking-12",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 446,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.364,
+        "id": "v2-multi-booking-18",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 456,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.412,
+        "id": "v2-multi-alerts-0",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 461,
+        "detail": "test_repair (hidden_tests.test_hidden.Hidden.test_repair) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "elapsed_seconds": 2.435,
+        "id": "v2-multi-alerts-6",
+        "kind": "multi",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "turns": 5
+      }
+    ],
+    "solve_rate_pct": 68.0,
+    "solved": 34,
+    "tasks": 50,
+    "tool_error_rate_pct": 2.75
+  },
+  "revision": null,
+  "run_id": "full-v4b-20261203T1440Z",
+  "scope": "coding_eval, pilot panel, HumanEval+, held-out v2 multi-file dev suite, multi-harness tool dev, IFEval-style",
+  "served_id": "inkling-2-mini-v4b",
+  "server_error": null,
+  "server_exit_code": 0,
+  "server_ready": true,
+  "server_ready_seconds": 390.102,
+  "suites": "humaneval,repo,tool_harness,instruction",
+  "tool_harness_exit_code": 0,
+  "tool_harness_stderr_tail": "",
+  "tool_harness_stdout_tail": "[1/14] tool-warehouse-3/hermes pass=False errors=3\n[1/14] tool-warehouse-3/pi pass=False errors=3\n[1/14] tool-warehouse-3/opencode pass=False errors=2\n[2/14] tool-calendar-3/hermes pass=True errors=1\n[2/14] tool-calendar-3/pi pass=True errors=1\n[2/14] tool-calendar-3/opencode pass=True errors=1\n[3/14] tool-ticket-3/hermes pass=False errors=0\n[3/14] tool-ticket-3/pi pass=False errors=0\n[3/14] tool-ticket-3/opencode pass=False errors=0\n[4/14] tool-payment-3/hermes pass=True errors=1\n[4/14] tool-payment-3/pi pass=True errors=1\n[4/14] tool-payment-3/opencode pass=True errors=1\n[5/14] tool-shipping-3/hermes pass=True errors=1\n[5/14] tool-shipping-3/pi pass=False errors=0\n[5/14] tool-shipping-3/opencode pass=True errors=1\n[6/14] tool-crm-3/hermes pass=False errors=0\n[6/14] tool-crm-3/pi pass=False errors=0\n[6/14] tool-crm-3/opencode pass=False errors=0\n[7/14] tool-subscription-3/hermes pass=True errors=0\n[7/14] tool-subscription-3/pi pass=True errors=0\n[7/14] tool-subscription-3/opencode pass=True errors=0\n[8/14] tool-alert-3/hermes pass=True errors=0\n[8/14] tool-alert-3/pi pass=True errors=0\n[8/14] tool-alert-3/opencode pass=True errors=0\n[9/14] agent-inventory-3/hermes pass=True errors=0\n[9/14] agent-inventory-3/pi pass=True errors=0\n[9/14] agent-inventory-3/opencode pass=True errors=0\n[10/14] agent-migration-3/hermes pass=True errors=0\n[10/14] agent-migration-3/pi pass=True errors=0\n[10/14] agent-migration-3/opencode pass=True errors=0\n[11/14] agent-incident-3/hermes pass=True errors=0\n[11/14] agent-incident-3/pi pass=True errors=0\n[11/14] agent-incident-3/opencode pass=True errors=0\n[12/14] agent-fulfillment-3/hermes pass=True errors=0\n[12/14] agent-fulfillment-3/pi pass=True errors=0\n[12/14] agent-fulfillment-3/opencode pass=True errors=0\n[13/14] agent-access-3/hermes pass=False errors=0\n[13/14] agent-access-3/pi pass=False errors=0\n[13/14] agent-access-3/opencode pass=False errors=0\n[14/14] agent-deploy-3/hermes pass=False errors=1\n[14/14] agent-deploy-3/pi pass=False errors=1\n[14/14] agent-deploy-3/opencode pass=False errors=1\n{\n  \"benchmark\": \"multi_harness_tool_dev\",\n  \"by_harness\": {\n    \"hermes\": {\n      \"loop_or_cutoff_rate_pct\": 28.57,\n      \"mean_completion_tokens\": 196.9,\n      \"solve_rate_pct\": 64.29,\n      \"tasks\": 14,\n      \"tool_error_rate_pct\": 13.73\n    },\n    \"opencode\": {\n      \"loop_or_cutoff_rate_pct\": 21.43,\n      \"mean_completion_tokens\": 215.7,\n      \"solve_rate_pct\": 64.29,\n      \"tasks\": 14,\n      \"tool_error_rate_pct\": 10.34\n    },\n    \"pi\": {\n      \"loop_or_cutoff_rate_pct\": 21.43,\n      \"mean_completion_tokens\": 199.9,\n      \"solve_rate_pct\": 57.14,\n      \"tasks\": 14,\n      \"tool_error_rate_pct\": 10.71\n    }\n  },\n  \"loop_or_cutoff_rate_pct\": 23.81,\n  \"mean_completion_tokens\": 204.1,\n  \"solve_rate_pct\": 61.9,\n  \"solved\": 26,\n  \"tasks\": 42,\n  \"tool_error_rate_pct\": 11.52\n}\n",
+  "tool_harness_summary": {
+    "benchmark": "multi_harness_tool_dev",
+    "by_harness": {
+      "hermes": {
+        "loop_or_cutoff_rate_pct": 28.57,
+        "mean_completion_tokens": 196.9,
+        "solve_rate_pct": 64.29,
+        "tasks": 14,
+        "tool_error_rate_pct": 13.73
+      },
+      "opencode": {
+        "loop_or_cutoff_rate_pct": 21.43,
+        "mean_completion_tokens": 215.7,
+        "solve_rate_pct": 64.29,
+        "tasks": 14,
+        "tool_error_rate_pct": 10.34
+      },
+      "pi": {
+        "loop_or_cutoff_rate_pct": 21.43,
+        "mean_completion_tokens": 199.9,
+        "solve_rate_pct": 57.14,
+        "tasks": 14,
+        "tool_error_rate_pct": 10.71
+      }
+    },
+    "loop_or_cutoff_rate_pct": 23.81,
+    "mean_completion_tokens": 204.1,
+    "rows": [
+      {
+        "completion_tokens": 379,
+        "elapsed_seconds": 1.947,
+        "final": null,
+        "harness": "hermes",
+        "id": "tool-warehouse-3",
+        "loop_or_cutoff": true,
+        "passed": false,
+        "tool_calls": 8,
+        "tool_errors": 3,
+        "turns": 8
+      },
+      {
+        "completion_tokens": 410,
+        "elapsed_seconds": 2.094,
+        "final": null,
+        "harness": "pi",
+        "id": "tool-warehouse-3",
+        "loop_or_cutoff": true,
+        "passed": false,
+        "tool_calls": 8,
+        "tool_errors": 3,
+        "turns": 8
+      },
+      {
+        "completion_tokens": 390,
+        "elapsed_seconds": 2.003,
+        "final": null,
+        "harness": "opencode",
+        "id": "tool-warehouse-3",
+        "loop_or_cutoff": true,
+        "passed": false,
+        "tool_calls": 8,
+        "tool_errors": 2,
+        "turns": 8
+      },
+      {
+        "completion_tokens": 164,
+        "elapsed_seconds": 0.849,
+        "final": {
+          "attendee": "katherine",
+          "slot_id": "slot-3b"
+        },
+        "harness": "hermes",
+        "id": "tool-calendar-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 3,
+        "tool_errors": 1,
+        "turns": 4
+      },
+      {
+        "completion_tokens": 156,
+        "elapsed_seconds": 0.812,
+        "final": {
+          "attendee": "katherine",
+          "slot_id": "slot-3b"
+        },
+        "harness": "pi",
+        "id": "tool-calendar-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 3,
+        "tool_errors": 1,
+        "turns": 4
+      },
+      {
+        "completion_tokens": 160,
+        "elapsed_seconds": 0.829,
+        "final": {
+          "attendee": "katherine",
+          "slot_id": "slot-3b"
+        },
+        "harness": "opencode",
+        "id": "tool-calendar-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 3,
+        "tool_errors": 1,
+        "turns": 4
+      },
+      {
+        "completion_tokens": 155,
+        "elapsed_seconds": 0.808,
+        "final": {
+          "action": "closed",
+          "ticket_id": "TCK-703"
+        },
+        "harness": "hermes",
+        "id": "tool-ticket-3",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 3,
+        "tool_errors": 0,
+        "turns": 4
+      },
+      {
+        "completion_tokens": 151,
+        "elapsed_seconds": 0.789,
+        "final": {
+          "action": "closed",
+          "ticket_id": "TCK-703"
+        },
+        "harness": "pi",
+        "id": "tool-ticket-3",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 3,
+        "tool_errors": 0,
+        "turns": 4
+      },
+      {
+        "completion_tokens": 149,
+        "elapsed_seconds": 0.779,
+        "final": {
+          "action": "closed",
+          "ticket_id": "TCK-703"
+        },
+        "harness": "opencode",
+        "id": "tool-ticket-3",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 3,
+        "tool_errors": 0,
+        "turns": 4
+      },
+      {
+        "completion_tokens": 151,
+        "elapsed_seconds": 0.765,
+        "final": {
+          "amount_cents": 75,
+          "refund_id": "rf-3"
+        },
+        "harness": "hermes",
+        "id": "tool-payment-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 2,
+        "tool_errors": 1,
+        "turns": 3
+      },
+      {
+        "completion_tokens": 151,
+        "elapsed_seconds": 0.766,
+        "final": {
+          "amount_cents": 75,
+          "refund_id": "rf-3"
+        },
+        "harness": "pi",
+        "id": "tool-payment-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 2,
+        "tool_errors": 1,
+        "turns": 3
+      },
+      {
+        "completion_tokens": 147,
+        "elapsed_seconds": 0.746,
+        "final": {
+          "amount_cents": 75,
+          "refund_id": "rf-3"
+        },
+        "harness": "opencode",
+        "id": "tool-payment-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 2,
+        "tool_errors": 1,
+        "turns": 3
+      },
+      {
+        "completion_tokens": 147,
+        "elapsed_seconds": 0.769,
+        "final": {
+          "carrier": "rail",
+          "tracking": "trk-3"
+        },
+        "harness": "hermes",
+        "id": "tool-shipping-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 3,
+        "tool_errors": 1,
+        "turns": 4
+      },
+      {
+        "completion_tokens": 25,
+        "elapsed_seconds": 0.136,
+        "final": {
+          "carrier": "air",
+          "weight_g": 2300
+        },
+        "harness": "pi",
+        "id": "tool-shipping-3",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 0,
+        "tool_errors": 0,
+        "turns": 1
+      },
+      {
+        "completion_tokens": 141,
+        "elapsed_seconds": 0.739,
+        "final": {
+          "carrier": "rail",
+          "tracking": "trk-3"
+        },
+        "harness": "opencode",
+        "id": "tool-shipping-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 3,
+        "tool_errors": 1,
+        "turns": 4
+      },
+      {
+        "completion_tokens": 103,
+        "elapsed_seconds": 0.542,
+        "final": null,
+        "harness": "hermes",
+        "id": "tool-crm-3",
+        "loop_or_cutoff": true,
+        "passed": false,
+        "tool_calls": 2,
+        "tool_errors": 0,
+        "turns": 3
+      },
+      {
+        "completion_tokens": 94,
+        "elapsed_seconds": 0.5,
+        "final": null,
+        "harness": "pi",
+        "id": "tool-crm-3",
+        "loop_or_cutoff": true,
+        "passed": false,
+        "tool_calls": 2,
+        "tool_errors": 0,
+        "turns": 3
+      },
+      {
+        "completion_tokens": 90,
+        "elapsed_seconds": 0.481,
+        "final": null,
+        "harness": "opencode",
+        "id": "tool-crm-3",
+        "loop_or_cutoff": true,
+        "passed": false,
+        "tool_calls": 2,
+        "tool_errors": 0,
+        "turns": 3
+      },
+      {
+        "completion_tokens": 175,
+        "elapsed_seconds": 0.899,
+        "final": {
+          "account": "acct-3",
+          "plan": "pro",
+          "proration_cents": 350
+        },
+        "harness": "hermes",
+        "id": "tool-subscription-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 3,
+        "tool_errors": 0,
+        "turns": 4
+      },
+      {
+        "completion_tokens": 175,
+        "elapsed_seconds": 0.899,
+        "final": {
+          "account": "acct-3",
+          "plan": "pro",
+          "proration_cents": 350
+        },
+        "harness": "pi",
+        "id": "tool-subscription-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 3,
+        "tool_errors": 0,
+        "turns": 4
+      },
+      {
+        "completion_tokens": 231,
+        "elapsed_seconds": 1.158,
+        "final": {
+          "account": "acct-3",
+          "plan": "pro",
+          "proration_cents": 350
+        },
+        "harness": "opencode",
+        "id": "tool-subscription-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 3,
+        "tool_errors": 0,
+        "turns": 4
+      },
+      {
+        "completion_tokens": 128,
+        "elapsed_seconds": 0.659,
+        "final": {
+          "action": "ack",
+          "alert_id": "alert-3"
+        },
+        "harness": "hermes",
+        "id": "tool-alert-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 3,
+        "tool_errors": 0,
+        "turns": 3
+      },
+      {
+        "completion_tokens": 125,
+        "elapsed_seconds": 0.666,
+        "final": {
+          "action": "ack",
+          "alert_id": "alert-3"
+        },
+        "harness": "pi",
+        "id": "tool-alert-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 3,
+        "tool_errors": 0,
+        "turns": 4
+      },
+      {
+        "completion_tokens": 127,
+        "elapsed_seconds": 0.685,
+        "final": {
+          "action": "ack",
+          "alert_id": "alert-3"
+        },
+        "harness": "opencode",
+        "id": "tool-alert-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 3,
+        "tool_errors": 0,
+        "turns": 4
+      },
+      {
+        "completion_tokens": 312,
+        "elapsed_seconds": 1.564,
+        "final": {
+          "adjusted": [
+            "D-01",
+            "D-02"
+          ],
+          "verified": true,
+          "zone": "D"
+        },
+        "harness": "hermes",
+        "id": "agent-inventory-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 7,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 300,
+        "elapsed_seconds": 1.504,
+        "final": {
+          "adjusted": [
+            "D-01",
+            "D-02"
+          ],
+          "verified": true,
+          "zone": "D"
+        },
+        "harness": "pi",
+        "id": "agent-inventory-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 7,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 300,
+        "elapsed_seconds": 1.507,
+        "final": {
+          "adjusted": [
+            "D-01",
+            "D-02"
+          ],
+          "verified": true,
+          "zone": "D"
+        },
+        "harness": "opencode",
+        "id": "agent-inventory-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 7,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 236,
+        "elapsed_seconds": 1.205,
+        "final": {
+          "matched": true,
+          "rows": 8,
+          "table": "invoices"
+        },
+        "harness": "hermes",
+        "id": "agent-migration-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 4,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 282,
+        "elapsed_seconds": 1.44,
+        "final": {
+          "matched": true,
+          "rows": 8,
+          "table": "invoices"
+        },
+        "harness": "pi",
+        "id": "agent-migration-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 5,
+        "tool_errors": 0,
+        "turns": 6
+      },
+      {
+        "completion_tokens": 190,
+        "elapsed_seconds": 0.99,
+        "final": {
+          "matched": true,
+          "rows": 8,
+          "table": "invoices"
+        },
+        "harness": "opencode",
+        "id": "agent-migration-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 4,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 244,
+        "elapsed_seconds": 1.223,
+        "final": {
+          "action": "rollback",
+          "healthy": true,
+          "service": "media"
+        },
+        "harness": "hermes",
+        "id": "agent-incident-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 4,
+        "tool_errors": 0,
+        "turns": 4
+      },
+      {
+        "completion_tokens": 224,
+        "elapsed_seconds": 1.128,
+        "final": {
+          "action": "rollback",
+          "healthy": true,
+          "service": "media"
+        },
+        "harness": "pi",
+        "id": "agent-incident-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 4,
+        "tool_errors": 0,
+        "turns": 4
+      },
+      {
+        "completion_tokens": 226,
+        "elapsed_seconds": 1.139,
+        "final": {
+          "action": "rollback",
+          "healthy": true,
+          "service": "media"
+        },
+        "harness": "opencode",
+        "id": "agent-incident-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 4,
+        "tool_errors": 0,
+        "turns": 4
+      },
+      {
+        "completion_tokens": 274,
+        "elapsed_seconds": 1.384,
+        "final": {
+          "notified": true,
+          "order": "ord-3-77",
+          "tracking": "trk-3-9"
+        },
+        "harness": "hermes",
+        "id": "agent-fulfillment-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 4,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 208,
+        "elapsed_seconds": 1.075,
+        "final": {
+          "notified": true,
+          "order": "ord-3-77",
+          "tracking": "trk-3-9"
+        },
+        "harness": "pi",
+        "id": "agent-fulfillment-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 4,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 199,
+        "elapsed_seconds": 1.033,
+        "final": {
+          "notified": true,
+          "order": "ord-3-77",
+          "tracking": "trk-3-9"
+        },
+        "harness": "opencode",
+        "id": "agent-fulfillment-3",
+        "loop_or_cutoff": false,
+        "passed": true,
+        "tool_calls": 4,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 107,
+        "elapsed_seconds": 0.516,
+        "final": null,
+        "harness": "hermes",
+        "id": "agent-access-3",
+        "loop_or_cutoff": true,
+        "passed": false,
+        "tool_calls": 0,
+        "tool_errors": 0,
+        "turns": 1
+      },
+      {
+        "completion_tokens": 316,
+        "elapsed_seconds": 1.578,
+        "final": {
+          "remaining": [
+            "u-3-3"
+          ],
+          "revoked": [
+            "u-3-1",
+            "u-3-2"
+          ],
+          "team": "team-a"
+        },
+        "harness": "pi",
+        "id": "agent-access-3",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 7,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 489,
+        "elapsed_seconds": 2.38,
+        "final": {
+          "remaining": [
+            "u-3-3"
+          ],
+          "revoked": [
+            "u-3-1",
+            "u-3-2"
+          ],
+          "team": "default"
+        },
+        "harness": "opencode",
+        "id": "agent-access-3",
+        "loop_or_cutoff": false,
+        "passed": false,
+        "tool_calls": 7,
+        "tool_errors": 0,
+        "turns": 5
+      },
+      {
+        "completion_tokens": 181,
+        "elapsed_seconds": 0.973,
+        "final": null,
+        "harness": "hermes",
+        "id": "agent-deploy-3",
+        "loop_or_cutoff": true,
+        "passed": false,
+        "tool_calls": 5,
+        "tool_errors": 1,
+        "turns": 6
+      },
+      {
+        "completion_tokens": 181,
+        "elapsed_seconds": 0.972,
+        "final": null,
+        "harness": "pi",
+        "id": "agent-deploy-3",
+        "loop_or_cutoff": true,
+        "passed": false,
+        "tool_calls": 5,
+        "tool_errors": 1,
+        "turns": 6
+      },
+      {
+        "completion_tokens": 181,
+        "elapsed_seconds": 0.973,
+        "final": null,
+        "harness": "opencode",
+        "id": "agent-deploy-3",
+        "loop_or_cutoff": true,
+        "passed": false,
+        "tool_calls": 5,
+        "tool_errors": 1,
+        "turns": 6
+      }
+    ],
+    "solve_rate_pct": 61.9,
+    "solved": 26,
+    "tasks": 42,
+    "tool_error_rate_pct": 11.52
+  },
+  "volume": "halo-mini-ep2-smoke"
+}

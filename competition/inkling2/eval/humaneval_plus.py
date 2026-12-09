@@ -77,6 +77,9 @@ def main() -> int:
                 passed, detail = False, "timeout"
         rows.append({
             "task_id": task["task_id"], "passed": passed,
+            "completion": choice.get("text", ""),
+            "reasoning_content": choice.get("reasoning_content"),
+            "usage": usage,
             "finish_reason": choice.get("finish_reason"),
             "completion_tokens": usage.get("completion_tokens"),
             "elapsed_seconds": round(time.monotonic() - started, 3),

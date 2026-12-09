@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Attention-LoRA post-training for coding, tool use and agentic recovery on Inkling-2-Mini"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "A rank-16 attention LoRA trained with Halo on 510 verified v2 trajectories (multi-file repairs, algorithmic specs, CLI recovery, and tool/agentic workflows under Hermes, Pi and OpenCode schemas), continued for one low-LR epoch from the v1 champion and folded into the packed-expert base with the streaming merge. On the held-out 24-task suite it raises success from 9/24 to 21/24, cuts tool errors from 21 to 1, and completion tokens from 34,873 to 7,824. The 60-case procedural panel moves from 60/60 to 59/60."
+description: "A rank-16 attention LoRA trained with Halo on 576 oracle-verified trajectories (66 single-pass + 510 multi-file/algorithmic/CLI-recovery/harness-specific), folded into the packed-expert base with Halo's streaming round-to-nearest-even merge. Two stages: data-a1 (3 epochs, LR 1e-4), then data-v2 (1 epoch, LR 3e-5) from the merged stage-1 checkpoint. On the 24-task coding/tool-recovery suite it raises success from 9/24 to 21/24 on all three seeds (37/107/271), cuts tool errors from 21 to 1 and completion tokens from 34,873 to 7,824. HumanEval+ moves 100/164 to 118/164. The 60-case regression panel moves from 60/60 to a 58.33/60 three-seed mean, and MultiChallenge drops from 148/266 to 123/254 under a strict empty-as-fail grader."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +54,11 @@ base_commit: "2ffbfc15639dc288163214618e17a2e76d63c1fa"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "bash competition/inkling2/eval/serve_and_eval.sh <merged-checkpoint-dir>"  # ONE command that reproduces your result
-  config: "examples/sft/inkling2/inkling2-mini-posttrain.yaml"        # path of the configuration it uses, if any
+  command: "bash competition/inkling2/reproduce_v2b.sh"  # ONE command that reproduces your result
+  config: "competition/inkling2/configs/sft_stage2.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "B200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: 15     # how long the command takes on that hardware
+  minutes: 27     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -72,9 +72,9 @@ result:
   unit: "fraction"
   baseline: 0.375    # headline number WITHOUT your change (base commit, or the base model)
   value: 0.875      # the same WITH it
-  repeats: 1     # how many times you measured each side. At least 3.
+  repeats: 3     # how many times you measured each side. At least 3.
   seed: 37
-  conditions: "temperature 0, max_tokens 1024, 10 turns, 120 s/task, official vLLM inkling-2-mini image; one greedy pass per arm"    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "temperature 0, max_tokens 1024, 10 turns, 120 s/task, official vLLM inkling-2-mini image; one greedy pass per seed; seeds 37/107/271; B200; merged checkpoint ayushchinmay/inkling2-v2b-merged"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -86,7 +86,7 @@ result:
   - {label: "recovery", baseline: 0.75, value: 1.0}
   - {label: "abstention", baseline: 1.0, value: 1.0}
   - {label: "long", baseline: 0.0, value: 0.0}
-  - {label: "panel (regression guard)", baseline: 1.0, value: 0.983333}
+  - {label: "panel (regression guard)", baseline: 1.0, value: 0.972222}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -109,14 +109,14 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "ayushchinmay/inkling2-v2b-merged"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: "examples/sft/inkling2/inkling2-mini-v2b.yaml"            # path of the Halo config you trained with
-  command: "python scripts/training/sft.py examples/sft/inkling2/inkling2-mini-v2b.yaml --report_to=none"           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  recipe: "competition/inkling2/configs/sft_stage2.yaml"            # path of the Halo config you trained with
+  command: "bash competition/inkling2/reproduce_v2b.sh"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/ayushchinmay/inkling2-v2b-sft-data"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/inkling2/posttrain/"      # path of the code that generated it
   generated_with: []    # oracle-generated reference trajectories; no teacher model
-  eval_command: "bash competition/inkling2/eval/serve_and_eval.sh <merged-checkpoint-dir>"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_command: "bash competition/inkling2/eval/serve_and_eval.sh"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "competition/inkling2/coding_eval/tasks.py"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
@@ -167,10 +167,13 @@ artifacts:        # paths with logs, traces or profiles
 - "competition/inkling2/runs/20261202-sft/"
 - "competition/inkling2/runs/20261202-paired/"
 - "competition/inkling2/runs/20261203-v2b/"
+- "competition/inkling2/runs/20261203-v2b-3seed/"
+- "competition/inkling2/runs/20261203-deep/"
+- "competition/inkling2/runs/final_package/"
 agents:           # coding agents used: - {name: "Claude Code", model: "..."}
 - {name: "Hermes Agent", model: "deepseek-flash"}
-notes: "The serving image in the original plan, public.ecr.aws/whitecircle/halo:vllm-0.1.dev25249, is built on vLLM's inkling-2-small base with transformers 5.22.2 and cannot load Mini's inkling2_loop config (added in 5.24.0). The runs use vLLM's official inkling-2-mini image and pin the model revision. The eval protocol predeclares one greedy pass per arm because temperature is 0; the manifest's three-seed confirmation is still pending."           # free form: anything else the judges should know
-limitations: "One continuation seed and one champion checkpoint. v2b wins the 24-task coding gate by one task over SFT-v1 (21 vs 20) and keeps the panel at 59/60; the long category is still 0/2. On the deeper suite it improves held-out multi-file repo success 22.0% to 70.0%, multi-harness tool success 7.1% to 61.9%, and IFEval-style success 55.0% to 80.0%, but regresses HumanEval+ 48.8% to 36.0% (more cutoff tokens). No final holdout beyond the v2 dev split. Local deployment parity was not run: the available local GPU has 16 GB, below the 19.6 GB merged checkpoint. The reproduce command currently assumes a hosted or Docker-served merged checkpoint."     # free form: where it does not help, what it costs, what you did not test
+notes: "Two SFT stages, not one: data-a1 (66 rows, 3 epochs, LR 1e-4) then data-v2 (510 rows, 1 epoch, LR 3e-5) from the merged stage-1 checkpoint, both folded in with the streaming RNE merge. Reproduce script: MODEL_PATH=<base model dir> bash competition/inkling2/reproduce_v2b.sh (defaults to ./models/Inkling-2-Mini and ./runs/v2b-repro). The 27-minute end-to-end receipt (1,618 s job 1) was measured on an RTX PRO 6000; B200 was not timed end to end, so 27 is an upper bound there. Scoring: bash competition/inkling2/eval/serve_and_eval.sh (defaults to ./runs/v2b-repro, 3 seeds 37/107/271). The serving image in the original plan, public.ecr.aws/whitecircle/halo:vllm-0.1.dev25249, is built on vLLM's inkling-2-small base with transformers 5.22.2 and cannot load Mini's inkling2_loop config (added in 5.24.0); the runs use vLLM's official inkling-2-mini image and pin the model revision. Three-seed verification on seeds 37/107/271: coding 21/24 on every seed; panel 59/60, 58/60, 58/60. The shipped merged checkpoint carries a PyTorch RNE integrity receipt (ok=true, ||dW||_F=1.7221) and a second reproduction of the recipe on RTX PRO 6000 reaches ||dW||_F=1.7085 but drifts on HumanEval+ (106/164) and MultiChallenge (117/266 strict); it is a separate private repo, not this checkpoint."           # free form: anything else the judges should know
+limitations: "One continuation seed and one champion checkpoint; the 24-task suite is a screening gate, not a confidence interval. The long category is still 0/2. Gains are coding/tool-recovery; instruction-following regresses: Multi-IF 70/68 -> 56/54 (loose/strict, /50), MultiChallenge 148/266 -> 123/254 strict empty-as-fail (champion graded 254/266; 12 generations missing), cutoff rate 8.27% -> 15.35%. IFBench_test is 78% -> 76% at T=1.0. Repo/50 (11/50 -> 35/50) is held-out TASK-TEMPLATE VARIANTS, not an independent distribution: 256/510 data-v2 rows share the task-instruction template with zero code overlap (v2b_leakage_audit.json). Tools/42 is quarantined for prompt overlap and is not cited. HumanEval+ is the matched 1024-token harness (an older 512-token run scored 59/164 for the champion and is excluded). Local deployment parity was not run: the available local GPU has 16 GB, below the 19.55 GB merged checkpoint. Local RTX 5070 Ti Airbench runs, unmatched OOD diagnostics only, scored 6/12 on Everyday files and 6/18 on Hard coding v2 (loop guard on 8/18); the 12/12 session-local flags are a self-grade and are not cited."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

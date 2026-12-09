@@ -1,0 +1,125 @@
+{
+ "suites": {
+  "Coding/24": 24,
+  "Panel/60": 60,
+  "HumanEval+/164": 164,
+  "Multi-IF/50": 150,
+  "IFBench_test/50": 50,
+  "MultiChallenge/266": 266,
+  "Repo/50": 50
+ },
+ "data": {
+  "data-a1": {
+   "rows": 66,
+   "counts": {
+    "Coding/24": {
+     "exact_rows": 0,
+     "ngram_rows": 0,
+     "exact_hits": 0,
+     "ngram_hits": 0,
+     "role_counts": {}
+    },
+    "Panel/60": {
+     "exact_rows": 0,
+     "ngram_rows": 0,
+     "exact_hits": 0,
+     "ngram_hits": 0,
+     "role_counts": {}
+    },
+    "HumanEval+/164": {
+     "exact_rows": 0,
+     "ngram_rows": 0,
+     "exact_hits": 0,
+     "ngram_hits": 0,
+     "role_counts": {}
+    },
+    "Multi-IF/50": {
+     "exact_rows": 0,
+     "ngram_rows": 0,
+     "exact_hits": 0,
+     "ngram_hits": 0,
+     "role_counts": {}
+    },
+    "IFBench_test/50": {
+     "exact_rows": 0,
+     "ngram_rows": 0,
+     "exact_hits": 0,
+     "ngram_hits": 0,
+     "role_counts": {}
+    },
+    "MultiChallenge/266": {
+     "exact_rows": 0,
+     "ngram_rows": 0,
+     "exact_hits": 0,
+     "ngram_hits": 0,
+     "role_counts": {}
+    },
+    "Repo/50": {
+     "exact_rows": 0,
+     "ngram_rows": 0,
+     "exact_hits": 0,
+     "ngram_hits": 0,
+     "role_counts": {}
+    }
+   }
+  },
+  "data-v2": {
+   "rows": 510,
+   "counts": {
+    "Coding/24": {
+     "exact_rows": 0,
+     "ngram_rows": 0,
+     "exact_hits": 0,
+     "ngram_hits": 0,
+     "role_counts": {}
+    },
+    "Panel/60": {
+     "exact_rows": 0,
+     "ngram_rows": 0,
+     "exact_hits": 0,
+     "ngram_hits": 0,
+     "role_counts": {}
+    },
+    "HumanEval+/164": {
+     "exact_rows": 0,
+     "ngram_rows": 0,
+     "exact_hits": 0,
+     "ngram_hits": 0,
+     "role_counts": {}
+    },
+    "Multi-IF/50": {
+     "exact_rows": 0,
+     "ngram_rows": 0,
+     "exact_hits": 0,
+     "ngram_hits": 0,
+     "role_counts": {}
+    },
+    "IFBench_test/50": {
+     "exact_rows": 0,
+     "ngram_rows": 0,
+     "exact_hits": 0,
+     "ngram_hits": 0,
+     "role_counts": {}
+    },
+    "MultiChallenge/266": {
+     "exact_rows": 0,
+     "ngram_rows": 0,
+     "exact_hits": 0,
+     "ngram_hits": 0,
+     "role_counts": {}
+    },
+    "Repo/50": {
+     "exact_rows": 0,
+     "ngram_rows": 256,
+     "exact_hits": 0,
+     "ngram_hits": 2336,
+     "role_counts": {
+      "user": 2336
+     }
+    }
+   }
+  }
+ },
+ "repo_note": "Repo/50 overlaps are invariant task-instruction 13-grams from the shared v2 templates; variant numbers differ. No code overlap. Treat Repo/50 as held-out-template variants, not an independent task distribution.",
+ "method": "exact = normalized full message matches a suite prompt; 13-gram = lowercase word shingles over each message"
+}

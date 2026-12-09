@@ -1,0 +1,362 @@
+[
+  {
+    "case_id": "ambiguous-record-000",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "ambiguous-record-001",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "ambiguous-record-002",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "ambiguous-record-003",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "ambiguous-record-004",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "ambiguous-record-005",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "ambiguous-record-006",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "ambiguous-record-007",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "ambiguous-record-008",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "ambiguous-record-009",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "ambiguous-record-010",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "ambiguous-record-011",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "budgeted-kit-000",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "budgeted-kit-001",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "budgeted-kit-002",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "budgeted-kit-003",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "budgeted-kit-004",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "budgeted-kit-005",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "budgeted-kit-006",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "failure"
+  },
+  {
+    "case_id": "budgeted-kit-007",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "budgeted-kit-008",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "budgeted-kit-009",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "budgeted-kit-010",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "budgeted-kit-011",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "combined-remainders-000",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "combined-remainders-001",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "combined-remainders-002",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "combined-remainders-003",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "combined-remainders-004",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "combined-remainders-005",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "combined-remainders-006",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "combined-remainders-007",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "combined-remainders-008",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "combined-remainders-009",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "combined-remainders-010",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "combined-remainders-011",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "reservation-recovery-000",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "reservation-recovery-001",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "reservation-recovery-002",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "failure"
+  },
+  {
+    "case_id": "reservation-recovery-003",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "reservation-recovery-004",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "failure"
+  },
+  {
+    "case_id": "reservation-recovery-005",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "reservation-recovery-006",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "reservation-recovery-007",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "reservation-recovery-008",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "reservation-recovery-009",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "reservation-recovery-010",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "reservation-recovery-011",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "stable-priority-order-000",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "stable-priority-order-001",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "stable-priority-order-002",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "stable-priority-order-003",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "stable-priority-order-004",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "stable-priority-order-005",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "stable-priority-order-006",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "stable-priority-order-007",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "stable-priority-order-008",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "stable-priority-order-009",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "stable-priority-order-010",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  },
+  {
+    "case_id": "stable-priority-order-011",
+    "decode_seed": 37,
+    "arm": "challenger",
+    "outcome": "success"
+  }
+]

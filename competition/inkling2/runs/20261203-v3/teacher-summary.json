@@ -1,0 +1,10 @@
+{
+  "accepted": 435,
+  "spent_usd": 0.3606313970000005,
+  "calls": 742,
+  "rejected": 365,
+  "unresolved_rejects": 0,
+  "first_pass_model": "deepseek/deepseek-v3.2",
+  "fallback_model": "qwen/qwen3.8-max-prime",
+  "note": "values copied from the completed pass-1 process output"
+}

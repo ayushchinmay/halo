@@ -93,6 +93,8 @@ def episode(case, target: tuple[str, int], model: str, decode_seed: int, deadlin
     started = time.monotonic()
     budget = started + max(1e-6, deadline)
     messages = [{"role": "user", "content": case.prompt}]
+    transcript = messages.copy()
+    last_output = {}
     tools = task_tools(case)
     replay = Replay(case)
     recorded: list[dict] = []
@@ -116,6 +118,12 @@ def episode(case, target: tuple[str, int], model: str, decode_seed: int, deadlin
         turns += 1
         message, status = choose(response, model)
         usage = response.get("usage")
+        last_output = {
+            "role": message["role"], "content": message.get("content"),
+            "reasoning_content": message.get("reasoning_content"), "tool_calls": message.get("tool_calls"),
+            "finish_reason": status, "usage": usage,
+        }
+        transcript.append(last_output)
         if isinstance(usage, dict):
             prompt_tokens = _add(prompt_tokens, usage.get("prompt_tokens"))
             completion_tokens = _add(completion_tokens, usage.get("completion_tokens"))
@@ -137,8 +145,10 @@ def episode(case, target: tuple[str, int], model: str, decode_seed: int, deadlin
         for call in pending:
             observation = replay.step({"name": call["name"], "arguments": call["arguments"]})
             recorded.append({"name": call["name"], "arguments": call["arguments"]})
-            messages.append({"role": "tool", "tool_call_id": call["id"],
-                             "content": json.dumps(observation, sort_keys=True)})
+            tool_message = {"role": "tool", "tool_call_id": call["id"],
+                            "content": json.dumps(observation, sort_keys=True)}
+            messages.append(tool_message)
+            transcript.append(tool_message)
         if time.monotonic() > budget:
             timed_out = True
             break
@@ -166,6 +176,9 @@ def episode(case, target: tuple[str, int], model: str, decode_seed: int, deadlin
         "prompt_tokens": prompt_tokens, "completion_tokens": completion_tokens,
         "final_text": final_text[:FINAL_TEXT_LIMIT],
         "final_text_truncated": len(final_text) > FINAL_TEXT_LIMIT,
+        "content": last_output.get("content"), "reasoning_content": last_output.get("reasoning_content"),
+        "finish_reason": last_output.get("finish_reason"), "usage": last_output.get("usage"),
+        "transcript": transcript,
         "scope": "development screening episode; not a final-split or general-capability score",
     }
 

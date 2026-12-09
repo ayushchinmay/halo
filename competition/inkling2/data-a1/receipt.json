@@ -1,0 +1,26 @@
+{
+  "by_track": {
+    "agentic": {
+      "dev": 6,
+      "train": 18
+    },
+    "coding": {
+      "dev": 8,
+      "train": 24
+    },
+    "tooluse": {
+      "dev": 8,
+      "train": 24
+    }
+  },
+  "dev": 22,
+  "dev_file_sha256": "daa1917030be4024a3fad493cbbe1f0fb882d68b44b8d7853ab3f44bab022c06",
+  "dev_sha256": "f722557c7cc021b328a95d750c2d0b4f9e9fe6e452cb2ee2e5f94b0f12d02f22",
+  "disjointness": "normalized exact uniqueness and Jaccard <= 0.85 against all 24 coding eval and 60 pilot dev prompts",
+  "schema": 1,
+  "scope": "synthetic oracle trajectories for SFT; no teacher API, no final split",
+  "split_rule": "variant 3 is dev; variants 0-2 are train; no eval or pilot prompt is reused",
+  "train": 66,
+  "train_file_sha256": "dcb188f692da80939cd1eb4092a82dac59def38d4ffbbfbb678f8d0b484d18cf",
+  "train_sha256": "9a845be5c6381439338c92f5b9e00fb2a2041e73aafadaea2475b90d894a4ca9"
+}

@@ -74,6 +74,7 @@ def run_case(scenario, harness, endpoint, model, seed, timeout):
     tools = [v2_harness._schema(tool, harness) for tool in scenario.tools]
     messages = [{"role": "system", "content": v2_harness.HARNESS_PROMPT[harness]},
                 {"role": "user", "content": scenario.prompt}]
+    transcript = []
     calls = errors = completion_tokens = 0
     final = None
     finish_reason = None
@@ -90,6 +91,11 @@ def run_case(scenario, harness, endpoint, model, seed, timeout):
         usage = response.get("usage", {})
         completion_tokens += usage.get("completion_tokens") or 0
         message = choice.get("message") or {}
+        transcript.append({
+            "role": message.get("role", "assistant"), "content": message.get("content"),
+            "reasoning_content": message.get("reasoning_content"), "tool_calls": message.get("tool_calls"),
+            "finish_reason": finish_reason, "usage": usage,
+        })
         pending = message.get("tool_calls") or []
         if not pending:
             final = parse_final(message.get("content"))
@@ -115,8 +121,11 @@ def run_case(scenario, harness, endpoint, model, seed, timeout):
             messages.append({"role": "tool", "tool_call_id": tool_call.get("id"),
                              "content": json.dumps(observation, sort_keys=True)})
     passed = final is not None and scenario.verify(state, final)
+    last_output = transcript[-1] if transcript else {}
     return {
         "id": scenario.id, "harness": harness, "passed": passed,
+        "content": last_output.get("content"), "reasoning_content": last_output.get("reasoning_content"),
+        "finish_reason": finish_reason, "usage": last_output.get("usage"), "transcript": transcript,
         "tool_calls": calls, "tool_errors": errors,
         "loop_or_cutoff": (turns >= MAX_TURNS or finish_reason == "length" or final is None),
         "completion_tokens": completion_tokens, "turns": turns,

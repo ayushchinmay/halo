@@ -20,6 +20,7 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=37)
     parser.add_argument("--panel-timeout", type=int, default=2100)
     parser.add_argument("--coding-timeout", type=int, default=1500)
+    parser.add_argument("--repo-timeout", type=int, default=1200)
     args = parser.parse_args()
 
     if args.stage.exists():
@@ -42,17 +43,29 @@ def main() -> int:
          "--seed", str(args.seed), "--deadline", "120", "--timeout", str(args.coding_timeout)],
         capture_output=True, text=True, check=False, cwd=ROOT, env=ENV,
     )
+    repo = subprocess.run(
+        [sys.executable, "-B", "eval/repo_suite.py",
+         "--endpoint", args.endpoint, "--model", args.model,
+         "--output", str(args.stage / "repo.json"), "--limit", "50", "--timeout", "180"],
+        capture_output=True, text=True, check=False, cwd=ROOT, env=ENV,
+        timeout=args.repo_timeout,
+    )
     summary = {
+        "seed": args.seed,
         "panel_exit_code": panel.returncode,
         "coding_exit_code": coding.returncode,
+        "repo_exit_code": repo.returncode,
         "panel": json.loads(panel.stdout) if panel.returncode == 0 else panel.stderr[-2000:],
         "coding": (json.loads((args.stage / "coding.json").read_text())["summary"]
                    if coding.returncode == 0 and (args.stage / "coding.json").is_file()
                    else coding.stderr[-2000:]),
+        "repo": (json.loads((args.stage / "repo.json").read_text())
+                 if repo.returncode == 0 and (args.stage / "repo.json").is_file()
+                 else repo.stderr[-2000:]),
     }
     (args.stage / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
     print(json.dumps(summary, indent=2, sort_keys=True))
-    return 0 if panel.returncode == 0 and coding.returncode == 0 else 1
+    return 0 if panel.returncode == 0 and coding.returncode == 0 and repo.returncode == 0 else 1
 
 
 if __name__ == "__main__":

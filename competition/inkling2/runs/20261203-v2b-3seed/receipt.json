@@ -1,0 +1,421 @@
+{
+  "authorized_ceiling_usd": 4.5,
+  "cost_bound": {
+    "ceiling_usd": 4.1902,
+    "cpu_cores": 8,
+    "function_timeout_seconds": 1800.0,
+    "gpu": "B200:1",
+    "memory_mib": 65536
+  },
+  "elapsed_seconds": 797.675,
+  "modal_app_id": "ap-TeCUypkwT6GOIH6xug36Gi",
+  "model_path": "/mnt/halo/checkpoints/inkling2-v2b-merged",
+  "payload_sha256": {
+    "audit_stock_release.py": "d5ab3f3a559782798ee696bb0f8c52ad75887ced5b0586372cdbda605bef0c3d",
+    "coding_eval/__init__.py": "e3b3fc9f70dbb5986d045b9b4390e9658fd67a9dd8fc7a4815db7bd285ee936b",
+    "coding_eval/runner.py": "579cb971a9cafd079780f5af1246a0b6c8a260c17abf2ba5a8614dd674aeecb7",
+    "coding_eval/tasks.py": "0065cbea739a8124363542804051c810a4f5831c40fac40aeb6799326cb48767",
+    "coding_eval/tools.py": "d1631f527048cc8c1c516f38e954d43fdc0f182ba1c09e3102b4bbd0951f0db5",
+    "engineering/audit_gguf_names.py": "192c8b5b5d4f79242cb22769463e8b12143d39b5630deeb75dace90dca163b2e",
+    "engineering/audit_halo_sft.py": "a75793c5c7bc950f32dfc44d1c3f8151564a917c7733f53610bdcf29df4ab7ae",
+    "engineering/audit_packed_fold.py": "4dc735bce1923b655f332f46b14314e0f3c61da8f161d24d60a4975f8f1dd51e",
+    "engineering/compare_halo.py": "4f52e059c423bd5a6817d830c55c3884d632f3a97eb426e345219682dd38ec0d",
+    "engineering/ep2_preflight.py": "858462fb7560db8220d138e33c620210ebacc30558ddb6c18aba10044b64f779",
+    "engineering/modal_compare.py": "c82f0f89191a449401375e38628faa5f6e9f15c8143400ef604f2b6dc0aa944d",
+    "engineering/modal_ep2_admission.py": "f5087e8a285db405022f86c77199e22ed31cbbe8555900673bd726be87630f5e",
+    "engineering/modal_stock_baseline.py": "0a46b60dc0ac9d0e1b019482ee07fe920e631053c6a6ba976a771282a181f858",
+    "engineering/probe_adapter_alias.py": "53442cdb8c5718e9818dbbf3e450e7841557f094cd3bbaf88a70e7ad1a1fef1e",
+    "engineering/probe_gguf_runtime.py": "dad98cbb21c722d74f25b2e075fd695c8f2f45c2e683e0cb4fac126205301199",
+    "engineering/test_adapter_alias.py": "25c69cebb51e63d41f71a223ff8b32488cc72a762da8940f833ca3d2eb1525f5",
+    "engineering/test_audit_halo_sft.py": "8617c60de8fe114ffe88e06977f695232720d53e70a08428fbbe2d2a34fb9708",
+    "engineering/test_compare_halo.py": "f62b69de7775364ece779fde9f2eebc3135998e682101219836043ef6f6360ca",
+    "engineering/test_ep2_preflight.py": "69923016c4b159fcba197ec284b77ad7803776024775e1b8cc19ef6434a05f9f",
+    "engineering/test_modal_compare.py": "042de2997dfc8fe38516e93cea0b8ee59915f42f1933ef519e55a111201965dd",
+    "engineering/test_modal_ep2_admission.py": "086cfa7a210f830c59c1425370fc9f945d0101cf69f2fe6fa795a4eac8595f5c",
+    "eval/humaneval_plus.py": "a43c1f2ffbdbd186fc32263a82b7e0ff3870f5d2b1a5ee538f06409e3077f79c",
+    "eval/instruction_suite.py": "a58952e730531f2a12559964b9491151eb2fbc252f5dc8208b0febfee8b525c4",
+    "eval/repo_suite.py": "1e91f903e8110ed994160cddaba4968357d94cb82c258bce0a7715429dde69df",
+    "eval/run_suite.py": "cc08407f8b8b37dceab0dd8cff2a00c41996508fb6edc1fa133587f0c1b3aa24",
+    "eval/tool_harness.py": "5d6f9495c949697cc100d9cbf07bb084cf8c11ba39076967091eeb1acb9c0281",
+    "pilot/families.py": "a65b8799bef4f455dafbf4c8e1930ddec0d0633ccbd43809249e30097cfdb614",
+    "pilot/grade.py": "6dd004bbb2e04cbe2a765a815554c4597ffac80bb9955e9746d158cd410d7699",
+    "pilot/paired_panel.py": "b7776a28718f4e5be5313a3fc7336052651f23adba6c12eca8f22a30839fc177",
+    "pilot/prepare.py": "075039e3fa0e654200843159ce2007f1112a4dad4a49b39942bc430085efa277",
+    "pilot/probe_stock_endpoint.py": "2c6871bd96179fee25b359c23e3d4a49ad36c7926d1e3b0f43c960fb85206be7",
+    "pilot/run_panel.py": "7db7501b39074cf1860a0f585364aa21625a6fd72de3901fd6f1245dc510b328",
+    "pilot/test_grader_contract.py": "2a612cfa916273cdfec51f57f3d0f7cadd5b8fff371293ad84cc6791691c8cc1",
+    "pilot/test_paired_panel.py": "9ec421d019574d60a45f63e525b8ee07754ea73e463d3f316a1fd384c86a20d3",
+    "pilot/test_pilot.py": "75b5f16e407ce6ab4045075e30f045cf72631ebae4b77e20ba44a0122f404f75",
+    "pilot/test_run_panel.py": "7446e8d61c280e1cc5f651502ce7e77eccfd2d5b69865253a3a3580711f4229d",
+    "pilot/test_stock_endpoint.py": "382f81b0202a9c6775471b864776dd69bd36c035d1ebaa32e76d4873bfe22323",
+    "posttrain/__init__.py": "0d570f65e97acfe27baddeed201b528a4a22344687c76b7777193d4b1ac5a3d1",
+    "posttrain/agentic.py": "d7f96073959fced57f12b3e0fd96de1fa3dddca2c87e1dde486f72ec2e825ed5",
+    "posttrain/coding.py": "e7eaab2923f1cef738158e20de0f0148ceee49bf46bf1727636b1b3887ffbfb8",
+    "posttrain/common.py": "5dc9689797803ac3898ef5f6604b51204254d932500c9b0326c3561be5216271",
+    "posttrain/render.py": "43b3c2ed4fe88a046d598ce4e422ad6932cf2fe488be41969535e6992d57c2de",
+    "posttrain/tooluse.py": "ddb2d1bbe936f0016a18bf8b3a422e06b13c3417809102fffed2129fc01b2f46",
+    "posttrain/v2_coding.py": "151e12bbfe63fe523ccab7e7530e5807ffdfedf49a1357fa0cf570ba79d0f026",
+    "posttrain/v2_harness.py": "bf0fd9792bebe7d4573e829af3b4cbb9cf78715a07abaa98397b0f525853ca81",
+    "posttrain/v2_preference.py": "f966db46b2212b318f196fd5b5dfa633181526536b736ae2a2aec8f082985678",
+    "posttrain/v2_render.py": "6c2279d29aeae5b70c2024acedcc46fb9a8ac38918b54283901d5941bc0eed90",
+    "posttrain/v3_build.py": "d56bcfdb6d5eadbebdeee60c1cb2e0f31f5d90064103ebdee8753991c2cb387a",
+    "posttrain/v3_tasks.py": "9fb258dd94dfa94b8d9400803f879d6e1a8563b9e2aa75abef24c666e9656a67",
+    "posttrain/v3_teacher.py": "cc16d8804a1c78c4d2fabff7d5e9e0d4d4dd44f97530631f0ebc855483dab660",
+    "posttrain/v3_teacher_fallback.py": "cb84022759dc42fb7bc41033d693e54fa03c44340dc2b1ca97d8ebd160f636c5"
+  },
+  "phase": "v2b-seeds",
+  "run_id": "20261203T195139Z",
+  "runtime_root": "/mnt/halo/phase1/seeds",
+  "seeds": {
+    "107": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "outs\": 0,\n        \"tool_errors\": 0\n      },\n      \"multi\": {\n        \"episodes\": 4,\n        \"success\": 3,\n        \"timeouts\": 0,\n        \"tool_errors\": 0\n      },\n      \"recover\": {\n        \"episodes\": 4,\n        \"success\": 4,\n        \"timeouts\": 0,\n        \"tool_errors\": 0\n      }\n    },\n    \"decode_seed\": 107,\n    \"model\": \"inkling-2-mini-v2b-seeds\",\n    \"observed_tokens\": {\n      \"completion_tokens\": 7522,\n      \"prompt_tokens\": 202375\n    },\n    \"scope\": \"development screening; not a final split\",\n    \"success\": 21,\n    \"success_rate\": 0.875,\n    \"suite\": \"coding-tool-recovery-v1\",\n    \"tasks\": 24,\n    \"timeouts\": 0,\n    \"tool_calls\": 139,\n    \"tool_errors\": 1\n  },\n  \"coding_exit_code\": 0,\n  \"panel\": {\n    \"arm\": \"challenger\",\n    \"by_family\": {\n      \"ambiguous-record\": {\n        \"episodes\": 12,\n        \"failure\": 0,\n        \"redundant_calls\": 0,\n        \"success\": 12,\n        \"timeout\": 0\n      },\n      \"budgeted-kit\": {\n        \"episodes\": 12,\n        \"failure\": 2,\n        \"redundant_calls\": 0,\n        \"success\": 10,\n        \"timeout\": 0\n      },\n      \"combined-remainders\": {\n        \"episodes\": 12,\n        \"failure\": 0,\n        \"redundant_calls\": 0,\n        \"success\": 12,\n        \"timeout\": 0\n      },\n      \"reservation-recovery\": {\n        \"episodes\": 12,\n        \"failure\": 0,\n        \"redundant_calls\": 0,\n        \"success\": 12,\n        \"timeout\": 0\n      },\n      \"stable-priority-order\": {\n        \"episodes\": 12,\n        \"failure\": 0,\n        \"redundant_calls\": 0,\n        \"success\": 12,\n        \"timeout\": 0\n      }\n    },\n    \"decode_seed\": 107,\n    \"elapsed_seconds\": 84.816149,\n    \"episodes\": 60,\n    \"model\": \"inkling-2-mini-v2b-seeds\",\n    \"observed_tokens\": {\n      \"completion_tokens\": 17393,\n      \"note\": \"lower bounds when any response omitted usage\",\n      \"observed_for_all_episodes\": true,\n      \"prompt_tokens\": 23077\n    },\n    \"panel\": \"complete\",\n    \"scope\": \"descriptive development run; not a promotion decision\"\n  },\n  \"panel_exit_code\": 0\n}\n",
+      "summary": {
+        "coding": {
+          "by_category": {
+            "abstain": {
+              "episodes": 2,
+              "success": 2,
+              "timeouts": 0,
+              "tool_errors": 0
+            },
+            "feature": {
+              "episodes": 6,
+              "success": 6,
+              "timeouts": 0,
+              "tool_errors": 0
+            },
+            "fix": {
+              "episodes": 6,
+              "success": 6,
+              "timeouts": 0,
+              "tool_errors": 1
+            },
+            "long": {
+              "episodes": 2,
+              "success": 0,
+              "timeouts": 0,
+              "tool_errors": 0
+            },
+            "multi": {
+              "episodes": 4,
+              "success": 3,
+              "timeouts": 0,
+              "tool_errors": 0
+            },
+            "recover": {
+              "episodes": 4,
+              "success": 4,
+              "timeouts": 0,
+              "tool_errors": 0
+            }
+          },
+          "decode_seed": 107,
+          "model": "inkling-2-mini-v2b-seeds",
+          "observed_tokens": {
+            "completion_tokens": 7522,
+            "prompt_tokens": 202375
+          },
+          "scope": "development screening; not a final split",
+          "success": 21,
+          "success_rate": 0.875,
+          "suite": "coding-tool-recovery-v1",
+          "tasks": 24,
+          "timeouts": 0,
+          "tool_calls": 139,
+          "tool_errors": 1
+        },
+        "coding_exit_code": 0,
+        "panel": {
+          "arm": "challenger",
+          "by_family": {
+            "ambiguous-record": {
+              "episodes": 12,
+              "failure": 0,
+              "redundant_calls": 0,
+              "success": 12,
+              "timeout": 0
+            },
+            "budgeted-kit": {
+              "episodes": 12,
+              "failure": 2,
+              "redundant_calls": 0,
+              "success": 10,
+              "timeout": 0
+            },
+            "combined-remainders": {
+              "episodes": 12,
+              "failure": 0,
+              "redundant_calls": 0,
+              "success": 12,
+              "timeout": 0
+            },
+            "reservation-recovery": {
+              "episodes": 12,
+              "failure": 0,
+              "redundant_calls": 0,
+              "success": 12,
+              "timeout": 0
+            },
+            "stable-priority-order": {
+              "episodes": 12,
+              "failure": 0,
+              "redundant_calls": 0,
+              "success": 12,
+              "timeout": 0
+            }
+          },
+          "decode_seed": 107,
+          "elapsed_seconds": 84.816149,
+          "episodes": 60,
+          "model": "inkling-2-mini-v2b-seeds",
+          "observed_tokens": {
+            "completion_tokens": 17393,
+            "note": "lower bounds when any response omitted usage",
+            "observed_for_all_episodes": true,
+            "prompt_tokens": 23077
+          },
+          "panel": "complete",
+          "scope": "descriptive development run; not a promotion decision"
+        },
+        "panel_exit_code": 0
+      }
+    },
+    "271": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "outs\": 0,\n        \"tool_errors\": 0\n      },\n      \"multi\": {\n        \"episodes\": 4,\n        \"success\": 3,\n        \"timeouts\": 0,\n        \"tool_errors\": 0\n      },\n      \"recover\": {\n        \"episodes\": 4,\n        \"success\": 4,\n        \"timeouts\": 0,\n        \"tool_errors\": 0\n      }\n    },\n    \"decode_seed\": 271,\n    \"model\": \"inkling-2-mini-v2b-seeds\",\n    \"observed_tokens\": {\n      \"completion_tokens\": 7484,\n      \"prompt_tokens\": 197607\n    },\n    \"scope\": \"development screening; not a final split\",\n    \"success\": 21,\n    \"success_rate\": 0.875,\n    \"suite\": \"coding-tool-recovery-v1\",\n    \"tasks\": 24,\n    \"timeouts\": 0,\n    \"tool_calls\": 137,\n    \"tool_errors\": 1\n  },\n  \"coding_exit_code\": 0,\n  \"panel\": {\n    \"arm\": \"challenger\",\n    \"by_family\": {\n      \"ambiguous-record\": {\n        \"episodes\": 12,\n        \"failure\": 0,\n        \"redundant_calls\": 0,\n        \"success\": 12,\n        \"timeout\": 0\n      },\n      \"budgeted-kit\": {\n        \"episodes\": 12,\n        \"failure\": 2,\n        \"redundant_calls\": 0,\n        \"success\": 10,\n        \"timeout\": 0\n      },\n      \"combined-remainders\": {\n        \"episodes\": 12,\n        \"failure\": 0,\n        \"redundant_calls\": 0,\n        \"success\": 12,\n        \"timeout\": 0\n      },\n      \"reservation-recovery\": {\n        \"episodes\": 12,\n        \"failure\": 0,\n        \"redundant_calls\": 0,\n        \"success\": 12,\n        \"timeout\": 0\n      },\n      \"stable-priority-order\": {\n        \"episodes\": 12,\n        \"failure\": 0,\n        \"redundant_calls\": 0,\n        \"success\": 12,\n        \"timeout\": 0\n      }\n    },\n    \"decode_seed\": 271,\n    \"elapsed_seconds\": 83.797282,\n    \"episodes\": 60,\n    \"model\": \"inkling-2-mini-v2b-seeds\",\n    \"observed_tokens\": {\n      \"completion_tokens\": 17393,\n      \"note\": \"lower bounds when any response omitted usage\",\n      \"observed_for_all_episodes\": true,\n      \"prompt_tokens\": 23077\n    },\n    \"panel\": \"complete\",\n    \"scope\": \"descriptive development run; not a promotion decision\"\n  },\n  \"panel_exit_code\": 0\n}\n",
+      "summary": {
+        "coding": {
+          "by_category": {
+            "abstain": {
+              "episodes": 2,
+              "success": 2,
+              "timeouts": 0,
+              "tool_errors": 0
+            },
+            "feature": {
+              "episodes": 6,
+              "success": 6,
+              "timeouts": 0,
+              "tool_errors": 0
+            },
+            "fix": {
+              "episodes": 6,
+              "success": 6,
+              "timeouts": 0,
+              "tool_errors": 1
+            },
+            "long": {
+              "episodes": 2,
+              "success": 0,
+              "timeouts": 0,
+              "tool_errors": 0
+            },
+            "multi": {
+              "episodes": 4,
+              "success": 3,
+              "timeouts": 0,
+              "tool_errors": 0
+            },
+            "recover": {
+              "episodes": 4,
+              "success": 4,
+              "timeouts": 0,
+              "tool_errors": 0
+            }
+          },
+          "decode_seed": 271,
+          "model": "inkling-2-mini-v2b-seeds",
+          "observed_tokens": {
+            "completion_tokens": 7484,
+            "prompt_tokens": 197607
+          },
+          "scope": "development screening; not a final split",
+          "success": 21,
+          "success_rate": 0.875,
+          "suite": "coding-tool-recovery-v1",
+          "tasks": 24,
+          "timeouts": 0,
+          "tool_calls": 137,
+          "tool_errors": 1
+        },
+        "coding_exit_code": 0,
+        "panel": {
+          "arm": "challenger",
+          "by_family": {
+            "ambiguous-record": {
+              "episodes": 12,
+              "failure": 0,
+              "redundant_calls": 0,
+              "success": 12,
+              "timeout": 0
+            },
+            "budgeted-kit": {
+              "episodes": 12,
+              "failure": 2,
+              "redundant_calls": 0,
+              "success": 10,
+              "timeout": 0
+            },
+            "combined-remainders": {
+              "episodes": 12,
+              "failure": 0,
+              "redundant_calls": 0,
+              "success": 12,
+              "timeout": 0
+            },
+            "reservation-recovery": {
+              "episodes": 12,
+              "failure": 0,
+              "redundant_calls": 0,
+              "success": 12,
+              "timeout": 0
+            },
+            "stable-priority-order": {
+              "episodes": 12,
+              "failure": 0,
+              "redundant_calls": 0,
+              "success": 12,
+              "timeout": 0
+            }
+          },
+          "decode_seed": 271,
+          "elapsed_seconds": 83.797282,
+          "episodes": 60,
+          "model": "inkling-2-mini-v2b-seeds",
+          "observed_tokens": {
+            "completion_tokens": 17393,
+            "note": "lower bounds when any response omitted usage",
+            "observed_for_all_episodes": true,
+            "prompt_tokens": 23077
+          },
+          "panel": "complete",
+          "scope": "descriptive development run; not a promotion decision"
+        },
+        "panel_exit_code": 0
+      }
+    },
+    "37": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "imeouts\": 0,\n        \"tool_errors\": 0\n      },\n      \"multi\": {\n        \"episodes\": 4,\n        \"success\": 3,\n        \"timeouts\": 0,\n        \"tool_errors\": 0\n      },\n      \"recover\": {\n        \"episodes\": 4,\n        \"success\": 4,\n        \"timeouts\": 0,\n        \"tool_errors\": 0\n      }\n    },\n    \"decode_seed\": 37,\n    \"model\": \"inkling-2-mini-v2b-seeds\",\n    \"observed_tokens\": {\n      \"completion_tokens\": 7751,\n      \"prompt_tokens\": 208139\n    },\n    \"scope\": \"development screening; not a final split\",\n    \"success\": 21,\n    \"success_rate\": 0.875,\n    \"suite\": \"coding-tool-recovery-v1\",\n    \"tasks\": 24,\n    \"timeouts\": 0,\n    \"tool_calls\": 142,\n    \"tool_errors\": 1\n  },\n  \"coding_exit_code\": 0,\n  \"panel\": {\n    \"arm\": \"challenger\",\n    \"by_family\": {\n      \"ambiguous-record\": {\n        \"episodes\": 12,\n        \"failure\": 0,\n        \"redundant_calls\": 0,\n        \"success\": 12,\n        \"timeout\": 0\n      },\n      \"budgeted-kit\": {\n        \"episodes\": 12,\n        \"failure\": 1,\n        \"redundant_calls\": 0,\n        \"success\": 11,\n        \"timeout\": 0\n      },\n      \"combined-remainders\": {\n        \"episodes\": 12,\n        \"failure\": 0,\n        \"redundant_calls\": 0,\n        \"success\": 12,\n        \"timeout\": 0\n      },\n      \"reservation-recovery\": {\n        \"episodes\": 12,\n        \"failure\": 0,\n        \"redundant_calls\": 0,\n        \"success\": 12,\n        \"timeout\": 0\n      },\n      \"stable-priority-order\": {\n        \"episodes\": 12,\n        \"failure\": 0,\n        \"redundant_calls\": 0,\n        \"success\": 12,\n        \"timeout\": 0\n      }\n    },\n    \"decode_seed\": 37,\n    \"elapsed_seconds\": 80.78282,\n    \"episodes\": 60,\n    \"model\": \"inkling-2-mini-v2b-seeds\",\n    \"observed_tokens\": {\n      \"completion_tokens\": 16530,\n      \"note\": \"lower bounds when any response omitted usage\",\n      \"observed_for_all_episodes\": true,\n      \"prompt_tokens\": 23077\n    },\n    \"panel\": \"complete\",\n    \"scope\": \"descriptive development run; not a promotion decision\"\n  },\n  \"panel_exit_code\": 0\n}\n",
+      "summary": {
+        "coding": {
+          "by_category": {
+            "abstain": {
+              "episodes": 2,
+              "success": 2,
+              "timeouts": 0,
+              "tool_errors": 0
+            },
+            "feature": {
+              "episodes": 6,
+              "success": 6,
+              "timeouts": 0,
+              "tool_errors": 0
+            },
+            "fix": {
+              "episodes": 6,
+              "success": 6,
+              "timeouts": 0,
+              "tool_errors": 1
+            },
+            "long": {
+              "episodes": 2,
+              "success": 0,
+              "timeouts": 0,
+              "tool_errors": 0
+            },
+            "multi": {
+              "episodes": 4,
+              "success": 3,
+              "timeouts": 0,
+              "tool_errors": 0
+            },
+            "recover": {
+              "episodes": 4,
+              "success": 4,
+              "timeouts": 0,
+              "tool_errors": 0
+            }
+          },
+          "decode_seed": 37,
+          "model": "inkling-2-mini-v2b-seeds",
+          "observed_tokens": {
+            "completion_tokens": 7751,
+            "prompt_tokens": 208139
+          },
+          "scope": "development screening; not a final split",
+          "success": 21,
+          "success_rate": 0.875,
+          "suite": "coding-tool-recovery-v1",
+          "tasks": 24,
+          "timeouts": 0,
+          "tool_calls": 142,
+          "tool_errors": 1
+        },
+        "coding_exit_code": 0,
+        "panel": {
+          "arm": "challenger",
+          "by_family": {
+            "ambiguous-record": {
+              "episodes": 12,
+              "failure": 0,
+              "redundant_calls": 0,
+              "success": 12,
+              "timeout": 0
+            },
+            "budgeted-kit": {
+              "episodes": 12,
+              "failure": 1,
+              "redundant_calls": 0,
+              "success": 11,
+              "timeout": 0
+            },
+            "combined-remainders": {
+              "episodes": 12,
+              "failure": 0,
+              "redundant_calls": 0,
+              "success": 12,
+              "timeout": 0
+            },
+            "reservation-recovery": {
+              "episodes": 12,
+              "failure": 0,
+              "redundant_calls": 0,
+              "success": 12,
+              "timeout": 0
+            },
+            "stable-priority-order": {
+              "episodes": 12,
+              "failure": 0,
+              "redundant_calls": 0,
+              "success": 12,
+              "timeout": 0
+            }
+          },
+          "decode_seed": 37,
+          "elapsed_seconds": 80.78282,
+          "episodes": 60,
+          "model": "inkling-2-mini-v2b-seeds",
+          "observed_tokens": {
+            "completion_tokens": 16530,
+            "note": "lower bounds when any response omitted usage",
+            "observed_for_all_episodes": true,
+            "prompt_tokens": 23077
+          },
+          "panel": "complete",
+          "scope": "descriptive development run; not a promotion decision"
+        },
+        "panel_exit_code": 0
+      }
+    }
+  },
+  "served_id": "inkling-2-mini-v2b-seeds",
+  "server_error": null,
+  "server_exit_code": 0,
+  "server_ready": true,
+  "server_ready_seconds": 415.115
+}

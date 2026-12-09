@@ -1,0 +1,44 @@
+# Stage 1: 66 oracle trajectories (data-a1), 3 epochs = 27 optimizer steps at batch 1 x grad-accum 8.
+# Rendered by reproduce_v2b.sh; __MODEL__/__DATA__/__OUT__ are replaced at run time.
+model_name_or_path: __MODEL__
+model_revision: fcd43a4241eb71e9f56f5f4d4bb125438cc613d9
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+dataset:
+- __DATA__
+conversation_field: messages
+tools_field: tools
+assistant_message_template: "<|message_model|>"
+train_on_completions_only: true
+packing: false
+max_length: 6144
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 8
+num_train_epochs: 3.0
+max_steps: -1
+
+save_strategy: steps
+save_steps: 20
+save_total_limit: 2
+save_only_model: true
+eval_strategy: "no"
+logging_steps: 1
+report_to: none
+output_dir: __OUT__
+seed: 42
+data_seed: 42
