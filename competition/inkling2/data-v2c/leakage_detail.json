@@ -1,0 +1,7152 @@
+{
+ "coding24": {
+  "exact": [],
+  "gram": {
+   " return a new": [
+    "v2c-fn-rotate"
+   ],
+   "return a new ": [
+    "v2c-fn-rotate",
+    "v2c-fn-dict_subset"
+   ],
+   "aise valueerr": [
+    "v2c-fn-chunk",
+    "v2c-fn-moving_average",
+    "v2c-fn-windowed_max",
+    "v2c-fn-kth_smallest_counting",
+    "v2c-fn-expand_ranges",
+    "v2c-fn-gcd_list",
+    "v2c-fn-clamp",
+    "v2c-fn-round_to_multiple",
+    "v2c-fn-mean_median_mode",
+    "v2c-fn-matrix_transpose",
+    "v2c-fn-matrix_multiply",
+    "v2c-fn-decimal_to_base",
+    "v2c-fn-int_to_roman"
+   ],
+   " implement ch": [
+    "v2c-fn-chunk"
+   ],
+   "[[1, 2], [3, ": [
+    "v2c-fn-chunk"
+   ],
+   "implement chu": [
+    "v2c-fn-chunk"
+   ],
+   "plement chunk": [
+    "v2c-fn-chunk"
+   ],
+   " returns [[1,": [
+    "v2c-fn-chunk",
+    "v2c-fn-matrix_transpose",
+    "v2c-fn-merge_meetings"
+   ],
+   "se valueerror": [
+    "v2c-fn-chunk",
+    "v2c-fn-moving_average",
+    "v2c-fn-windowed_max",
+    "v2c-fn-kth_smallest_counting",
+    "v2c-fn-expand_ranges",
+    "v2c-fn-gcd_list",
+    "v2c-fn-clamp",
+    "v2c-fn-round_to_multiple",
+    "v2c-fn-mean_median_mode",
+    "v2c-fn-matrix_transpose",
+    "v2c-fn-matrix_multiply",
+    "v2c-fn-decimal_to_base",
+    "v2c-fn-int_to_roman"
+   ],
+   "raise valueer": [
+    "v2c-fn-chunk",
+    "v2c-fn-moving_average",
+    "v2c-fn-windowed_max",
+    "v2c-fn-kth_smallest_counting",
+    "v2c-fn-expand_ranges",
+    "v2c-fn-gcd_list",
+    "v2c-fn-clamp",
+    "v2c-fn-round_to_multiple",
+    "v2c-fn-mean_median_mode",
+    "v2c-fn-matrix_transpose",
+    "v2c-fn-matrix_multiply",
+    "v2c-fn-decimal_to_base",
+    "v2c-fn-int_to_roman"
+   ],
+   " raise valuee": [
+    "v2c-fn-chunk",
+    "v2c-fn-moving_average",
+    "v2c-fn-windowed_max",
+    "v2c-fn-kth_smallest_counting",
+    "v2c-fn-expand_ranges",
+    "v2c-fn-gcd_list",
+    "v2c-fn-clamp",
+    "v2c-fn-round_to_multiple",
+    "v2c-fn-mean_median_mode",
+    "v2c-fn-matrix_transpose",
+    "v2c-fn-matrix_multiply",
+    "v2c-fn-decimal_to_base",
+    "v2c-fn-int_to_roman"
+   ],
+   "ise valueerro": [
+    "v2c-fn-chunk",
+    "v2c-fn-moving_average",
+    "v2c-fn-windowed_max",
+    "v2c-fn-kth_smallest_counting",
+    "v2c-fn-expand_ranges",
+    "v2c-fn-gcd_list",
+    "v2c-fn-clamp",
+    "v2c-fn-round_to_multiple",
+    "v2c-fn-mean_median_mode",
+    "v2c-fn-matrix_transpose",
+    "v2c-fn-matrix_multiply",
+    "v2c-fn-decimal_to_base",
+    "v2c-fn-int_to_roman"
+   ],
+   " valueerror. ": [
+    "v2c-fn-chunk",
+    "v2c-fn-expand_ranges",
+    "v2c-fn-count_overlap",
+    "v2c-fn-clamp",
+    "v2c-fn-percentile_sorted"
+   ],
+   "[1, 2], [3, 4": [
+    "v2c-fn-chunk"
+   ],
+   "1, 2], [3, 4]": [
+    "v2c-fn-chunk"
+   ],
+   ") returns [[1": [
+    "v2c-fn-chunk",
+    "v2c-fn-matrix_transpose",
+    "v2c-fn-matrix_multiply",
+    "v2c-fn-merge_meetings"
+   ],
+   "mplement chun": [
+    "v2c-fn-chunk"
+   ],
+   " [[1, 2], [3,": [
+    "v2c-fn-chunk"
+   ],
+   " ['a', 'b', '": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-word_freq_order"
+   ],
+   "['a', 'b', 'c": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-word_freq_order"
+   ],
+   " return a lis": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-anagram_groups"
+   ],
+   "'a', 'b', 'c'": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-word_freq_order"
+   ],
+   "return a list": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-running_product",
+    "v2c-fn-anagram_groups",
+    "v2c-fn-prod_except_self"
+   ],
+   "[1, 2, 3, 4])": [
+    "v2c-fn-running_product",
+    "v2c-fn-prod_except_self"
+   ],
+   "rn a list of ": [
+    "v2c-fn-running_product",
+    "v2c-fn-anagram_groups"
+   ],
+   " empty list. ": [
+    "v2c-fn-running_product",
+    "v2c-fn-gcd_list"
+   ],
+   " an empty inp": [
+    "v2c-fn-running_product",
+    "v2c-fn-max_subarray_sum"
+   ],
+   "turn a list o": [
+    "v2c-fn-running_product",
+    "v2c-fn-anagram_groups"
+   ],
+   "n empty list.": [
+    "v2c-fn-running_product",
+    "v2c-fn-gcd_list"
+   ],
+   "n empty input": [
+    "v2c-fn-running_product",
+    "v2c-fn-mean_median_mode",
+    "v2c-fn-max_subarray_sum"
+   ],
+   "eturn a list ": [
+    "v2c-fn-running_product",
+    "v2c-fn-anagram_groups",
+    "v2c-fn-prod_except_self"
+   ],
+   " an empty lis": [
+    "v2c-fn-running_product",
+    "v2c-fn-gcd_list"
+   ],
+   "urn a list of": [
+    "v2c-fn-running_product",
+    "v2c-fn-anagram_groups"
+   ],
+   "([1, 2, 3, 4]": [
+    "v2c-fn-running_product",
+    "v2c-fn-moving_average",
+    "v2c-fn-partition_by",
+    "v2c-fn-deterministic_shuffle",
+    "v2c-fn-split_at",
+    "v2c-fn-percentile_sorted",
+    "v2c-fn-prod_except_self"
+   ],
+   "an empty inpu": [
+    "v2c-fn-running_product",
+    "v2c-fn-max_subarray_sum"
+   ],
+   "an empty list": [
+    "v2c-fn-running_product",
+    "v2c-fn-gcd_list"
+   ],
+   "s an empty li": [
+    "v2c-fn-running_product"
+   ],
+   "plement merge": [
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-merge_sum_dicts",
+    "v2c-fn-merge_meetings"
+   ],
+   " sorted list ": [
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-expand_ranges",
+    "v2c-fn-percentile_sorted"
+   ],
+   " implement me": [
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-merge_sum_dicts",
+    "v2c-fn-mean_median_mode",
+    "v2c-fn-merge_meetings"
+   ],
+   "mplement merg": [
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-merge_sum_dicts",
+    "v2c-fn-merge_meetings"
+   ],
+   "implement mer": [
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-merge_sum_dicts",
+    "v2c-fn-merge_meetings"
+   ],
+   ". raise value": [
+    "v2c-fn-moving_average",
+    "v2c-fn-windowed_max",
+    "v2c-fn-kth_smallest_counting",
+    "v2c-fn-gcd_list",
+    "v2c-fn-round_to_multiple",
+    "v2c-fn-mean_median_mode",
+    "v2c-fn-matrix_transpose",
+    "v2c-fn-matrix_multiply",
+    "v2c-fn-decimal_to_base",
+    "v2c-fn-int_to_roman"
+   ],
+   "[1, 2, 3, 4],": [
+    "v2c-fn-moving_average",
+    "v2c-fn-partition_by",
+    "v2c-fn-deterministic_shuffle",
+    "v2c-fn-split_at",
+    "v2c-fn-percentile_sorted"
+   ],
+   "1, 2, 3, 4], ": [
+    "v2c-fn-moving_average",
+    "v2c-fn-partition_by",
+    "v2c-fn-deterministic_shuffle",
+    "v2c-fn-split_at",
+    "v2c-fn-percentile_sorted"
+   ],
+   " mean of the ": [
+    "v2c-fn-moving_average"
+   ],
+   ", 2, 3, 4], 2": [
+    "v2c-fn-moving_average"
+   ],
+   "e valueerror ": [
+    "v2c-fn-moving_average",
+    "v2c-fn-windowed_max",
+    "v2c-fn-kth_smallest_counting",
+    "v2c-fn-gcd_list",
+    "v2c-fn-round_to_multiple",
+    "v2c-fn-mean_median_mode",
+    "v2c-fn-matrix_transpose",
+    "v2c-fn-matrix_multiply",
+    "v2c-fn-decimal_to_base",
+    "v2c-fn-int_to_roman"
+   ],
+   " 2, 3, 4], 2)": [
+    "v2c-fn-moving_average"
+   ],
+   "a list of lis": [
+    "v2c-fn-flatten_one"
+   ],
+   "list of lists": [
+    "v2c-fn-flatten_one",
+    "v2c-fn-is_valid_sudoku"
+   ],
+   " list of list": [
+    "v2c-fn-flatten_one"
+   ],
+   "n a list of l": [
+    "v2c-fn-flatten_one"
+   ],
+   " a list of li": [
+    "v2c-fn-flatten_one"
+   ],
+   " returns the ": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   "2]) returns [": [
+    "v2c-fn-dedupe_stable"
+   ],
+   " every other ": [
+    "v2c-fn-caesar_shift"
+   ],
+   "ic characters": [
+    "v2c-fn-palindrome_permutation"
+   ],
+   "), ('b', 2)])": [
+    "v2c-fn-rle_decode"
+   ],
+   ", ('b', 2)]) ": [
+    "v2c-fn-rle_decode"
+   ],
+   "'hello-world'": [
+    "v2c-fn-slugify"
+   ],
+   "slugify('hell": [
+    "v2c-fn-slugify"
+   ],
+   "hello, world!": [
+    "v2c-fn-slugify"
+   ],
+   " 'hello-world": [
+    "v2c-fn-slugify"
+   ],
+   "lugify('hello": [
+    "v2c-fn-slugify"
+   ],
+   " returns []. ": [
+    "v2c-fn-expand_ranges"
+   ],
+   "ses valueerro": [
+    "v2c-fn-count_overlap",
+    "v2c-fn-percentile_sorted"
+   ],
+   " raises value": [
+    "v2c-fn-count_overlap",
+    "v2c-fn-percentile_sorted"
+   ],
+   "aises valueer": [
+    "v2c-fn-count_overlap",
+    "v2c-fn-percentile_sorted"
+   ],
+   "raises valuee": [
+    "v2c-fn-count_overlap",
+    "v2c-fn-percentile_sorted"
+   ],
+   " overlapping ": [
+    "v2c-fn-count_overlap",
+    "v2c-sec-regex_dos"
+   ],
+   "es valueerror": [
+    "v2c-fn-count_overlap",
+    "v2c-fn-percentile_sorted"
+   ],
+   "ises valueerr": [
+    "v2c-fn-count_overlap",
+    "v2c-fn-percentile_sorted"
+   ],
+   "]) returns [[": [
+    "v2c-fn-anagram_groups",
+    "v2c-fn-matrix_transpose",
+    "v2c-fn-matrix_multiply",
+    "v2c-fn-three_sum",
+    "v2c-fn-merge_meetings"
+   ],
+   "the first let": [
+    "v2c-fn-abbreviate"
+   ],
+   " the first le": [
+    "v2c-fn-abbreviate"
+   ],
+   "he first lett": [
+    "v2c-fn-abbreviate"
+   ],
+   " first letter": [
+    "v2c-fn-abbreviate"
+   ],
+   "first letter ": [
+    "v2c-fn-abbreviate"
+   ],
+   "e first lette": [
+    "v2c-fn-abbreviate"
+   ],
+   "s longer than": [
+    "v2c-fn-wrap_text"
+   ],
+   " longer than ": [
+    "v2c-fn-wrap_text"
+   ],
+   "a': 1}, {'a':": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "'a': 1}, {'a'": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "': 1}, {'a': ": [
+    "v2c-fn-merge_sum_dicts",
+    "v2c-fn-counter_combine_min"
+   ],
+   "{'a': 1}, {'a": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "mplement top_": [
+    "v2c-fn-top_k"
+   ],
+   "implement top": [
+    "v2c-fn-top_k"
+   ],
+   " implement to": [
+    "v2c-fn-top_k"
+   ],
+   "plement top_k": [
+    "v2c-fn-top_k"
+   ],
+   "r on an empty": [
+    "v2c-fn-gcd_list"
+   ],
+   "error on an e": [
+    "v2c-fn-gcd_list"
+   ],
+   " on an empty ": [
+    "v2c-fn-gcd_list"
+   ],
+   "ueerror on an": [
+    "v2c-fn-gcd_list"
+   ],
+   "alueerror on ": [
+    "v2c-fn-gcd_list",
+    "v2c-fn-mean_median_mode",
+    "v2c-fn-matrix_multiply"
+   ],
+   "valueerror on": [
+    "v2c-fn-gcd_list",
+    "v2c-fn-mean_median_mode",
+    "v2c-fn-matrix_multiply"
+   ],
+   "lueerror on a": [
+    "v2c-fn-gcd_list"
+   ],
+   "ror on an emp": [
+    "v2c-fn-gcd_list"
+   ],
+   "or on an empt": [
+    "v2c-fn-gcd_list"
+   ],
+   "rror on an em": [
+    "v2c-fn-gcd_list"
+   ],
+   " valueerror o": [
+    "v2c-fn-gcd_list",
+    "v2c-fn-mean_median_mode",
+    "v2c-fn-matrix_multiply",
+    "v2c-fn-int_to_roman"
+   ],
+   "eerror on an ": [
+    "v2c-fn-gcd_list"
+   ],
+   " a sorted lis": [
+    "v2c-fn-percentile_sorted",
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "d([1, 2, 3, 4": [
+    "v2c-fn-percentile_sorted"
+   ],
+   " valueerror; ": [
+    "v2c-fn-percentile_sorted"
+   ],
+   "ed([1, 2, 3, ": [
+    "v2c-fn-percentile_sorted"
+   ],
+   "a sorted list": [
+    "v2c-fn-percentile_sorted",
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "empty input. ": [
+    "v2c-fn-mean_median_mode",
+    "v2c-fn-roman_to_int"
+   ],
+   " empty input.": [
+    "v2c-fn-mean_median_mode",
+    "v2c-fn-roman_to_int"
+   ],
+   "ist of tuples": [
+    "v2c-fn-cartesian_product",
+    "v2c-fn-powerset"
+   ],
+   "list of tuple": [
+    "v2c-fn-cartesian_product",
+    "v2c-fn-powerset"
+   ],
+   " list of tupl": [
+    "v2c-fn-cartesian_product",
+    "v2c-fn-powerset"
+   ],
+   "t of tuples, ": [
+    "v2c-fn-powerset"
+   ],
+   "st of tuples,": [
+    "v2c-fn-powerset"
+   ],
+   " implement th": [
+    "v2c-fn-three_sum"
+   ],
+   "n malformed i": [
+    "v2c-fn-eval_rpn"
+   ],
+   " malformed in": [
+    "v2c-fn-eval_rpn"
+   ],
+   "error on malf": [
+    "v2c-fn-eval_rpn"
+   ],
+   "ormed input. ": [
+    "v2c-fn-eval_rpn"
+   ],
+   "lformed input": [
+    "v2c-fn-eval_rpn"
+   ],
+   "alformed inpu": [
+    "v2c-fn-eval_rpn"
+   ],
+   " on malformed": [
+    "v2c-fn-eval_rpn"
+   ],
+   "rror on malfo": [
+    "v2c-fn-eval_rpn"
+   ],
+   "or on malform": [
+    "v2c-fn-eval_rpn"
+   ],
+   "ror on malfor": [
+    "v2c-fn-eval_rpn"
+   ],
+   "malformed inp": [
+    "v2c-fn-eval_rpn"
+   ],
+   "formed input.": [
+    "v2c-fn-eval_rpn"
+   ],
+   "r on malforme": [
+    "v2c-fn-eval_rpn"
+   ],
+   "on malformed ": [
+    "v2c-fn-eval_rpn"
+   ],
+   "plement valid": [
+    "v2c-fn-valid_parentheses_types"
+   ],
+   " implement va": [
+    "v2c-fn-valid_parentheses_types"
+   ],
+   "implement val": [
+    "v2c-fn-valid_parentheses_types"
+   ],
+   "mplement vali": [
+    "v2c-fn-valid_parentheses_types"
+   ],
+   "out-of-range ": [
+    "v2c-fn-base_to_decimal"
+   ],
+   " out-of-range": [
+    "v2c-fn-base_to_decimal"
+   ],
+   "roman numeral": [
+    "v2c-fn-roman_to_int",
+    "v2c-fn-int_to_roman"
+   ],
+   " roman numera": [
+    "v2c-fn-roman_to_int",
+    "v2c-fn-int_to_roman"
+   ],
+   "to_roman(1994": [
+    "v2c-fn-int_to_roman"
+   ],
+   "o_roman(1994)": [
+    "v2c-fn-int_to_roman"
+   ],
+   "a', 'b', 'c']": [
+    "v2c-fn-word_freq_order"
+   ],
+   "ing intervals": [
+    "v2c-fn-merge_meetings"
+   ]
+  },
+  "lcs": [],
+  "prose_lcs": [
+   [
+    "v2c-fn-eval_rpn",
+    "error on malformed input."
+   ]
+  ]
+ },
+ "humaneval_plus": {
+  "exact": [],
+  "gram": {
+   ", 5, 1, 2, 3]": [
+    "v2c-fn-rotate"
+   ],
+   "ositions. exa": [
+    "v2c-fn-rotate"
+   ],
+   "positions. ex": [
+    "v2c-fn-rotate"
+   ],
+   "tions. exampl": [
+    "v2c-fn-rotate"
+   ],
+   ". example: ro": [
+    "v2c-fn-rotate",
+    "v2c-fn-round_to_multiple",
+    "v2c-fn-roman_to_int"
+   ],
+   "ions. example": [
+    "v2c-fn-rotate"
+   ],
+   " positions. e": [
+    "v2c-fn-rotate"
+   ],
+   "e([1, 2, 3, 4": [
+    "v2c-fn-rotate",
+    "v2c-fn-moving_average",
+    "v2c-fn-deterministic_shuffle"
+   ],
+   "[1, 2, 3, 4, ": [
+    "v2c-fn-rotate",
+    "v2c-fn-chunk",
+    "v2c-fn-flatten_one"
+   ],
+   "1, 2, 3, 4, 5": [
+    "v2c-fn-rotate",
+    "v2c-fn-chunk",
+    "v2c-fn-flatten_one"
+   ],
+   " 2, 3, 4, 5],": [
+    "v2c-fn-rotate",
+    "v2c-fn-chunk"
+   ],
+   "itions. examp": [
+    "v2c-fn-rotate"
+   ],
+   "sitions. exam": [
+    "v2c-fn-rotate"
+   ],
+   "([1, 2, 3, 4,": [
+    "v2c-fn-rotate",
+    "v2c-fn-chunk"
+   ],
+   ", 2, 3, 4, 5]": [
+    "v2c-fn-rotate",
+    "v2c-fn-chunk",
+    "v2c-fn-flatten_one"
+   ],
+   "2, 3, 4, 5], ": [
+    "v2c-fn-rotate",
+    "v2c-fn-chunk"
+   ],
+   " 2], [3, 4], ": [
+    "v2c-fn-chunk"
+   ],
+   "[[1, 2], [3, ": [
+    "v2c-fn-chunk"
+   ],
+   "2], [3, 4], [": [
+    "v2c-fn-chunk"
+   ],
+   "o consecutive": [
+    "v2c-fn-chunk"
+   ],
+   "], [3, 4], [5": [
+    "v2c-fn-chunk"
+   ],
+   ", 2], [3, 4],": [
+    "v2c-fn-chunk"
+   ],
+   " consecutive ": [
+    "v2c-fn-chunk",
+    "v2c-fn-unique_in_order",
+    "v2c-fn-camel_split"
+   ],
+   "1, 2], [3, 4]": [
+    "v2c-fn-chunk"
+   ],
+   "[1, 2], [3, 4": [
+    "v2c-fn-chunk"
+   ],
+   " [[1, 2], [3,": [
+    "v2c-fn-chunk"
+   ],
+   "e and return ": [
+    "v2c-fn-unique_in_order"
+   ],
+   "e elements of": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-group_by"
+   ],
+   "', 'c', 'd', ": [
+    "v2c-fn-unique_in_order"
+   ],
+   "['a', 'b', 'c": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-word_freq_order"
+   ],
+   " return a lis": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-anagram_groups"
+   ],
+   "the elements ": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-group_by"
+   ],
+   " 'b', 'c', 'd": [
+    "v2c-fn-unique_in_order"
+   ],
+   " and return a": [
+    "v2c-fn-unique_in_order"
+   ],
+   "return a list": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-running_product",
+    "v2c-fn-anagram_groups",
+    "v2c-fn-prod_except_self"
+   ],
+   "a', 'b', 'c',": [
+    "v2c-fn-unique_in_order"
+   ],
+   " ['a', 'b', '": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-word_freq_order"
+   ],
+   "d return a li": [
+    "v2c-fn-unique_in_order"
+   ],
+   ", 'b', 'c', '": [
+    "v2c-fn-unique_in_order"
+   ],
+   " 'c', 'd', 'a": [
+    "v2c-fn-unique_in_order"
+   ],
+   "he original o": [
+    "v2c-fn-unique_in_order"
+   ],
+   "b', 'c', 'd',": [
+    "v2c-fn-unique_in_order"
+   ],
+   "turn a list. ": [
+    "v2c-fn-unique_in_order"
+   ],
+   "'a', 'b', 'c'": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-word_freq_order"
+   ],
+   "and return a ": [
+    "v2c-fn-unique_in_order"
+   ],
+   " the elements": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-group_by"
+   ],
+   "', 'b', 'c', ": [
+    "v2c-fn-unique_in_order"
+   ],
+   "he elements o": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-group_by"
+   ],
+   "'b', 'c', 'd'": [
+    "v2c-fn-unique_in_order"
+   ],
+   " elements of ": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-intersperse",
+    "v2c-fn-group_by",
+    "v2c-fn-prod_except_self"
+   ],
+   "the original ": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-abbreviate"
+   ],
+   " the original": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-abbreviate"
+   ],
+   "eturn a list.": [
+    "v2c-fn-unique_in_order"
+   ],
+   ", 'c', 'd', '": [
+    "v2c-fn-unique_in_order"
+   ],
+   "product([1, 2": [
+    "v2c-fn-running_product",
+    "v2c-fn-cartesian_product"
+   ],
+   "urn a list of": [
+    "v2c-fn-running_product",
+    "v2c-fn-anagram_groups"
+   ],
+   "([1, 2, 3, 4]": [
+    "v2c-fn-running_product",
+    "v2c-fn-moving_average",
+    "v2c-fn-partition_by",
+    "v2c-fn-deterministic_shuffle",
+    "v2c-fn-split_at",
+    "v2c-fn-percentile_sorted",
+    "v2c-fn-prod_except_self"
+   ],
+   " list of the ": [
+    "v2c-fn-running_product"
+   ],
+   "t([1, 2, 3, 4": [
+    "v2c-fn-running_product",
+    "v2c-fn-split_at"
+   ],
+   "[1, 2, 3, 4])": [
+    "v2c-fn-running_product",
+    "v2c-fn-prod_except_self"
+   ],
+   ". for example": [
+    "v2c-fn-running_product",
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-windowed_max",
+    "v2c-fn-intersperse",
+    "v2c-fn-safe_cumsum",
+    "v2c-fn-merge_sum_dicts",
+    "v2c-fn-max_by_tiebreak",
+    "v2c-fn-signum",
+    "v2c-fn-set_symmetric_diff",
+    "v2c-fn-base_to_decimal"
+   ],
+   "n a list of t": [
+    "v2c-fn-running_product"
+   ],
+   "for example, ": [
+    "v2c-fn-running_product",
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-windowed_max",
+    "v2c-fn-intersperse",
+    "v2c-fn-safe_cumsum",
+    "v2c-fn-merge_sum_dicts",
+    "v2c-fn-max_by_tiebreak",
+    "v2c-fn-signum",
+    "v2c-fn-set_symmetric_diff",
+    "v2c-fn-base_to_decimal"
+   ],
+   "rn a list of ": [
+    "v2c-fn-running_product",
+    "v2c-fn-anagram_groups"
+   ],
+   " returns [1, ": [
+    "v2c-fn-running_product",
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-flatten_one",
+    "v2c-fn-intersperse",
+    "v2c-fn-dedupe_stable",
+    "v2c-fn-take_while",
+    "v2c-fn-drop_while",
+    "v2c-fn-pascal_row",
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "). for exampl": [
+    "v2c-fn-running_product",
+    "v2c-fn-safe_cumsum"
+   ],
+   "oduct([1, 2, ": [
+    "v2c-fn-running_product"
+   ],
+   "uct([1, 2, 3,": [
+    "v2c-fn-running_product"
+   ],
+   "1, 2, 3, 4]) ": [
+    "v2c-fn-running_product",
+    "v2c-fn-prod_except_self"
+   ],
+   "an empty list": [
+    "v2c-fn-running_product",
+    "v2c-fn-gcd_list"
+   ],
+   ") returns [1,": [
+    "v2c-fn-running_product",
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-flatten_one",
+    "v2c-fn-intersperse",
+    "v2c-fn-dedupe_stable",
+    "v2c-fn-take_while",
+    "v2c-fn-drop_while",
+    "v2c-fn-pascal_row",
+    "v2c-fn-set_symmetric_diff"
+   ],
+   " a list of th": [
+    "v2c-fn-running_product"
+   ],
+   "turn a list o": [
+    "v2c-fn-running_product",
+    "v2c-fn-anagram_groups"
+   ],
+   "duct([1, 2, 3": [
+    "v2c-fn-running_product"
+   ],
+   " empty list. ": [
+    "v2c-fn-running_product",
+    "v2c-fn-gcd_list"
+   ],
+   "ct([1, 2, 3, ": [
+    "v2c-fn-running_product"
+   ],
+   " [1, 2, 6, 24": [
+    "v2c-fn-running_product"
+   ],
+   "[1, 2, 6, 24]": [
+    "v2c-fn-running_product"
+   ],
+   "_product([1, ": [
+    "v2c-fn-running_product",
+    "v2c-fn-cartesian_product"
+   ],
+   "a list of the": [
+    "v2c-fn-running_product"
+   ],
+   " for example,": [
+    "v2c-fn-running_product",
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-windowed_max",
+    "v2c-fn-intersperse",
+    "v2c-fn-safe_cumsum",
+    "v2c-fn-merge_sum_dicts",
+    "v2c-fn-max_by_tiebreak",
+    "v2c-fn-signum",
+    "v2c-fn-set_symmetric_diff",
+    "v2c-fn-base_to_decimal"
+   ],
+   "n empty list.": [
+    "v2c-fn-running_product",
+    "v2c-fn-gcd_list"
+   ],
+   "roduct([1, 2,": [
+    "v2c-fn-running_product"
+   ],
+   "eturn a list ": [
+    "v2c-fn-running_product",
+    "v2c-fn-anagram_groups",
+    "v2c-fn-prod_except_self"
+   ],
+   " an empty lis": [
+    "v2c-fn-running_product",
+    "v2c-fn-gcd_list"
+   ],
+   "t necessarily": [
+    "v2c-fn-lis_len"
+   ],
+   " necessarily ": [
+    "v2c-fn-lis_len"
+   ],
+   "not necessari": [
+    "v2c-fn-lis_len"
+   ],
+   ", 2, 5, 3, 7,": [
+    "v2c-fn-lis_len"
+   ],
+   " (not necessa": [
+    "v2c-fn-lis_len"
+   ],
+   " 9, 2, 5, 3, ": [
+    "v2c-fn-lis_len"
+   ],
+   "[10, 9, 2, 5,": [
+    "v2c-fn-lis_len"
+   ],
+   " 2, 5, 3, 7, ": [
+    "v2c-fn-lis_len"
+   ],
+   "ot necessaril": [
+    "v2c-fn-lis_len"
+   ],
+   "0, 9, 2, 5, 3": [
+    "v2c-fn-lis_len"
+   ],
+   " subsequence ": [
+    "v2c-fn-lis_len"
+   ],
+   "10, 9, 2, 5, ": [
+    "v2c-fn-lis_len"
+   ],
+   ", 5, 3, 7, 10": [
+    "v2c-fn-lis_len"
+   ],
+   "(not necessar": [
+    "v2c-fn-lis_len"
+   ],
+   ", 9, 2, 5, 3,": [
+    "v2c-fn-lis_len"
+   ],
+   " left to righ": [
+    "v2c-fn-first_duplicate"
+   ],
+   " return none.": [
+    "v2c-fn-first_duplicate"
+   ],
+   "[2, 1, 3, 5, ": [
+    "v2c-fn-first_duplicate"
+   ],
+   " 1, 3, 5, 3, ": [
+    "v2c-fn-first_duplicate"
+   ],
+   " that appears": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-majority"
+   ],
+   "rn the first ": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-first_nonrepeating"
+   ],
+   "eturn the fir": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-first_nonrepeating"
+   ],
+   "t element of ": [
+    "v2c-fn-first_duplicate"
+   ],
+   "that appears ": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-majority"
+   ],
+   " there is no ": [
+    "v2c-fn-first_duplicate"
+   ],
+   " none. exampl": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-numeric_suffix"
+   ],
+   ", 1, 3, 5, 3,": [
+    "v2c-fn-first_duplicate"
+   ],
+   " more than on": [
+    "v2c-fn-first_duplicate"
+   ],
+   "ing left to r": [
+    "v2c-fn-first_duplicate"
+   ],
+   "g left to rig": [
+    "v2c-fn-first_duplicate"
+   ],
+   "urn the first": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-first_nonrepeating"
+   ],
+   ", return none": [
+    "v2c-fn-first_duplicate"
+   ],
+   " if there is ": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-numeric_suffix"
+   ],
+   "st element of": [
+    "v2c-fn-first_duplicate"
+   ],
+   "f there is no": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-numeric_suffix"
+   ],
+   "return the fi": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-first_nonrepeating"
+   ],
+   "return none. ": [
+    "v2c-fn-first_duplicate"
+   ],
+   "turn the firs": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-first_nonrepeating"
+   ],
+   "eft to right ": [
+    "v2c-fn-first_duplicate"
+   ],
+   ". if there is": [
+    "v2c-fn-first_duplicate"
+   ],
+   "if there is n": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-numeric_suffix"
+   ],
+   "left to right": [
+    "v2c-fn-first_duplicate"
+   ],
+   "1, 3, 5, 3, 2": [
+    "v2c-fn-first_duplicate"
+   ],
+   ", 3, 5, 3, 2]": [
+    "v2c-fn-first_duplicate"
+   ],
+   "more than onc": [
+    "v2c-fn-first_duplicate"
+   ],
+   "ore than once": [
+    "v2c-fn-first_duplicate"
+   ],
+   "ng left to ri": [
+    "v2c-fn-first_duplicate"
+   ],
+   "none. example": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-numeric_suffix"
+   ],
+   "5], [2, 3, 5,": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   " 5], [2, 3, 5": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   "d. for exampl": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   ", 5], [2, 3, ": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   ", 2, 5], [2, ": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   "], [2, 3, 5, ": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   " sorted list ": [
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-expand_ranges",
+    "v2c-fn-percentile_sorted"
+   ],
+   " [1, 2, 3, 5,": [
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-expand_ranges"
+   ],
+   ", 2, 3, 5, 6]": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   " 2, 2, 5], [2": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   "ed list with ": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   ", 2, 2, 5], [": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   "2, 2, 5], [2,": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   "[1, 2, 3, 5, ": [
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-expand_ranges"
+   ],
+   "ted list with": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   "1, 2, 3, 5, 6": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   "ed. for examp": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   "he mean of th": [
+    "v2c-fn-moving_average"
+   ],
+   " 1.5, 2.5, 3.": [
+    "v2c-fn-moving_average"
+   ],
+   ".5, 2.5, 3.5]": [
+    "v2c-fn-moving_average"
+   ],
+   " each element": [
+    "v2c-fn-moving_average",
+    "v2c-fn-dedupe_stable",
+    "v2c-fn-prod_except_self"
+   ],
+   "the previous ": [
+    "v2c-fn-moving_average"
+   ],
+   " of the previ": [
+    "v2c-fn-moving_average"
+   ],
+   "the mean of t": [
+    "v2c-fn-moving_average"
+   ],
+   "f the previou": [
+    "v2c-fn-moving_average"
+   ],
+   "[1, 2, 3, 4],": [
+    "v2c-fn-moving_average",
+    "v2c-fn-partition_by",
+    "v2c-fn-deterministic_shuffle",
+    "v2c-fn-split_at",
+    "v2c-fn-percentile_sorted"
+   ],
+   "1, 2, 3, 4], ": [
+    "v2c-fn-moving_average",
+    "v2c-fn-partition_by",
+    "v2c-fn-deterministic_shuffle",
+    "v2c-fn-split_at",
+    "v2c-fn-percentile_sorted"
+   ],
+   " example: mov": [
+    "v2c-fn-moving_average"
+   ],
+   " the previous": [
+    "v2c-fn-moving_average"
+   ],
+   ", 2, 3, 4], 2": [
+    "v2c-fn-moving_average"
+   ],
+   " the mean of ": [
+    "v2c-fn-moving_average"
+   ],
+   "ach element i": [
+    "v2c-fn-moving_average",
+    "v2c-fn-dedupe_stable",
+    "v2c-fn-prod_except_self"
+   ],
+   "ge([1, 2, 3, ": [
+    "v2c-fn-moving_average"
+   ],
+   "of the previo": [
+    "v2c-fn-moving_average"
+   ],
+   "1.5, 2.5, 3.5": [
+    "v2c-fn-moving_average"
+   ],
+   ", 1.5, 2.5, 3": [
+    "v2c-fn-moving_average"
+   ],
+   "each element ": [
+    "v2c-fn-moving_average",
+    "v2c-fn-dedupe_stable",
+    "v2c-fn-prod_except_self"
+   ],
+   ", 5, 5, 6, 7]": [
+    "v2c-fn-windowed_max"
+   ],
+   " -3, 5, 3, 6,": [
+    "v2c-fn-windowed_max"
+   ],
+   ", -1, -3, 5, ": [
+    "v2c-fn-windowed_max"
+   ],
+   ", -3, 5, 3, 6": [
+    "v2c-fn-windowed_max"
+   ],
+   ", 3, 5, 5, 6,": [
+    "v2c-fn-windowed_max"
+   ],
+   ", 3, -1, -3, ": [
+    "v2c-fn-windowed_max"
+   ],
+   "3, 3, 5, 5, 6": [
+    "v2c-fn-windowed_max"
+   ],
+   "3, 5, 5, 6, 7": [
+    "v2c-fn-windowed_max"
+   ],
+   "-3, 5, 3, 6, ": [
+    "v2c-fn-windowed_max"
+   ],
+   "n the maximum": [
+    "v2c-fn-windowed_max",
+    "v2c-fn-max_subarray_sum"
+   ],
+   " 3, 5, 5, 6, ": [
+    "v2c-fn-windowed_max"
+   ],
+   ", 5, 3, 6, 7]": [
+    "v2c-fn-windowed_max"
+   ],
+   "-1, -3, 5, 3,": [
+    "v2c-fn-windowed_max"
+   ],
+   " the maximum ": [
+    "v2c-fn-windowed_max",
+    "v2c-fn-max_subarray_sum"
+   ],
+   "1, -3, 5, 3, ": [
+    "v2c-fn-windowed_max"
+   ],
+   " within each ": [
+    "v2c-fn-partition_by"
+   ],
+   "n each group.": [
+    "v2c-fn-partition_by"
+   ],
+   "in each group": [
+    "v2c-fn-partition_by"
+   ],
+   " each group. ": [
+    "v2c-fn-partition_by"
+   ],
+   "], [3], [4, 5": [
+    "v2c-fn-flatten_one"
+   ],
+   "list elements": [
+    "v2c-fn-flatten_one"
+   ],
+   " elements are": [
+    "v2c-fn-flatten_one",
+    "v2c-fn-powerset"
+   ],
+   "re. example: ": [
+    "v2c-fn-flatten_one",
+    "v2c-fn-take_while",
+    "v2c-fn-drop_while",
+    "v2c-fn-is_perfect_square"
+   ],
+   "ist elements ": [
+    "v2c-fn-flatten_one"
+   ],
+   " 2, 3, 4, 5] ": [
+    "v2c-fn-flatten_one"
+   ],
+   "2], [3], [4, ": [
+    "v2c-fn-flatten_one"
+   ],
+   "en a list of ": [
+    "v2c-fn-flatten_one",
+    "v2c-fn-trap_water"
+   ],
+   ", [3], [4, 5]": [
+    "v2c-fn-flatten_one"
+   ],
+   " 2], [3], [4,": [
+    "v2c-fn-flatten_one"
+   ],
+   " [1, 2, 3, 4,": [
+    "v2c-fn-flatten_one"
+   ],
+   "t elements ar": [
+    "v2c-fn-flatten_one"
+   ],
+   ", 2], [3], [4": [
+    "v2c-fn-flatten_one",
+    "v2c-fn-split_at"
+   ],
+   "1, 2], [3], [": [
+    "v2c-fn-flatten_one",
+    "v2c-fn-split_at"
+   ],
+   "elements are ": [
+    "v2c-fn-flatten_one",
+    "v2c-fn-powerset"
+   ],
+   "st elements a": [
+    "v2c-fn-flatten_one"
+   ],
+   " exactly one ": [
+    "v2c-fn-flatten_one"
+   ],
+   "[1, 2], [3], ": [
+    "v2c-fn-flatten_one",
+    "v2c-fn-split_at"
+   ],
+   ", (2, 0), (3,": [
+    "v2c-fn-zip_longest_fill"
+   ],
+   "), (2, 0), (3": [
+    "v2c-fn-zip_longest_fill"
+   ],
+   "2, 0), (3, 0)": [
+    "v2c-fn-zip_longest_fill"
+   ],
+   " (2, 0), (3, ": [
+    "v2c-fn-zip_longest_fill"
+   ],
+   "(2, 0), (3, 0": [
+    "v2c-fn-zip_longest_fill"
+   ],
+   ", 0), (3, 0)]": [
+    "v2c-fn-zip_longest_fill"
+   ],
+   "teed to have ": [
+    "v2c-fn-majority"
+   ],
+   "uaranteed to ": [
+    "v2c-fn-majority"
+   ],
+   "s guaranteed ": [
+    "v2c-fn-majority"
+   ],
+   "the input is ": [
+    "v2c-fn-majority"
+   ],
+   "nteed to have": [
+    "v2c-fn-majority"
+   ],
+   "ranteed to ha": [
+    "v2c-fn-majority"
+   ],
+   " is guarantee": [
+    "v2c-fn-majority"
+   ],
+   "is guaranteed": [
+    "v2c-fn-majority"
+   ],
+   "guaranteed to": [
+    "v2c-fn-majority"
+   ],
+   " one. example": [
+    "v2c-fn-majority"
+   ],
+   "aranteed to h": [
+    "v2c-fn-majority"
+   ],
+   " the input is": [
+    "v2c-fn-majority"
+   ],
+   "t is guarante": [
+    "v2c-fn-majority"
+   ],
+   "anteed to hav": [
+    "v2c-fn-majority"
+   ],
+   " guaranteed t": [
+    "v2c-fn-majority"
+   ],
+   "allest elemen": [
+    "v2c-fn-kth_smallest_counting"
+   ],
+   "llest element": [
+    "v2c-fn-kth_smallest_counting"
+   ],
+   "4, 1, 7, 1, 3": [
+    "v2c-fn-kth_smallest_counting"
+   ],
+   "mallest eleme": [
+    "v2c-fn-kth_smallest_counting"
+   ],
+   "smallest elem": [
+    "v2c-fn-kth_smallest_counting"
+   ],
+   ", 1, 7, 1, 3]": [
+    "v2c-fn-kth_smallest_counting"
+   ],
+   " smallest ele": [
+    "v2c-fn-kth_smallest_counting"
+   ],
+   "lest element ": [
+    "v2c-fn-kth_smallest_counting"
+   ],
+   " returns the ": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   "returns the s": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   ", 0, 2, 0, 3]": [
+    "v2c-fn-intersperse"
+   ],
+   "[1, 0, 2, 0, ": [
+    "v2c-fn-intersperse"
+   ],
+   "intersperse([": [
+    "v2c-fn-intersperse"
+   ],
+   "ntersperse([1": [
+    "v2c-fn-intersperse"
+   ],
+   "r example, in": [
+    "v2c-fn-intersperse"
+   ],
+   " example, int": [
+    "v2c-fn-intersperse"
+   ],
+   " between ever": [
+    "v2c-fn-intersperse"
+   ],
+   "example, inte": [
+    "v2c-fn-intersperse"
+   ],
+   "or example, i": [
+    "v2c-fn-intersperse"
+   ],
+   "perse([1, 2, ": [
+    "v2c-fn-intersperse"
+   ],
+   "tersperse([1,": [
+    "v2c-fn-intersperse"
+   ],
+   "etween every ": [
+    "v2c-fn-intersperse"
+   ],
+   "rse([1, 2, 3]": [
+    "v2c-fn-intersperse"
+   ],
+   "between every": [
+    "v2c-fn-intersperse"
+   ],
+   "e([1, 2, 3], ": [
+    "v2c-fn-intersperse"
+   ],
+   " intersperse(": [
+    "v2c-fn-intersperse"
+   ],
+   "erse([1, 2, 3": [
+    "v2c-fn-intersperse"
+   ],
+   "rsperse([1, 2": [
+    "v2c-fn-intersperse"
+   ],
+   "1, 0, 2, 0, 3": [
+    "v2c-fn-intersperse"
+   ],
+   "xample, inter": [
+    "v2c-fn-intersperse"
+   ],
+   "sperse([1, 2,": [
+    "v2c-fn-intersperse"
+   ],
+   "se([1, 2, 3],": [
+    "v2c-fn-intersperse"
+   ],
+   " [1, 0, 2, 0,": [
+    "v2c-fn-intersperse"
+   ],
+   "ersperse([1, ": [
+    "v2c-fn-intersperse"
+   ],
+   "ch element in": [
+    "v2c-fn-dedupe_stable"
+   ],
+   ", 2, 1, 3, 2]": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "h element in ": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "1, 2, 1, 3, 2": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "[1, 2, 1, 3, ": [
+    "v2c-fn-dedupe_stable"
+   ],
+   " 2], [3], [4]": [
+    "v2c-fn-split_at"
+   ],
+   "e. example: t": [
+    "v2c-fn-take_while"
+   ],
+   "rom the first": [
+    "v2c-fn-drop_while"
+   ],
+   "from the firs": [
+    "v2c-fn-drop_while"
+   ],
+   " from the fir": [
+    "v2c-fn-drop_while"
+   ],
+   "om the first ": [
+    "v2c-fn-drop_while"
+   ],
+   "tarting from ": [
+    "v2c-fn-drop_while"
+   ],
+   "starting from": [
+    "v2c-fn-drop_while"
+   ],
+   " starting fro": [
+    "v2c-fn-drop_while"
+   ],
+   "e negative or": [
+    "v2c-fn-caesar_shift"
+   ],
+   " negative or ": [
+    "v2c-fn-caesar_shift"
+   ],
+   " lowercase le": [
+    "v2c-fn-camel_split"
+   ],
+   "ercase letter": [
+    "v2c-fn-camel_split"
+   ],
+   "lowercase let": [
+    "v2c-fn-camel_split"
+   ],
+   "wercase lette": [
+    "v2c-fn-camel_split"
+   ],
+   "owercase lett": [
+    "v2c-fn-camel_split"
+   ],
+   "s a palindrom": [
+    "v2c-fn-palindrome_permutation"
+   ],
+   "a palindrome.": [
+    "v2c-fn-palindrome_permutation"
+   ],
+   "return true i": [
+    "v2c-fn-palindrome_permutation",
+    "v2c-fn-balanced_parens",
+    "v2c-fn-is_prime",
+    "v2c-fn-is_perfect_square",
+    "v2c-fn-is_triangular",
+    "v2c-fn-is_pow2",
+    "v2c-fn-valid_parentheses_types"
+   ],
+   " is a palindr": [
+    "v2c-fn-palindrome_permutation"
+   ],
+   " a palindrome": [
+    "v2c-fn-palindrome_permutation"
+   ],
+   "is a palindro": [
+    "v2c-fn-palindrome_permutation"
+   ],
+   "eturn true if": [
+    "v2c-fn-palindrome_permutation",
+    "v2c-fn-balanced_parens",
+    "v2c-fn-is_prime",
+    "v2c-fn-is_perfect_square",
+    "v2c-fn-is_triangular",
+    "v2c-fn-is_pow2",
+    "v2c-fn-valid_parentheses_types"
+   ],
+   " palindrome. ": [
+    "v2c-fn-palindrome_permutation"
+   ],
+   "list is empty": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   "return the lo": [
+    "v2c-fn-longest_common_prefix",
+    "v2c-fn-longest_pal_substr"
+   ],
+   "ist of string": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   " a list of st": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   "eturn the lon": [
+    "v2c-fn-longest_common_prefix",
+    "v2c-fn-longest_pal_substr"
+   ],
+   "list of strin": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   " of strings, ": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   "turn the long": [
+    "v2c-fn-longest_common_prefix",
+    "v2c-fn-longest_pal_substr"
+   ],
+   " list is empt": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   "st of strings": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   "n the longest": [
+    "v2c-fn-longest_common_prefix",
+    "v2c-fn-longest_pal_substr"
+   ],
+   " list of stri": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   " the strings ": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   " the longest ": [
+    "v2c-fn-longest_common_prefix",
+    "v2c-fn-longest_pal_substr"
+   ],
+   "t of strings,": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   "rn the longes": [
+    "v2c-fn-longest_common_prefix",
+    "v2c-fn-longest_pal_substr"
+   ],
+   " the list is ": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   "a list of str": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   "urn the longe": [
+    "v2c-fn-longest_common_prefix",
+    "v2c-fn-longest_pal_substr"
+   ],
+   "character of ": [
+    "v2c-fn-first_nonrepeating",
+    "v2c-fn-mask_email"
+   ],
+   "st character ": [
+    "v2c-fn-first_nonrepeating",
+    "v2c-fn-mask_email"
+   ],
+   "ch character ": [
+    "v2c-fn-first_nonrepeating"
+   ],
+   " character of": [
+    "v2c-fn-first_nonrepeating",
+    "v2c-fn-mask_email"
+   ],
+   "rs exactly on": [
+    "v2c-fn-first_nonrepeating"
+   ],
+   "t character o": [
+    "v2c-fn-first_nonrepeating",
+    "v2c-fn-mask_email"
+   ],
+   "s exactly onc": [
+    "v2c-fn-first_nonrepeating"
+   ],
+   " exactly once": [
+    "v2c-fn-first_nonrepeating"
+   ],
+   " of the same ": [
+    "v2c-fn-rle_encode"
+   ],
+   "he same chara": [
+    "v2c-fn-rle_encode"
+   ],
+   "e same charac": [
+    "v2c-fn-rle_encode"
+   ],
+   " same charact": [
+    "v2c-fn-rle_encode"
+   ],
+   " character in": [
+    "v2c-fn-rle_encode"
+   ],
+   "the same char": [
+    "v2c-fn-rle_encode"
+   ],
+   " the same cha": [
+    "v2c-fn-rle_encode"
+   ],
+   "ame character": [
+    "v2c-fn-rle_encode"
+   ],
+   "same characte": [
+    "v2c-fn-rle_encode"
+   ],
+   "string. examp": [
+    "v2c-fn-rle_decode",
+    "v2c-fn-int_to_roman"
+   ],
+   "ring. example": [
+    "v2c-fn-rle_decode",
+    "v2c-fn-int_to_roman"
+   ],
+   "tring. exampl": [
+    "v2c-fn-rle_decode",
+    "v2c-fn-int_to_roman"
+   ],
+   " string. exam": [
+    "v2c-fn-rle_decode",
+    "v2c-fn-int_to_roman"
+   ],
+   " returns fals": [
+    "v2c-fn-balanced_parens",
+    "v2c-fn-is_prime",
+    "v2c-fn-is_perfect_square",
+    "v2c-fn-is_triangular",
+    "v2c-fn-is_pow2",
+    "v2c-fn-is_valid_sudoku",
+    "v2c-fn-valid_parentheses_types"
+   ],
+   "returns false": [
+    "v2c-fn-balanced_parens",
+    "v2c-fn-is_prime",
+    "v2c-fn-is_perfect_square",
+    "v2c-fn-is_triangular",
+    "v2c-fn-is_pow2",
+    "v2c-fn-is_valid_sudoku",
+    "v2c-fn-valid_parentheses_types"
+   ],
+   "'hello-world'": [
+    "v2c-fn-slugify"
+   ],
+   "!') returns '": [
+    "v2c-fn-slugify"
+   ],
+   "'hello, world": [
+    "v2c-fn-slugify"
+   ],
+   " 'hello-world": [
+    "v2c-fn-slugify"
+   ],
+   ") returns 'he": [
+    "v2c-fn-slugify"
+   ],
+   "returns 'hell": [
+    "v2c-fn-slugify"
+   ],
+   "ello, world!'": [
+    "v2c-fn-slugify"
+   ],
+   "') returns 'h": [
+    "v2c-fn-slugify"
+   ],
+   "hello, world!": [
+    "v2c-fn-slugify"
+   ],
+   "eturns 'hello": [
+    "v2c-fn-slugify"
+   ],
+   " returns 'hel": [
+    "v2c-fn-slugify"
+   ],
+   "n empty strin": [
+    "v2c-fn-expand_ranges"
+   ],
+   ", 2, 3, 5, 7,": [
+    "v2c-fn-expand_ranges"
+   ],
+   " 2, 3, 5, 7, ": [
+    "v2c-fn-expand_ranges"
+   ],
+   "an empty stri": [
+    "v2c-fn-expand_ranges"
+   ],
+   " empty string": [
+    "v2c-fn-expand_ranges"
+   ],
+   ", 3, 5, 7, 8]": [
+    "v2c-fn-expand_ranges"
+   ],
+   "empty string ": [
+    "v2c-fn-expand_ranges"
+   ],
+   " an empty str": [
+    "v2c-fn-expand_ranges"
+   ],
+   "2, 3, 5, 7, 8": [
+    "v2c-fn-expand_ranges"
+   ],
+   "1, 2, 3, 5, 7": [
+    "v2c-fn-expand_ranges"
+   ],
+   "the extra cha": [
+    "v2c-fn-center_pad"
+   ],
+   " extra charac": [
+    "v2c-fn-center_pad"
+   ],
+   "s using the f": [
+    "v2c-fn-center_pad"
+   ],
+   " the extra ch": [
+    "v2c-fn-center_pad"
+   ],
+   "extra charact": [
+    "v2c-fn-center_pad"
+   ],
+   "he extra char": [
+    "v2c-fn-center_pad"
+   ],
+   "tra character": [
+    "v2c-fn-center_pad"
+   ],
+   "e extra chara": [
+    "v2c-fn-center_pad"
+   ],
+   "xtra characte": [
+    "v2c-fn-center_pad"
+   ],
+   "how many time": [
+    "v2c-fn-count_overlap"
+   ],
+   "xample: count": [
+    "v2c-fn-count_overlap",
+    "v2c-fn-counter_combine_min",
+    "v2c-fn-count_inversions"
+   ],
+   "example: coun": [
+    "v2c-fn-count_overlap",
+    "v2c-fn-counter_combine_min",
+    "v2c-fn-count_inversions"
+   ],
+   " how many tim": [
+    "v2c-fn-count_overlap"
+   ],
+   "ample: count_": [
+    "v2c-fn-count_overlap",
+    "v2c-fn-count_inversions"
+   ],
+   "w many times ": [
+    "v2c-fn-count_overlap"
+   ],
+   "ow many times": [
+    "v2c-fn-count_overlap"
+   ],
+   " example: cou": [
+    "v2c-fn-count_overlap",
+    "v2c-fn-counter_combine_min",
+    "v2c-fn-count_inversions"
+   ],
+   ". example: co": [
+    "v2c-fn-count_overlap",
+    "v2c-fn-counter_combine_min",
+    "v2c-fn-collatz_length",
+    "v2c-fn-count_inversions"
+   ],
+   "ence. example": [
+    "v2c-fn-anagram_groups"
+   ],
+   " in the same ": [
+    "v2c-fn-anagram_groups"
+   ],
+   "words in the ": [
+    "v2c-fn-anagram_groups"
+   ],
+   " words in the": [
+    "v2c-fn-anagram_groups"
+   ],
+   "t') returns '": [
+    "v2c-fn-abbreviate"
+   ],
+   "of the first ": [
+    "v2c-fn-abbreviate"
+   ],
+   " the first le": [
+    "v2c-fn-abbreviate"
+   ],
+   "haracters are": [
+    "v2c-fn-abbreviate"
+   ],
+   "characters ar": [
+    "v2c-fn-abbreviate"
+   ],
+   "aracters are ": [
+    "v2c-fn-abbreviate"
+   ],
+   " characters a": [
+    "v2c-fn-abbreviate",
+    "v2c-sec-http_header_inject"
+   ],
+   " of the first": [
+    "v2c-fn-abbreviate"
+   ],
+   "') returns 'i": [
+    "v2c-fn-abbreviate"
+   ],
+   "s none. examp": [
+    "v2c-fn-numeric_suffix"
+   ],
+   " characters (": [
+    "v2c-fn-strip_accents",
+    "v2c-sec-format_string_log"
+   ],
+   "': 1, 'b': 2,": [
+    "v2c-fn-invert_dict",
+    "v2c-fn-dict_subset"
+   ],
+   "'b': 2, 'c': ": [
+    "v2c-fn-invert_dict",
+    "v2c-fn-dict_subset"
+   ],
+   " 'b': 2, 'c':": [
+    "v2c-fn-invert_dict",
+    "v2c-fn-dict_subset"
+   ],
+   "a dictionary ": [
+    "v2c-fn-invert_dict"
+   ],
+   " dictionary i": [
+    "v2c-fn-invert_dict"
+   ],
+   ", 'b': 2, 'c'": [
+    "v2c-fn-invert_dict",
+    "v2c-fn-dict_subset"
+   ],
+   "a': 1, 'b': 2": [
+    "v2c-fn-invert_dict",
+    "v2c-fn-dict_subset"
+   ],
+   " a dictionary": [
+    "v2c-fn-invert_dict"
+   ],
+   "'a': 1, 'b': ": [
+    "v2c-fn-invert_dict",
+    "v2c-fn-top_k",
+    "v2c-fn-dict_subset",
+    "v2c-fn-counter_combine_min"
+   ],
+   ": 1, 'b': 2, ": [
+    "v2c-fn-invert_dict",
+    "v2c-fn-dict_subset"
+   ],
+   "{'a': 1, 'b':": [
+    "v2c-fn-invert_dict",
+    "v2c-fn-top_k",
+    "v2c-fn-dict_subset",
+    "v2c-fn-counter_combine_min"
+   ],
+   ". example: in": [
+    "v2c-fn-invert_dict",
+    "v2c-fn-int_to_roman"
+   ],
+   " 1, 'b': 2, '": [
+    "v2c-fn-invert_dict",
+    "v2c-fn-dict_subset"
+   ],
+   "1}, {'a': 2, ": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "'b': 5}, {'a'": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "e replaced by": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "are replaced ": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   " are replaced": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "e. for exampl": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   ": 1}, {'a': 2": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "}, {'a': 2, '": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   " replaced by ": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   " 'b': 5}, {'a": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "': 5}, {'a': ": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "b': 5}, {'a':": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "eplaced by th": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "{'a': 2, 'b':": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "placed by the": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   " 1}, {'a': 2,": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   ": 5}, {'a': 3": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   ", {'a': 2, 'b": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "'a': 2, 'b': ": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "re replaced b": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "laced by the ": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   " {'a': 2, 'b'": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   ", 'b': 5}, {'": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "replaced by t": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "': 1}, {'a': ": [
+    "v2c-fn-merge_sum_dicts",
+    "v2c-fn-counter_combine_min"
+   ],
+   " order. examp": [
+    "v2c-fn-group_by",
+    "v2c-fn-sort_by_values",
+    "v2c-fn-top_k",
+    "v2c-fn-cartesian_product",
+    "v2c-fn-word_freq_order"
+   ],
+   "of elements i": [
+    "v2c-fn-group_by"
+   ],
+   "the value of ": [
+    "v2c-fn-group_by"
+   ],
+   "rder. example": [
+    "v2c-fn-group_by",
+    "v2c-fn-sort_by_values",
+    "v2c-fn-top_k",
+    "v2c-fn-cartesian_product",
+    "v2c-fn-word_freq_order"
+   ],
+   "f elements in": [
+    "v2c-fn-group_by"
+   ],
+   "(['a', 'bb', ": [
+    "v2c-fn-group_by"
+   ],
+   " elements in ": [
+    "v2c-fn-group_by"
+   ],
+   "['a', 'bb', '": [
+    "v2c-fn-group_by"
+   ],
+   " in original ": [
+    "v2c-fn-group_by"
+   ],
+   " the value of": [
+    "v2c-fn-group_by"
+   ],
+   "'a', 'bb', 'c": [
+    "v2c-fn-group_by"
+   ],
+   "order. exampl": [
+    "v2c-fn-group_by",
+    "v2c-fn-sort_by_values",
+    "v2c-fn-top_k",
+    "v2c-fn-cartesian_product",
+    "v2c-fn-word_freq_order"
+   ],
+   " of elements ": [
+    "v2c-fn-group_by"
+   ],
+   "em. example: ": [
+    "v2c-fn-dict_diff"
+   ],
+   " them. exampl": [
+    "v2c-fn-dict_diff"
+   ],
+   ": 2}, {'x': 1": [
+    "v2c-fn-dict_diff"
+   ],
+   "}, {'x': 1, '": [
+    "v2c-fn-dict_diff"
+   ],
+   "': 2}, {'x': ": [
+    "v2c-fn-dict_diff"
+   ],
+   "hem. example:": [
+    "v2c-fn-dict_diff"
+   ],
+   "of them. exam": [
+    "v2c-fn-dict_diff"
+   ],
+   "f them. examp": [
+    "v2c-fn-dict_diff"
+   ],
+   "them. example": [
+    "v2c-fn-dict_diff"
+   ],
+   " of them. exa": [
+    "v2c-fn-dict_diff"
+   ],
+   " the element ": [
+    "v2c-fn-max_by_tiebreak"
+   ],
+   "'bb', 'aa', '": [
+    "v2c-fn-max_by_tiebreak"
+   ],
+   " the largest ": [
+    "v2c-fn-max_by_tiebreak",
+    "v2c-fn-top_k"
+   ],
+   "aa', 'cc', 'd": [
+    "v2c-fn-max_by_tiebreak"
+   ],
+   "'aa', 'cc', '": [
+    "v2c-fn-max_by_tiebreak"
+   ],
+   "a', 'cc', 'dd": [
+    "v2c-fn-max_by_tiebreak"
+   ],
+   ", 'b': 1, 'c'": [
+    "v2c-fn-sort_by_values"
+   ],
+   "'b': 1, 'c': ": [
+    "v2c-fn-sort_by_values"
+   ],
+   "'a': 3, 'b': ": [
+    "v2c-fn-sort_by_values",
+    "v2c-fn-counter_combine_min"
+   ],
+   "sorted by the": [
+    "v2c-fn-sort_by_values"
+   ],
+   " ['b', 'a', '": [
+    "v2c-fn-sort_by_values"
+   ],
+   "'b', 'a', 'c'": [
+    "v2c-fn-sort_by_values"
+   ],
+   "{'a': 3, 'b':": [
+    "v2c-fn-sort_by_values",
+    "v2c-fn-counter_combine_min"
+   ],
+   " sorted by th": [
+    "v2c-fn-sort_by_values"
+   ],
+   " 'b': 1, 'c':": [
+    "v2c-fn-sort_by_values"
+   ],
+   " the entries ": [
+    "v2c-fn-dict_subset"
+   ],
+   " in the order": [
+    "v2c-fn-dict_subset"
+   ],
+   "in the order ": [
+    "v2c-fn-dict_subset"
+   ],
+   " {'a': 1, 'b'": [
+    "v2c-fn-counter_combine_min"
+   ],
+   "a': 1, 'b': 1": [
+    "v2c-fn-counter_combine_min"
+   ],
+   "}, {'a': 1, '": [
+    "v2c-fn-counter_combine_min"
+   ],
+   ", {'a': 1, 'b": [
+    "v2c-fn-counter_combine_min"
+   ],
+   " 1}, {'a': 1,": [
+    "v2c-fn-counter_combine_min"
+   ],
+   "1}, {'a': 1, ": [
+    "v2c-fn-counter_combine_min"
+   ],
+   ": 1}, {'a': 1": [
+    "v2c-fn-counter_combine_min"
+   ],
+   " the biggest ": [
+    "v2c-fn-gcd_list"
+   ],
+   "gers. example": [
+    "v2c-fn-gcd_list",
+    "v2c-fn-lcm_pair"
+   ],
+   "egers. exampl": [
+    "v2c-fn-gcd_list",
+    "v2c-fn-lcm_pair"
+   ],
+   " integers. ex": [
+    "v2c-fn-gcd_list",
+    "v2c-fn-lcm_pair"
+   ],
+   "mpty list of ": [
+    "v2c-fn-gcd_list",
+    "v2c-fn-mean_median_mode"
+   ],
+   "ntegers. exam": [
+    "v2c-fn-gcd_list",
+    "v2c-fn-lcm_pair"
+   ],
+   "empty list of": [
+    "v2c-fn-gcd_list",
+    "v2c-fn-mean_median_mode"
+   ],
+   "n an empty li": [
+    "v2c-fn-gcd_list"
+   ],
+   "n-empty list ": [
+    "v2c-fn-gcd_list",
+    "v2c-fn-mean_median_mode"
+   ],
+   "non-empty lis": [
+    "v2c-fn-gcd_list",
+    "v2c-fn-mean_median_mode"
+   ],
+   " non-empty li": [
+    "v2c-fn-gcd_list",
+    "v2c-fn-mean_median_mode"
+   ],
+   "-empty list o": [
+    "v2c-fn-gcd_list",
+    "v2c-fn-mean_median_mode"
+   ],
+   "integers. exa": [
+    "v2c-fn-gcd_list",
+    "v2c-fn-lcm_pair"
+   ],
+   "tegers. examp": [
+    "v2c-fn-gcd_list",
+    "v2c-fn-lcm_pair"
+   ],
+   "a non-empty l": [
+    "v2c-fn-gcd_list",
+    "v2c-fn-mean_median_mode"
+   ],
+   " a non-empty ": [
+    "v2c-fn-gcd_list",
+    "v2c-fn-mean_median_mode"
+   ],
+   "on-empty list": [
+    "v2c-fn-gcd_list",
+    "v2c-fn-mean_median_mode"
+   ],
+   " multiple of ": [
+    "v2c-fn-lcm_pair",
+    "v2c-fn-round_to_multiple"
+   ],
+   "ers less than": [
+    "v2c-fn-is_prime"
+   ],
+   ". example: is": [
+    "v2c-fn-is_prime",
+    "v2c-fn-is_perfect_square",
+    "v2c-fn-isqrt_floor",
+    "v2c-fn-is_triangular",
+    "v2c-fn-is_pow2"
+   ],
+   "is a prime nu": [
+    "v2c-fn-is_prime"
+   ],
+   "a prime numbe": [
+    "v2c-fn-is_prime"
+   ],
+   " example: is_": [
+    "v2c-fn-is_prime",
+    "v2c-fn-is_perfect_square",
+    "v2c-fn-is_triangular",
+    "v2c-fn-is_pow2"
+   ],
+   " is a prime n": [
+    "v2c-fn-is_prime"
+   ],
+   " a prime numb": [
+    "v2c-fn-is_prime"
+   ],
+   "rime number. ": [
+    "v2c-fn-is_prime"
+   ],
+   " efficiently ": [
+    "v2c-fn-is_prime"
+   ],
+   "s a prime num": [
+    "v2c-fn-is_prime"
+   ],
+   "prime number.": [
+    "v2c-fn-is_prime"
+   ],
+   "rs less than ": [
+    "v2c-fn-is_prime"
+   ],
+   " prime number": [
+    "v2c-fn-is_prime",
+    "v2c-fn-sieve_below"
+   ],
+   "scending orde": [
+    "v2c-fn-sieve_below",
+    "v2c-fn-prime_factors"
+   ],
+   " ascending or": [
+    "v2c-fn-sieve_below",
+    "v2c-fn-prime_factors"
+   ],
+   " [2, 3, 5, 7]": [
+    "v2c-fn-sieve_below"
+   ],
+   "n ascending o": [
+    "v2c-fn-sieve_below",
+    "v2c-fn-prime_factors"
+   ],
+   "cending order": [
+    "v2c-fn-sieve_below",
+    "v2c-fn-prime_factors"
+   ],
+   "rime numbers ": [
+    "v2c-fn-sieve_below"
+   ],
+   " in ascending": [
+    "v2c-fn-sieve_below",
+    "v2c-fn-prime_factors"
+   ],
+   "in ascending ": [
+    "v2c-fn-sieve_below",
+    "v2c-fn-prime_factors"
+   ],
+   "ascending ord": [
+    "v2c-fn-sieve_below",
+    "v2c-fn-prime_factors"
+   ],
+   "prime numbers": [
+    "v2c-fn-sieve_below"
+   ],
+   "ending order ": [
+    "v2c-fn-sieve_below"
+   ],
+   " prime factor": [
+    "v2c-fn-prime_factors"
+   ],
+   "return the pr": [
+    "v2c-fn-prime_factors"
+   ],
+   "e factors of ": [
+    "v2c-fn-prime_factors"
+   ],
+   "me factors of": [
+    "v2c-fn-prime_factors"
+   ],
+   "rime factors ": [
+    "v2c-fn-prime_factors"
+   ],
+   "ime factors o": [
+    "v2c-fn-prime_factors"
+   ],
+   "prime factors": [
+    "v2c-fn-prime_factors"
+   ],
+   " many times a": [
+    "v2c-fn-prime_factors"
+   ],
+   "urn the total": [
+    "v2c-fn-sum_of_squares"
+   ],
+   "rn the total ": [
+    "v2c-fn-sum_of_squares"
+   ],
+   "turn the tota": [
+    "v2c-fn-sum_of_squares"
+   ],
+   "return the to": [
+    "v2c-fn-sum_of_squares"
+   ],
+   "eturn the tot": [
+    "v2c-fn-sum_of_squares"
+   ],
+   "turn false. i": [
+    "v2c-fn-is_perfect_square",
+    "v2c-fn-is_triangular"
+   ],
+   " return false": [
+    "v2c-fn-is_perfect_square",
+    "v2c-fn-is_triangular",
+    "v2c-fn-next_permutation"
+   ],
+   "eturn false. ": [
+    "v2c-fn-is_perfect_square",
+    "v2c-fn-is_triangular",
+    "v2c-fn-next_permutation"
+   ],
+   "return false.": [
+    "v2c-fn-is_perfect_square",
+    "v2c-fn-is_triangular",
+    "v2c-fn-next_permutation"
+   ],
+   " an integer. ": [
+    "v2c-fn-isqrt_floor"
+   ],
+   "r. example: i": [
+    "v2c-fn-isqrt_floor"
+   ],
+   "fibonacci num": [
+    "v2c-fn-fib_index"
+   ],
+   "bonacci numbe": [
+    "v2c-fn-fib_index"
+   ],
+   "pace. example": [
+    "v2c-fn-fib_index"
+   ],
+   "-th fibonacci": [
+    "v2c-fn-fib_index"
+   ],
+   "onacci number": [
+    "v2c-fn-fib_index"
+   ],
+   " space. examp": [
+    "v2c-fn-fib_index"
+   ],
+   "n-th fibonacc": [
+    "v2c-fn-fib_index"
+   ],
+   "th fibonacci ": [
+    "v2c-fn-fib_index"
+   ],
+   "h fibonacci n": [
+    "v2c-fn-fib_index"
+   ],
+   "space. exampl": [
+    "v2c-fn-fib_index"
+   ],
+   " n-th fibonac": [
+    "v2c-fn-fib_index"
+   ],
+   "ibonacci numb": [
+    "v2c-fn-fib_index"
+   ],
+   " fibonacci nu": [
+    "v2c-fn-fib_index"
+   ],
+   "nacci number ": [
+    "v2c-fn-fib_index"
+   ],
+   " the collatz ": [
+    "v2c-fn-collatz_length"
+   ],
+   "the collatz s": [
+    "v2c-fn-collatz_length"
+   ],
+   "positive inte": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-harmonic_sum",
+    "v2c-fn-closest_pow2"
+   ],
+   "turn the numb": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   "the number of": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   " collatz sequ": [
+    "v2c-fn-collatz_length"
+   ],
+   "e number of s": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   "return the nu": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   "t positive in": [
+    "v2c-fn-collatz_length"
+   ],
+   "ositive integ": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-harmonic_sum",
+    "v2c-fn-closest_pow2"
+   ],
+   "latz sequence": [
+    "v2c-fn-collatz_length"
+   ],
+   "he collatz se": [
+    "v2c-fn-collatz_length"
+   ],
+   "urn the numbe": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   "rn the number": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   " positive int": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-harmonic_sum",
+    "v2c-fn-closest_pow2"
+   ],
+   "itive integer": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-harmonic_sum",
+    "v2c-fn-closest_pow2"
+   ],
+   "ollatz sequen": [
+    "v2c-fn-collatz_length"
+   ],
+   "llatz sequenc": [
+    "v2c-fn-collatz_length"
+   ],
+   "collatz seque": [
+    "v2c-fn-collatz_length"
+   ],
+   "eturn the num": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   "tive integer ": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-harmonic_sum",
+    "v2c-fn-closest_pow2"
+   ],
+   "atz sequence ": [
+    "v2c-fn-collatz_length"
+   ],
+   " the number o": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   "he number of ": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   "e collatz seq": [
+    "v2c-fn-collatz_length"
+   ],
+   "sitive intege": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-harmonic_sum",
+    "v2c-fn-closest_pow2"
+   ],
+   "n the number ": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   " number of st": [
+    "v2c-fn-collatz_length"
+   ],
+   "example: digi": [
+    "v2c-fn-digit_root"
+   ],
+   " example: dig": [
+    "v2c-fn-digit_root"
+   ],
+   "cimal digits ": [
+    "v2c-fn-digit_root"
+   ],
+   "ecimal digits": [
+    "v2c-fn-digit_root"
+   ],
+   "decimal digit": [
+    "v2c-fn-digit_root"
+   ],
+   "xample: digit": [
+    "v2c-fn-digit_root"
+   ],
+   "return the su": [
+    "v2c-fn-harmonic_sum"
+   ],
+   " a positive i": [
+    "v2c-fn-harmonic_sum"
+   ],
+   "eturn the sum": [
+    "v2c-fn-harmonic_sum"
+   ],
+   "a positive in": [
+    "v2c-fn-harmonic_sum"
+   ],
+   "turn the sum ": [
+    "v2c-fn-harmonic_sum"
+   ],
+   " the closest ": [
+    "v2c-fn-closest_pow2"
+   ],
+   "o positive in": [
+    "v2c-fn-closest_pow2"
+   ],
+   " and closest_": [
+    "v2c-fn-closest_pow2"
+   ],
+   " or positive ": [
+    "v2c-fn-signum"
+   ],
+   "t. for exampl": [
+    "v2c-fn-signum",
+    "v2c-fn-set_symmetric_diff"
+   ],
+   " positive num": [
+    "v2c-fn-signum"
+   ],
+   " to the neare": [
+    "v2c-fn-round_to_multiple"
+   ],
+   " away from ze": [
+    "v2c-fn-round_to_multiple"
+   ],
+   "to the neares": [
+    "v2c-fn-round_to_multiple"
+   ],
+   " example: rou": [
+    "v2c-fn-round_to_multiple"
+   ],
+   "way from zero": [
+    "v2c-fn-round_to_multiple"
+   ],
+   "xample: round": [
+    "v2c-fn-round_to_multiple"
+   ],
+   "away from zer": [
+    "v2c-fn-round_to_multiple"
+   ],
+   "example: roun": [
+    "v2c-fn-round_to_multiple"
+   ],
+   " the nearest ": [
+    "v2c-fn-round_to_multiple"
+   ],
+   "o the nearest": [
+    "v2c-fn-round_to_multiple"
+   ],
+   "zero. example": [
+    "v2c-fn-weighted_mean"
+   ],
+   " zero. exampl": [
+    "v2c-fn-weighted_mean"
+   ],
+   " a sorted lis": [
+    "v2c-fn-percentile_sorted",
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "d([1, 2, 3, 4": [
+    "v2c-fn-percentile_sorted"
+   ],
+   "orted([1, 2, ": [
+    "v2c-fn-percentile_sorted"
+   ],
+   "ted([1, 2, 3,": [
+    "v2c-fn-percentile_sorted"
+   ],
+   "ed([1, 2, 3, ": [
+    "v2c-fn-percentile_sorted"
+   ],
+   "_sorted([1, 2": [
+    "v2c-fn-percentile_sorted"
+   ],
+   "sorted([1, 2,": [
+    "v2c-fn-percentile_sorted"
+   ],
+   ", 2, 3, 4], 5": [
+    "v2c-fn-percentile_sorted"
+   ],
+   "rted([1, 2, 3": [
+    "v2c-fn-percentile_sorted"
+   ],
+   "a sorted list": [
+    "v2c-fn-percentile_sorted",
+    "v2c-fn-set_symmetric_diff"
+   ],
+   " smallest val": [
+    "v2c-fn-mean_median_mode"
+   ],
+   " list of numb": [
+    "v2c-fn-mean_median_mode"
+   ],
+   " numbers. the": [
+    "v2c-fn-mean_median_mode"
+   ],
+   "st of numbers": [
+    "v2c-fn-mean_median_mode"
+   ],
+   "t of numbers.": [
+    "v2c-fn-mean_median_mode"
+   ],
+   "mallest value": [
+    "v2c-fn-mean_median_mode"
+   ],
+   "e smallest va": [
+    "v2c-fn-mean_median_mode"
+   ],
+   " the smallest": [
+    "v2c-fn-mean_median_mode"
+   ],
+   " of numbers. ": [
+    "v2c-fn-mean_median_mode"
+   ],
+   "he smallest v": [
+    "v2c-fn-mean_median_mode"
+   ],
+   "the smallest ": [
+    "v2c-fn-mean_median_mode"
+   ],
+   "smallest valu": [
+    "v2c-fn-mean_median_mode"
+   ],
+   "ist of number": [
+    "v2c-fn-mean_median_mode"
+   ],
+   "list of numbe": [
+    "v2c-fn-mean_median_mode"
+   ],
+   ", 4], [2, 5],": [
+    "v2c-fn-matrix_transpose"
+   ],
+   " 3], [4, 5, 6": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "a rectangular": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "4], [2, 5], [": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "2, 3], [4, 5,": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "[1, 2, 3], [4": [
+    "v2c-fn-matrix_transpose"
+   ],
+   ", 2, 3], [4, ": [
+    "v2c-fn-matrix_transpose"
+   ],
+   ", [2, 5], [3,": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "], [4, 5, 6]]": [
+    "v2c-fn-matrix_transpose"
+   ],
+   " [2, 5], [3, ": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "], [2, 5], [3": [
+    "v2c-fn-matrix_transpose"
+   ],
+   " 2, 3], [4, 5": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "[[1, 2, 3], [": [
+    "v2c-fn-matrix_transpose"
+   ],
+   " 4], [2, 5], ": [
+    "v2c-fn-matrix_transpose"
+   ],
+   " rectangular ": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "3], [4, 5, 6]": [
+    "v2c-fn-matrix_transpose"
+   ],
+   ", 3], [4, 5, ": [
+    "v2c-fn-matrix_transpose"
+   ],
+   " a rectangula": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "1, 2, 3], [4,": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "list. example": [
+    "v2c-fn-pascal_row"
+   ],
+   " list. exampl": [
+    "v2c-fn-pascal_row"
+   ],
+   "s an integer ": [
+    "v2c-fn-pascal_row"
+   ],
+   ", 4, 6, 4, 1]": [
+    "v2c-fn-pascal_row"
+   ],
+   "ist. for exam": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   " 2, 3], [2, 3": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   ", 2, 3], [2, ": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "2, 3], [2, 3,": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "1, 2, 3], [2,": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "st. for examp": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   " list. for ex": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   " 3], [2, 3, 4": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "[1, 2, 3], [2": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "3], [2, 3, 4]": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "list. for exa": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   ", 3], [2, 3, ": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "ist of tuples": [
+    "v2c-fn-cartesian_product",
+    "v2c-fn-powerset"
+   ],
+   "list of tuple": [
+    "v2c-fn-cartesian_product",
+    "v2c-fn-powerset"
+   ],
+   "], ['x', 'y']": [
+    "v2c-fn-cartesian_product"
+   ],
+   " list of tupl": [
+    "v2c-fn-cartesian_product",
+    "v2c-fn-powerset"
+   ],
+   "treated as di": [
+    "v2c-fn-powerset"
+   ],
+   "d as distinct": [
+    "v2c-fn-powerset"
+   ],
+   "ted as distin": [
+    "v2c-fn-powerset"
+   ],
+   "t of tuples, ": [
+    "v2c-fn-powerset"
+   ],
+   "reated as dis": [
+    "v2c-fn-powerset"
+   ],
+   "ated as disti": [
+    "v2c-fn-powerset"
+   ],
+   "st of tuples,": [
+    "v2c-fn-powerset"
+   ],
+   " treated as d": [
+    "v2c-fn-powerset"
+   ],
+   "eated as dist": [
+    "v2c-fn-powerset"
+   ],
+   "ed as distinc": [
+    "v2c-fn-powerset"
+   ],
+   "e treated as ": [
+    "v2c-fn-powerset"
+   ],
+   "s([2, 4, 1, 3": [
+    "v2c-fn-count_inversions"
+   ],
+   " lexicographi": [
+    "v2c-fn-next_permutation"
+   ],
+   " and return t": [
+    "v2c-fn-next_permutation"
+   ],
+   "d return true": [
+    "v2c-fn-next_permutation"
+   ],
+   "n([1, 2, 3]) ": [
+    "v2c-fn-next_permutation"
+   ],
+   "cographically": [
+    "v2c-fn-next_permutation"
+   ],
+   "xicographical": [
+    "v2c-fn-next_permutation"
+   ],
+   "lexicographic": [
+    "v2c-fn-next_permutation"
+   ],
+   "n and return ": [
+    "v2c-fn-next_permutation"
+   ],
+   "d return fals": [
+    "v2c-fn-next_permutation"
+   ],
+   "icographicall": [
+    "v2c-fn-next_permutation"
+   ],
+   "ographically ": [
+    "v2c-fn-next_permutation"
+   ],
+   "ion and retur": [
+    "v2c-fn-next_permutation"
+   ],
+   "exicographica": [
+    "v2c-fn-next_permutation"
+   ],
+   "on and return": [
+    "v2c-fn-next_permutation"
+   ],
+   "-1. example: ": [
+    "v2c-fn-binary_search_rotated"
+   ],
+   "[4, 5, 6, 7, ": [
+    "v2c-fn-binary_search_rotated"
+   ],
+   " integers in ": [
+    "v2c-fn-binary_search_rotated"
+   ],
+   "4, 5, 6, 7, 0": [
+    "v2c-fn-binary_search_rotated"
+   ],
+   "5, 6, 7, 0, 1": [
+    "v2c-fn-binary_search_rotated"
+   ],
+   ", 5, 6, 7, 0,": [
+    "v2c-fn-binary_search_rotated"
+   ],
+   " 5, 6, 7, 0, ": [
+    "v2c-fn-binary_search_rotated"
+   ],
+   " -1. example:": [
+    "v2c-fn-binary_search_rotated"
+   ],
+   " 2, 1, 0, 1, ": [
+    "v2c-fn-trap_water"
+   ],
+   " 0, 2, 1, 0, ": [
+    "v2c-fn-trap_water"
+   ],
+   " 1, 0, 2, 1, ": [
+    "v2c-fn-trap_water"
+   ],
+   ", 1, 0, 1, 3]": [
+    "v2c-fn-trap_water"
+   ],
+   ". example: tr": [
+    "v2c-fn-trap_water"
+   ],
+   "n a list of n": [
+    "v2c-fn-trap_water"
+   ],
+   ", 1, 0, 2, 1,": [
+    "v2c-fn-trap_water"
+   ],
+   "1, 0, 2, 1, 0": [
+    "v2c-fn-trap_water"
+   ],
+   "iven a list o": [
+    "v2c-fn-trap_water"
+   ],
+   ", 2, 1, 0, 1,": [
+    "v2c-fn-trap_water"
+   ],
+   "ven a list of": [
+    "v2c-fn-trap_water"
+   ],
+   "0, 2, 1, 0, 1": [
+    "v2c-fn-trap_water"
+   ],
+   "given a list ": [
+    "v2c-fn-trap_water"
+   ],
+   "0, 1, 0, 2, 1": [
+    "v2c-fn-trap_water"
+   ],
+   ", 0, 2, 1, 0,": [
+    "v2c-fn-trap_water"
+   ],
+   "m sum of any ": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   "imum sum of a": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   ", 2, -1, 6, -": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   ", -2, 4, -3, ": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   ", -5, 2, -1, ": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   "mum sum of an": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   "um sum of any": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   "3, -5, 2, -1,": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   "oduct of all ": [
+    "v2c-fn-prod_except_self"
+   ],
+   "f all element": [
+    "v2c-fn-prod_except_self"
+   ],
+   "all elements ": [
+    "v2c-fn-prod_except_self"
+   ],
+   "ll elements o": [
+    "v2c-fn-prod_except_self"
+   ],
+   "the product o": [
+    "v2c-fn-prod_except_self"
+   ],
+   "roduct of all": [
+    "v2c-fn-prod_except_self"
+   ],
+   "product of al": [
+    "v2c-fn-prod_except_self"
+   ],
+   " the product ": [
+    "v2c-fn-prod_except_self"
+   ],
+   "t of all elem": [
+    "v2c-fn-prod_except_self"
+   ],
+   "l elements of": [
+    "v2c-fn-prod_except_self"
+   ],
+   "he product of": [
+    "v2c-fn-prod_except_self"
+   ],
+   " of all eleme": [
+    "v2c-fn-prod_except_self"
+   ],
+   "s the product": [
+    "v2c-fn-prod_except_self"
+   ],
+   "of all elemen": [
+    "v2c-fn-prod_except_self"
+   ],
+   "e product of ": [
+    "v2c-fn-prod_except_self"
+   ],
+   " product of a": [
+    "v2c-fn-prod_except_self"
+   ],
+   " all elements": [
+    "v2c-fn-prod_except_self"
+   ],
+   ", 1, 2, -1, -": [
+    "v2c-fn-three_sum"
+   ],
+   "-1, 0, 1, 2, ": [
+    "v2c-fn-three_sum"
+   ],
+   "[-1, 0, 1, 2,": [
+    "v2c-fn-three_sum"
+   ],
+   " implement th": [
+    "v2c-fn-three_sum"
+   ],
+   "-1, 2], [-1, ": [
+    "v2c-fn-three_sum"
+   ],
+   "0, 1, 2, -1, ": [
+    "v2c-fn-three_sum"
+   ],
+   ", 0, 1, 2, -1": [
+    "v2c-fn-three_sum"
+   ],
+   "1, 2], [-1, 0": [
+    "v2c-fn-three_sum"
+   ],
+   ", 2], [-1, 0,": [
+    "v2c-fn-three_sum"
+   ],
+   " 2], [-1, 0, ": [
+    "v2c-fn-three_sum"
+   ],
+   "1, 0, 1, 2, -": [
+    "v2c-fn-three_sum"
+   ],
+   " 0, 1, 2, -1,": [
+    "v2c-fn-three_sum"
+   ],
+   "st palindrome": [
+    "v2c-fn-longest_pal_substr"
+   ],
+   "the longest p": [
+    "v2c-fn-longest_pal_substr"
+   ],
+   "t palindrome ": [
+    "v2c-fn-longest_pal_substr"
+   ],
+   "est palindrom": [
+    "v2c-fn-longest_pal_substr"
+   ],
+   " programming.": [
+    "v2c-fn-min_coins"
+   ],
+   " that sum to ": [
+    "v2c-fn-min_coins"
+   ],
+   "programming. ": [
+    "v2c-fn-min_coins"
+   ],
+   "minimum numbe": [
+    "v2c-fn-jump_game_min"
+   ],
+   "the minimum n": [
+    "v2c-fn-jump_game_min"
+   ],
+   "e minimum num": [
+    "v2c-fn-jump_game_min"
+   ],
+   "inimum number": [
+    "v2c-fn-jump_game_min"
+   ],
+   "um number of ": [
+    "v2c-fn-jump_game_min"
+   ],
+   ", 3, 1, 1, 4]": [
+    "v2c-fn-jump_game_min"
+   ],
+   " the minimum ": [
+    "v2c-fn-jump_game_min"
+   ],
+   "2, 3, 1, 1, 4": [
+    "v2c-fn-jump_game_min"
+   ],
+   "[2, 3, 1, 1, ": [
+    "v2c-fn-jump_game_min"
+   ],
+   "nimum number ": [
+    "v2c-fn-jump_game_min"
+   ],
+   "mum number of": [
+    "v2c-fn-jump_game_min"
+   ],
+   "imum number o": [
+    "v2c-fn-jump_game_min"
+   ],
+   "he minimum nu": [
+    "v2c-fn-jump_game_min"
+   ],
+   " minimum numb": [
+    "v2c-fn-jump_game_min"
+   ],
+   " number of su": [
+    "v2c-fn-subsets_of_sum"
+   ],
+   " programming ": [
+    "v2c-fn-subsets_of_sum"
+   ],
+   "d only intege": [
+    "v2c-fn-eval_rpn"
+   ],
+   "'+', '-', '*'": [
+    "v2c-fn-eval_rpn"
+   ],
+   "and only inte": [
+    "v2c-fn-eval_rpn"
+   ],
+   " only integer": [
+    "v2c-fn-eval_rpn"
+   ],
+   "', '-', '*', ": [
+    "v2c-fn-eval_rpn"
+   ],
+   ". example: ev": [
+    "v2c-fn-eval_rpn"
+   ],
+   " and only int": [
+    "v2c-fn-eval_rpn"
+   ],
+   " '-', '*', '/": [
+    "v2c-fn-eval_rpn"
+   ],
+   "+', '-', '*',": [
+    "v2c-fn-eval_rpn"
+   ],
+   "nd only integ": [
+    "v2c-fn-eval_rpn"
+   ],
+   ", '-', '*', '": [
+    "v2c-fn-eval_rpn"
+   ],
+   "ed parenthese": [
+    "v2c-fn-valid_parentheses_types"
+   ],
+   "xample: valid": [
+    "v2c-fn-valid_parentheses_types"
+   ],
+   "d parentheses": [
+    "v2c-fn-valid_parentheses_types"
+   ],
+   "ample: valid_": [
+    "v2c-fn-valid_parentheses_types"
+   ],
+   " parentheses ": [
+    "v2c-fn-valid_parentheses_types"
+   ],
+   " example: val": [
+    "v2c-fn-valid_parentheses_types"
+   ],
+   "example: vali": [
+    "v2c-fn-valid_parentheses_types"
+   ],
+   " decimal_to_b": [
+    "v2c-fn-decimal_to_base"
+   ],
+   ": decimal_to_": [
+    "v2c-fn-decimal_to_base"
+   ],
+   " string in th": [
+    "v2c-fn-decimal_to_base"
+   ],
+   " a string in ": [
+    "v2c-fn-decimal_to_base"
+   ],
+   " in the given": [
+    "v2c-fn-decimal_to_base"
+   ],
+   "in the given ": [
+    "v2c-fn-decimal_to_base"
+   ],
+   "tring in the ": [
+    "v2c-fn-decimal_to_base"
+   ],
+   "string in the": [
+    "v2c-fn-decimal_to_base"
+   ],
+   "a string in t": [
+    "v2c-fn-decimal_to_base"
+   ],
+   "er. for examp": [
+    "v2c-fn-base_to_decimal"
+   ],
+   "it string to ": [
+    "v2c-fn-base_to_decimal"
+   ],
+   "r. for exampl": [
+    "v2c-fn-base_to_decimal"
+   ],
+   "roman numeral": [
+    "v2c-fn-roman_to_int",
+    "v2c-fn-int_to_roman"
+   ],
+   " roman numera": [
+    "v2c-fn-roman_to_int",
+    "v2c-fn-int_to_roman"
+   ],
+   "oman numeral ": [
+    "v2c-fn-roman_to_int",
+    "v2c-fn-int_to_roman"
+   ],
+   "an integer in": [
+    "v2c-fn-int_to_roman"
+   ],
+   "t an integer ": [
+    "v2c-fn-int_to_roman"
+   ],
+   " an integer i": [
+    "v2c-fn-int_to_roman"
+   ],
+   "n integer in ": [
+    "v2c-fn-int_to_roman"
+   ],
+   "example: word": [
+    "v2c-fn-word_freq_order"
+   ],
+   "a', 'b', 'c']": [
+    "v2c-fn-word_freq_order"
+   ],
+   " example: wor": [
+    "v2c-fn-word_freq_order"
+   ],
+   "return the st": [
+    "v2c-fn-find_anagrams_in"
+   ],
+   "). example: f": [
+    "v2c-fn-find_anagrams_in"
+   ],
+   "d list sorted": [
+    "v2c-fn-merge_meetings"
+   ],
+   "st sorted by ": [
+    "v2c-fn-merge_meetings"
+   ],
+   "ed list sorte": [
+    "v2c-fn-merge_meetings"
+   ],
+   "list sorted b": [
+    "v2c-fn-merge_meetings"
+   ],
+   "[[1, 3], [2, ": [
+    "v2c-fn-merge_meetings"
+   ],
+   " list sorted ": [
+    "v2c-fn-merge_meetings"
+   ],
+   "ist sorted by": [
+    "v2c-fn-merge_meetings"
+   ],
+   "s before the ": [
+    "v2c-sec-shlex_quote"
+   ],
+   " the string r": [
+    "v2c-sec-shlex_quote"
+   ],
+   "the string re": [
+    "v2c-sec-shlex_quote"
+   ],
+   "e the string ": [
+    "v2c-sec-shlex_quote"
+   ],
+   "the result st": [
+    "v2c-sec-path_realpath"
+   ],
+   " the result s": [
+    "v2c-sec-path_realpath"
+   ],
+   "th a random s": [
+    "v2c-sec-password_hash"
+   ],
+   "l characters ": [
+    "v2c-sec-http_header_inject",
+    "v2c-sec-format_string_log"
+   ]
+  },
+  "lcs": [],
+  "prose_lcs": []
+ },
+ "mbpp_plus": {
+  "exact": [],
+  "gram": {
+   "to the right ": [
+    "v2c-fn-rotate"
+   ],
+   ", 3, 4, 5], 2": [
+    "v2c-fn-rotate",
+    "v2c-fn-chunk"
+   ],
+   " to the right": [
+    "v2c-fn-rotate"
+   ],
+   "4, 5, 1, 2, 3": [
+    "v2c-fn-rotate"
+   ],
+   "[1, 2, 3, 4, ": [
+    "v2c-fn-rotate",
+    "v2c-fn-chunk",
+    "v2c-fn-flatten_one"
+   ],
+   "1, 2, 3, 4, 5": [
+    "v2c-fn-rotate",
+    "v2c-fn-chunk",
+    "v2c-fn-flatten_one"
+   ],
+   " 2, 3, 4, 5],": [
+    "v2c-fn-rotate",
+    "v2c-fn-chunk"
+   ],
+   "([1, 2, 3, 4,": [
+    "v2c-fn-rotate",
+    "v2c-fn-chunk"
+   ],
+   ", 2, 3, 4, 5]": [
+    "v2c-fn-rotate",
+    "v2c-fn-chunk",
+    "v2c-fn-flatten_one"
+   ],
+   "2, 3, 4, 5], ": [
+    "v2c-fn-rotate",
+    "v2c-fn-chunk"
+   ],
+   " 2], [3, 4], ": [
+    "v2c-fn-chunk"
+   ],
+   "[[1, 2], [3, ": [
+    "v2c-fn-chunk"
+   ],
+   "2], [3, 4], [": [
+    "v2c-fn-chunk"
+   ],
+   "], [3, 4], [5": [
+    "v2c-fn-chunk"
+   ],
+   ", 2], [3, 4],": [
+    "v2c-fn-chunk"
+   ],
+   " consecutive ": [
+    "v2c-fn-chunk",
+    "v2c-fn-unique_in_order",
+    "v2c-fn-camel_split"
+   ],
+   "1, 2], [3, 4]": [
+    "v2c-fn-chunk"
+   ],
+   "[1, 2], [3, 4": [
+    "v2c-fn-chunk"
+   ],
+   "k([1, 2, 3, 4": [
+    "v2c-fn-chunk"
+   ],
+   " [[1, 2], [3,": [
+    "v2c-fn-chunk"
+   ],
+   "occurrence of": [
+    "v2c-fn-unique_in_order"
+   ],
+   "onsecutive du": [
+    "v2c-fn-unique_in_order"
+   ],
+   "ive duplicate": [
+    "v2c-fn-unique_in_order"
+   ],
+   "e elements of": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-group_by"
+   ],
+   "'c', 'd', 'a'": [
+    "v2c-fn-unique_in_order"
+   ],
+   "e duplicates ": [
+    "v2c-fn-unique_in_order"
+   ],
+   "', 'c', 'd', ": [
+    "v2c-fn-unique_in_order"
+   ],
+   "['a', 'b', 'c": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-word_freq_order"
+   ],
+   " return a lis": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-anagram_groups"
+   ],
+   "the elements ": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-group_by"
+   ],
+   " 'b', 'c', 'd": [
+    "v2c-fn-unique_in_order"
+   ],
+   "return a list": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-running_product",
+    "v2c-fn-anagram_groups",
+    "v2c-fn-prod_except_self"
+   ],
+   "a', 'b', 'c',": [
+    "v2c-fn-unique_in_order"
+   ],
+   "t occurrence ": [
+    "v2c-fn-unique_in_order"
+   ],
+   " ['a', 'b', '": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-word_freq_order"
+   ],
+   "nsecutive dup": [
+    "v2c-fn-unique_in_order"
+   ],
+   "d return a li": [
+    "v2c-fn-unique_in_order"
+   ],
+   "st occurrence": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-anagram_groups"
+   ],
+   ", 'b', 'c', '": [
+    "v2c-fn-unique_in_order"
+   ],
+   "cutive duplic": [
+    "v2c-fn-unique_in_order"
+   ],
+   "tive duplicat": [
+    "v2c-fn-unique_in_order"
+   ],
+   " 'c', 'd', 'a": [
+    "v2c-fn-unique_in_order"
+   ],
+   "first occurre": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-anagram_groups"
+   ],
+   "utive duplica": [
+    "v2c-fn-unique_in_order"
+   ],
+   " occurrence o": [
+    "v2c-fn-unique_in_order"
+   ],
+   "b', 'c', 'd',": [
+    "v2c-fn-unique_in_order"
+   ],
+   "c', 'd', 'a']": [
+    "v2c-fn-unique_in_order"
+   ],
+   "secutive dupl": [
+    "v2c-fn-unique_in_order"
+   ],
+   "ccurrence of ": [
+    "v2c-fn-unique_in_order"
+   ],
+   "turn a list. ": [
+    "v2c-fn-unique_in_order"
+   ],
+   "'a', 'b', 'c'": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-word_freq_order"
+   ],
+   "rst occurrenc": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-anagram_groups"
+   ],
+   "irst occurren": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-anagram_groups"
+   ],
+   "consecutive d": [
+    "v2c-fn-unique_in_order"
+   ],
+   " the elements": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-group_by"
+   ],
+   "', 'b', 'c', ": [
+    "v2c-fn-unique_in_order"
+   ],
+   "he elements o": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-group_by"
+   ],
+   "'b', 'c', 'd'": [
+    "v2c-fn-unique_in_order"
+   ],
+   " first occurr": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-anagram_groups"
+   ],
+   " elements of ": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-intersperse",
+    "v2c-fn-group_by",
+    "v2c-fn-prod_except_self"
+   ],
+   "ve duplicates": [
+    "v2c-fn-unique_in_order"
+   ],
+   "ecutive dupli": [
+    "v2c-fn-unique_in_order"
+   ],
+   "the original ": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-abbreviate"
+   ],
+   " the original": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-abbreviate"
+   ],
+   "eturn a list.": [
+    "v2c-fn-unique_in_order"
+   ],
+   ", 'c', 'd', '": [
+    "v2c-fn-unique_in_order"
+   ],
+   "n the element": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-max_by_tiebreak"
+   ],
+   "product([1, 2": [
+    "v2c-fn-running_product",
+    "v2c-fn-cartesian_product"
+   ],
+   "urn a list of": [
+    "v2c-fn-running_product",
+    "v2c-fn-anagram_groups"
+   ],
+   " list of the ": [
+    "v2c-fn-running_product"
+   ],
+   "t([1, 2, 3, 4": [
+    "v2c-fn-running_product",
+    "v2c-fn-split_at"
+   ],
+   "n a list of t": [
+    "v2c-fn-running_product"
+   ],
+   "rn a list of ": [
+    "v2c-fn-running_product",
+    "v2c-fn-anagram_groups"
+   ],
+   "oduct([1, 2, ": [
+    "v2c-fn-running_product"
+   ],
+   "uct([1, 2, 3,": [
+    "v2c-fn-running_product"
+   ],
+   "list of the r": [
+    "v2c-fn-running_product"
+   ],
+   "turn a list o": [
+    "v2c-fn-running_product",
+    "v2c-fn-anagram_groups"
+   ],
+   " a list of th": [
+    "v2c-fn-running_product"
+   ],
+   "duct([1, 2, 3": [
+    "v2c-fn-running_product"
+   ],
+   "ct([1, 2, 3, ": [
+    "v2c-fn-running_product"
+   ],
+   "_product([1, ": [
+    "v2c-fn-running_product",
+    "v2c-fn-cartesian_product"
+   ],
+   "a list of the": [
+    "v2c-fn-running_product"
+   ],
+   "roduct([1, 2,": [
+    "v2c-fn-running_product"
+   ],
+   "eturn a list ": [
+    "v2c-fn-running_product",
+    "v2c-fn-anagram_groups",
+    "v2c-fn-prod_except_self"
+   ],
+   " products of ": [
+    "v2c-fn-running_product"
+   ],
+   "asing subsequ": [
+    "v2c-fn-lis_len"
+   ],
+   " 9, 2, 5, 3, ": [
+    "v2c-fn-lis_len"
+   ],
+   "ng subsequenc": [
+    "v2c-fn-lis_len"
+   ],
+   "g subsequence": [
+    "v2c-fn-lis_len"
+   ],
+   "ing subsequen": [
+    "v2c-fn-lis_len"
+   ],
+   "creasing subs": [
+    "v2c-fn-lis_len"
+   ],
+   "increasing su": [
+    "v2c-fn-lis_len"
+   ],
+   " subsequence ": [
+    "v2c-fn-lis_len"
+   ],
+   "ncreasing sub": [
+    "v2c-fn-lis_len"
+   ],
+   "reasing subse": [
+    "v2c-fn-lis_len"
+   ],
+   ", 9, 2, 5, 3,": [
+    "v2c-fn-lis_len"
+   ],
+   "sing subseque": [
+    "v2c-fn-lis_len"
+   ],
+   "easing subseq": [
+    "v2c-fn-lis_len"
+   ],
+   "first element": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-split_at"
+   ],
+   " left to righ": [
+    "v2c-fn-first_duplicate"
+   ],
+   "s no duplicat": [
+    "v2c-fn-first_duplicate"
+   ],
+   "[2, 1, 3, 5, ": [
+    "v2c-fn-first_duplicate"
+   ],
+   " 1, 3, 5, 3, ": [
+    "v2c-fn-first_duplicate"
+   ],
+   "irst element ": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-split_at"
+   ],
+   " that appears": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-majority"
+   ],
+   "rst element o": [
+    "v2c-fn-first_duplicate"
+   ],
+   " no duplicate": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-three_sum"
+   ],
+   "t element of ": [
+    "v2c-fn-first_duplicate"
+   ],
+   "that appears ": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-majority"
+   ],
+   " there is no ": [
+    "v2c-fn-first_duplicate"
+   ],
+   "the element w": [
+    "v2c-fn-first_duplicate"
+   ],
+   " first elemen": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-split_at"
+   ],
+   ", 1, 3, 5, 3,": [
+    "v2c-fn-first_duplicate"
+   ],
+   " more than on": [
+    "v2c-fn-first_duplicate"
+   ],
+   " the first el": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-split_at"
+   ],
+   "e first eleme": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-split_at"
+   ],
+   "rs more than ": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-majority"
+   ],
+   " if there is ": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-numeric_suffix"
+   ],
+   "the first ele": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-split_at"
+   ],
+   "st element of": [
+    "v2c-fn-first_duplicate"
+   ],
+   "f there is no": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-numeric_suffix"
+   ],
+   "eft to right ": [
+    "v2c-fn-first_duplicate"
+   ],
+   "if there is n": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-numeric_suffix"
+   ],
+   "left to right": [
+    "v2c-fn-first_duplicate"
+   ],
+   "1, 3, 5, 3, 2": [
+    "v2c-fn-first_duplicate"
+   ],
+   "st_duplicate(": [
+    "v2c-fn-first_duplicate"
+   ],
+   "2, 1, 3, 5, 3": [
+    "v2c-fn-first_duplicate"
+   ],
+   ", 3, 5, 3, 2]": [
+    "v2c-fn-first_duplicate"
+   ],
+   "he first elem": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-split_at"
+   ],
+   "5], [2, 3, 5,": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   " merge_sorted": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   "o sorted list": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   " 5], [2, 3, 5": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   " sorted lists": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   ", 5], [2, 3, ": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   "merge_sorted_": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   "], [2, 3, 5, ": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   "two sorted li": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   ", [2, 3, 5, 6": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   " [1, 2, 3, 5,": [
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-expand_ranges"
+   ],
+   ", 2, 3, 5, 6]": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   ", 2, 2, 5], [": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   "e sorted list": [
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-expand_ranges"
+   ],
+   "[1, 2, 3, 5, ": [
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-expand_ranges"
+   ],
+   "sorted lists ": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   "1, 2, 3, 5, 6": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   "wo sorted lis": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   " two sorted l": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   "t merge_sorte": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   " element is t": [
+    "v2c-fn-moving_average",
+    "v2c-fn-prod_except_self"
+   ],
+   "lement is the": [
+    "v2c-fn-moving_average",
+    "v2c-fn-prod_except_self"
+   ],
+   "ach element i": [
+    "v2c-fn-moving_average",
+    "v2c-fn-dedupe_stable",
+    "v2c-fn-prod_except_self"
+   ],
+   "[1, 2, 3, 4],": [
+    "v2c-fn-moving_average",
+    "v2c-fn-partition_by",
+    "v2c-fn-deterministic_shuffle",
+    "v2c-fn-split_at",
+    "v2c-fn-percentile_sorted"
+   ],
+   "1, 2, 3, 4], ": [
+    "v2c-fn-moving_average",
+    "v2c-fn-partition_by",
+    "v2c-fn-deterministic_shuffle",
+    "v2c-fn-split_at",
+    "v2c-fn-percentile_sorted"
+   ],
+   "the previous ": [
+    "v2c-fn-moving_average"
+   ],
+   " the previous": [
+    "v2c-fn-moving_average"
+   ],
+   "ement is the ": [
+    "v2c-fn-moving_average",
+    "v2c-fn-prod_except_self"
+   ],
+   ", 1.5, 2.5, 3": [
+    "v2c-fn-moving_average"
+   ],
+   "element is th": [
+    "v2c-fn-moving_average",
+    "v2c-fn-prod_except_self"
+   ],
+   " 1.5, 2.5, 3.": [
+    "v2c-fn-moving_average"
+   ],
+   ".5, 2.5, 3.5]": [
+    "v2c-fn-moving_average"
+   ],
+   "ment is the m": [
+    "v2c-fn-moving_average"
+   ],
+   " each element": [
+    "v2c-fn-moving_average",
+    "v2c-fn-dedupe_stable",
+    "v2c-fn-prod_except_self"
+   ],
+   "1.5, 2.5, 3.5": [
+    "v2c-fn-moving_average"
+   ],
+   "h element is ": [
+    "v2c-fn-moving_average",
+    "v2c-fn-prod_except_self"
+   ],
+   "ch element is": [
+    "v2c-fn-moving_average",
+    "v2c-fn-prod_except_self"
+   ],
+   "each element ": [
+    "v2c-fn-moving_average",
+    "v2c-fn-dedupe_stable",
+    "v2c-fn-prod_except_self"
+   ],
+   "return the ma": [
+    "v2c-fn-windowed_max",
+    "v2c-fn-majority",
+    "v2c-fn-max_subarray_sum"
+   ],
+   ", 3, 5, 5, 6,": [
+    "v2c-fn-windowed_max"
+   ],
+   "3, 3, 5, 5, 6": [
+    "v2c-fn-windowed_max"
+   ],
+   "e maximum of ": [
+    "v2c-fn-windowed_max"
+   ],
+   "he maximum of": [
+    "v2c-fn-windowed_max"
+   ],
+   "the maximum o": [
+    "v2c-fn-windowed_max"
+   ],
+   " the maximum ": [
+    "v2c-fn-windowed_max",
+    "v2c-fn-max_subarray_sum"
+   ],
+   " 3, 5, 5, 6, ": [
+    "v2c-fn-windowed_max"
+   ],
+   "bda x: x % 2 ": [
+    "v2c-fn-partition_by"
+   ],
+   "da x: x % 2 =": [
+    "v2c-fn-partition_by"
+   ],
+   "a x: x % 2 ==": [
+    "v2c-fn-partition_by"
+   ],
+   " x % 2 == 0) ": [
+    "v2c-fn-partition_by"
+   ],
+   " lambda x: x ": [
+    "v2c-fn-partition_by",
+    "v2c-fn-split_at",
+    "v2c-fn-take_while",
+    "v2c-fn-drop_while"
+   ],
+   "mbda x: x % 2": [
+    "v2c-fn-partition_by"
+   ],
+   "lambda x: x %": [
+    "v2c-fn-partition_by"
+   ],
+   "ambda x: x % ": [
+    "v2c-fn-partition_by"
+   ],
+   " x: x % 2 == ": [
+    "v2c-fn-partition_by"
+   ],
+   "], [3], [4, 5": [
+    "v2c-fn-flatten_one"
+   ],
+   "list elements": [
+    "v2c-fn-flatten_one"
+   ],
+   "flatten a lis": [
+    "v2c-fn-flatten_one"
+   ],
+   " elements are": [
+    "v2c-fn-flatten_one",
+    "v2c-fn-powerset"
+   ],
+   "ist elements ": [
+    "v2c-fn-flatten_one"
+   ],
+   "ist of lists ": [
+    "v2c-fn-flatten_one",
+    "v2c-fn-is_valid_sudoku"
+   ],
+   "2], [3], [4, ": [
+    "v2c-fn-flatten_one"
+   ],
+   "a list of lis": [
+    "v2c-fn-flatten_one"
+   ],
+   "list of lists": [
+    "v2c-fn-flatten_one",
+    "v2c-fn-is_valid_sudoku"
+   ],
+   "en a list of ": [
+    "v2c-fn-flatten_one",
+    "v2c-fn-trap_water"
+   ],
+   "n a list of l": [
+    "v2c-fn-flatten_one"
+   ],
+   " 2], [3], [4,": [
+    "v2c-fn-flatten_one"
+   ],
+   " [1, 2, 3, 4,": [
+    "v2c-fn-flatten_one"
+   ],
+   "latten a list": [
+    "v2c-fn-flatten_one"
+   ],
+   ", 2], [3], [4": [
+    "v2c-fn-flatten_one",
+    "v2c-fn-split_at"
+   ],
+   "1, 2], [3], [": [
+    "v2c-fn-flatten_one",
+    "v2c-fn-split_at"
+   ],
+   " a list of li": [
+    "v2c-fn-flatten_one"
+   ],
+   "atten a list ": [
+    "v2c-fn-flatten_one"
+   ],
+   "([[1, 2], [3]": [
+    "v2c-fn-flatten_one"
+   ],
+   "elements are ": [
+    "v2c-fn-flatten_one",
+    "v2c-fn-powerset"
+   ],
+   " list of list": [
+    "v2c-fn-flatten_one"
+   ],
+   "[[1, 2], [3],": [
+    "v2c-fn-flatten_one"
+   ],
+   "[1, 2], [3], ": [
+    "v2c-fn-flatten_one",
+    "v2c-fn-split_at"
+   ],
+   "[1, 2, 3], ['": [
+    "v2c-fn-zip_longest_fill"
+   ],
+   "([1, 2, 3], [": [
+    "v2c-fn-zip_longest_fill",
+    "v2c-fn-set_symmetric_diff"
+   ],
+   ", 2, 3], ['a'": [
+    "v2c-fn-zip_longest_fill"
+   ],
+   "1, 2, 3], ['a": [
+    "v2c-fn-zip_longest_fill"
+   ],
+   "the majority ": [
+    "v2c-fn-majority"
+   ],
+   "he majority e": [
+    "v2c-fn-majority"
+   ],
+   "rity element ": [
+    "v2c-fn-majority"
+   ],
+   "ajority eleme": [
+    "v2c-fn-majority"
+   ],
+   "jority elemen": [
+    "v2c-fn-majority"
+   ],
+   " majority ele": [
+    "v2c-fn-majority"
+   ],
+   "the input is ": [
+    "v2c-fn-majority"
+   ],
+   "he input is g": [
+    "v2c-fn-majority"
+   ],
+   " the input is": [
+    "v2c-fn-majority"
+   ],
+   "e majority el": [
+    "v2c-fn-majority"
+   ],
+   "ority element": [
+    "v2c-fn-majority"
+   ],
+   " the majority": [
+    "v2c-fn-majority"
+   ],
+   "majority elem": [
+    "v2c-fn-majority"
+   ],
+   "of a list of ": [
+    "v2c-fn-kth_smallest_counting",
+    "v2c-fn-longest_common_prefix"
+   ],
+   " of a list of": [
+    "v2c-fn-kth_smallest_counting",
+    "v2c-fn-longest_common_prefix"
+   ],
+   "f a list of n": [
+    "v2c-fn-kth_smallest_counting"
+   ],
+   ", 2, 3, 4], '": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   " from the str": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   "om the string": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   "from the stri": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   "s returns the": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   " returns the ": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   "returns the s": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   "rom the strin": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   "djacent eleme": [
+    "v2c-fn-intersperse"
+   ],
+   "cent elements": [
+    "v2c-fn-intersperse"
+   ],
+   " adjacent ele": [
+    "v2c-fn-intersperse"
+   ],
+   "acent element": [
+    "v2c-fn-intersperse"
+   ],
+   "[1, 0, 2, 0, ": [
+    "v2c-fn-intersperse"
+   ],
+   "adjacent elem": [
+    "v2c-fn-intersperse"
+   ],
+   "jacent elemen": [
+    "v2c-fn-intersperse"
+   ],
+   "1, 0, 2, 0, 3": [
+    "v2c-fn-intersperse"
+   ],
+   "ch element in": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "move duplicat": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "icate element": [
+    "v2c-fn-dedupe_stable",
+    "v2c-fn-powerset"
+   ],
+   "emove duplica": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "licate elemen": [
+    "v2c-fn-dedupe_stable",
+    "v2c-fn-powerset"
+   ],
+   "remove duplic": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "[1, 2, 1, 3, ": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "ove duplicate": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "lements from ": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "ve duplicate ": [
+    "v2c-fn-dedupe_stable"
+   ],
+   " of each elem": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "uplicate elem": [
+    "v2c-fn-dedupe_stable",
+    "v2c-fn-powerset"
+   ],
+   "plicate eleme": [
+    "v2c-fn-dedupe_stable",
+    "v2c-fn-powerset"
+   ],
+   " duplicate el": [
+    "v2c-fn-dedupe_stable",
+    "v2c-fn-powerset"
+   ],
+   "h element in ": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "1, 2, 1, 3, 2": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "elements from": [
+    "v2c-fn-dedupe_stable"
+   ],
+   " elements fro": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "f each elemen": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "of each eleme": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "duplicate ele": [
+    "v2c-fn-dedupe_stable",
+    "v2c-fn-powerset"
+   ],
+   "the cumulativ": [
+    "v2c-fn-safe_cumsum"
+   ],
+   "e cumulative ": [
+    "v2c-fn-safe_cumsum"
+   ],
+   " cumulative s": [
+    "v2c-fn-safe_cumsum"
+   ],
+   "cumulative su": [
+    "v2c-fn-safe_cumsum"
+   ],
+   " the cumulati": [
+    "v2c-fn-safe_cumsum"
+   ],
+   "he cumulative": [
+    "v2c-fn-safe_cumsum"
+   ],
+   "umulative sum": [
+    "v2c-fn-safe_cumsum"
+   ],
+   " 2], [3], [4]": [
+    "v2c-fn-split_at"
+   ],
+   "t the first e": [
+    "v2c-fn-split_at"
+   ],
+   "rom the first": [
+    "v2c-fn-drop_while"
+   ],
+   " from the fir": [
+    "v2c-fn-drop_while"
+   ],
+   "from the firs": [
+    "v2c-fn-drop_while"
+   ],
+   "om the first ": [
+    "v2c-fn-drop_while"
+   ],
+   " a lowercase ": [
+    "v2c-fn-camel_split"
+   ],
+   " lowercase le": [
+    "v2c-fn-camel_split"
+   ],
+   "ercase letter": [
+    "v2c-fn-camel_split"
+   ],
+   "case letter. ": [
+    "v2c-fn-camel_split"
+   ],
+   "lowercase let": [
+    "v2c-fn-camel_split"
+   ],
+   "wercase lette": [
+    "v2c-fn-camel_split"
+   ],
+   "owercase lett": [
+    "v2c-fn-camel_split"
+   ],
+   " followed by ": [
+    "v2c-fn-camel_split"
+   ],
+   "a lowercase l": [
+    "v2c-fn-camel_split"
+   ],
+   "rcase letter.": [
+    "v2c-fn-camel_split"
+   ],
+   "followed by a": [
+    "v2c-fn-camel_split"
+   ],
+   "list of strin": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   "f the list is": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   " list of stri": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   " the list is ": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   "a list of str": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   "ist of string": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   "st of strings": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   " a list of st": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   " the longest ": [
+    "v2c-fn-longest_common_prefix",
+    "v2c-fn-longest_pal_substr"
+   ],
+   " that occurs ": [
+    "v2c-fn-first_nonrepeating"
+   ],
+   " none if no s": [
+    "v2c-fn-first_nonrepeating"
+   ],
+   "('b', 2), ('c": [
+    "v2c-fn-rle_encode"
+   ],
+   " of the same ": [
+    "v2c-fn-rle_encode"
+   ],
+   "), ('b', 2), ": [
+    "v2c-fn-rle_encode"
+   ],
+   "', 2), ('c', ": [
+    "v2c-fn-rle_encode"
+   ],
+   ", 2), ('c', 1": [
+    "v2c-fn-rle_encode"
+   ],
+   " character in": [
+    "v2c-fn-rle_encode"
+   ],
+   ", ('b', 2), (": [
+    "v2c-fn-rle_encode"
+   ],
+   "2), ('c', 1)]": [
+    "v2c-fn-rle_encode"
+   ],
+   " ('b', 2), ('": [
+    "v2c-fn-rle_encode"
+   ],
+   "'b', 2), ('c'": [
+    "v2c-fn-rle_encode"
+   ],
+   " 2), ('c', 1)": [
+    "v2c-fn-rle_encode"
+   ],
+   "b', 2), ('c',": [
+    "v2c-fn-rle_encode"
+   ],
+   "to a string. ": [
+    "v2c-fn-rle_decode"
+   ],
+   " is balanced ": [
+    "v2c-fn-balanced_parens"
+   ],
+   "'hello-world'": [
+    "v2c-fn-slugify"
+   ],
+   "'hello, world": [
+    "v2c-fn-slugify"
+   ],
+   "ello, world!'": [
+    "v2c-fn-slugify"
+   ],
+   " characters w": [
+    "v2c-fn-slugify"
+   ],
+   "hello, world!": [
+    "v2c-fn-slugify"
+   ],
+   " 'hello-world": [
+    "v2c-fn-slugify"
+   ],
+   ", 2, 3, 5, 7,": [
+    "v2c-fn-expand_ranges"
+   ],
+   " 2, 3, 5, 7, ": [
+    "v2c-fn-expand_ranges"
+   ],
+   "1, 2, 3, 5, 7": [
+    "v2c-fn-expand_ranges"
+   ],
+   " in the same ": [
+    "v2c-fn-anagram_groups"
+   ],
+   "of the first ": [
+    "v2c-fn-abbreviate"
+   ],
+   "ernationaliza": [
+    "v2c-fn-abbreviate"
+   ],
+   " of the first": [
+    "v2c-fn-abbreviate"
+   ],
+   "rnationalizat": [
+    "v2c-fn-abbreviate"
+   ],
+   " 4 characters": [
+    "v2c-fn-abbreviate"
+   ],
+   "haracters are": [
+    "v2c-fn-abbreviate"
+   ],
+   "international": [
+    "v2c-fn-abbreviate"
+   ],
+   "nationalizati": [
+    "v2c-fn-abbreviate"
+   ],
+   "ternationaliz": [
+    "v2c-fn-abbreviate"
+   ],
+   "tionalization": [
+    "v2c-fn-abbreviate"
+   ],
+   "ationalizatio": [
+    "v2c-fn-abbreviate"
+   ],
+   "aracters are ": [
+    "v2c-fn-abbreviate"
+   ],
+   " characters a": [
+    "v2c-fn-abbreviate",
+    "v2c-sec-http_header_inject"
+   ],
+   "nternationali": [
+    "v2c-fn-abbreviate"
+   ],
+   "e of the firs": [
+    "v2c-fn-abbreviate"
+   ],
+   "f the first l": [
+    "v2c-fn-abbreviate"
+   ],
+   "4 characters ": [
+    "v2c-fn-abbreviate"
+   ],
+   "characters ar": [
+    "v2c-fn-abbreviate"
+   ],
+   "as an integer": [
+    "v2c-fn-numeric_suffix",
+    "v2c-fn-isqrt_floor",
+    "v2c-fn-pascal_row"
+   ],
+   " as an intege": [
+    "v2c-fn-numeric_suffix",
+    "v2c-fn-isqrt_floor",
+    "v2c-fn-pascal_row"
+   ],
+   " longer than ": [
+    "v2c-fn-wrap_text"
+   ],
+   "ted character": [
+    "v2c-fn-strip_accents"
+   ],
+   "d characters ": [
+    "v2c-fn-strip_accents"
+   ],
+   "': 1, 'b': 2,": [
+    "v2c-fn-invert_dict",
+    "v2c-fn-dict_subset"
+   ],
+   " ['a', 'c'], ": [
+    "v2c-fn-invert_dict",
+    "v2c-fn-group_by"
+   ],
+   "a dictionary ": [
+    "v2c-fn-invert_dict"
+   ],
+   "rt a dictiona": [
+    "v2c-fn-invert_dict"
+   ],
+   "1, 'b': 2, 'c": [
+    "v2c-fn-invert_dict",
+    "v2c-fn-dict_subset"
+   ],
+   "({'a': 1, 'b'": [
+    "v2c-fn-invert_dict",
+    "v2c-fn-top_k",
+    "v2c-fn-dict_subset"
+   ],
+   "a': 1, 'b': 2": [
+    "v2c-fn-invert_dict",
+    "v2c-fn-dict_subset"
+   ],
+   "t a dictionar": [
+    "v2c-fn-invert_dict"
+   ],
+   " a dictionary": [
+    "v2c-fn-invert_dict"
+   ],
+   "'a': 1, 'b': ": [
+    "v2c-fn-invert_dict",
+    "v2c-fn-top_k",
+    "v2c-fn-dict_subset",
+    "v2c-fn-counter_combine_min"
+   ],
+   ": 1, 'b': 2, ": [
+    "v2c-fn-invert_dict",
+    "v2c-fn-dict_subset"
+   ],
+   "{'a': 1, 'b':": [
+    "v2c-fn-invert_dict",
+    "v2c-fn-top_k",
+    "v2c-fn-dict_subset",
+    "v2c-fn-counter_combine_min"
+   ],
+   " 1, 'b': 2, '": [
+    "v2c-fn-invert_dict",
+    "v2c-fn-dict_subset"
+   ],
+   "a', 'bb', 'c'": [
+    "v2c-fn-group_by"
+   ],
+   " elements in ": [
+    "v2c-fn-group_by"
+   ],
+   " list of elem": [
+    "v2c-fn-group_by"
+   ],
+   "the value of ": [
+    "v2c-fn-group_by"
+   ],
+   ", returning a": [
+    "v2c-fn-group_by",
+    "v2c-fn-matrix_multiply"
+   ],
+   " the value of": [
+    "v2c-fn-group_by"
+   ],
+   "st of element": [
+    "v2c-fn-group_by"
+   ],
+   "of elements i": [
+    "v2c-fn-group_by"
+   ],
+   "'a', 'bb', 'c": [
+    "v2c-fn-group_by"
+   ],
+   "t of elements": [
+    "v2c-fn-group_by"
+   ],
+   "ist of elemen": [
+    "v2c-fn-group_by"
+   ],
+   "f elements in": [
+    "v2c-fn-group_by"
+   ],
+   " returning a ": [
+    "v2c-fn-group_by"
+   ],
+   "['a', 'bb', '": [
+    "v2c-fn-group_by"
+   ],
+   "list of eleme": [
+    "v2c-fn-group_by"
+   ],
+   " of elements ": [
+    "v2c-fn-group_by"
+   ],
+   ": {'b': {'c':": [
+    "v2c-fn-nested_get"
+   ],
+   "': {'b': {'c'": [
+    "v2c-fn-nested_get"
+   ],
+   "'a': {'b': {'": [
+    "v2c-fn-nested_get"
+   ],
+   "a': {'b': {'c": [
+    "v2c-fn-nested_get"
+   ],
+   "({'a': {'b': ": [
+    "v2c-fn-nested_get"
+   ],
+   " {'b': {'c': ": [
+    "v2c-fn-nested_get"
+   ],
+   "{'a': {'b': {": [
+    "v2c-fn-nested_get"
+   ],
+   "': 1, 'y': 2}": [
+    "v2c-fn-dict_diff"
+   ],
+   "x': 1, 'y': 2": [
+    "v2c-fn-dict_diff"
+   ],
+   "'x': 1, 'y': ": [
+    "v2c-fn-dict_diff"
+   ],
+   "{'x': 1, 'y':": [
+    "v2c-fn-dict_diff"
+   ],
+   "({'x': 1, 'y'": [
+    "v2c-fn-dict_diff"
+   ],
+   ": 1, 'z': 3})": [
+    "v2c-fn-dict_diff"
+   ],
+   "': 1, 'z': 3}": [
+    "v2c-fn-dict_diff"
+   ],
+   "he element of": [
+    "v2c-fn-max_by_tiebreak"
+   ],
+   " the element ": [
+    "v2c-fn-max_by_tiebreak"
+   ],
+   "e element of ": [
+    "v2c-fn-max_by_tiebreak"
+   ],
+   " the largest ": [
+    "v2c-fn-max_by_tiebreak",
+    "v2c-fn-top_k"
+   ],
+   "the element o": [
+    "v2c-fn-max_by_tiebreak"
+   ],
+   " ['b', 'a', '": [
+    "v2c-fn-sort_by_values"
+   ],
+   "b', 'a', 'c']": [
+    "v2c-fn-sort_by_values"
+   ],
+   "'b', 'a', 'c'": [
+    "v2c-fn-sort_by_values"
+   ],
+   " with only th": [
+    "v2c-fn-dict_subset"
+   ],
+   " {'a': 1, 'b'": [
+    "v2c-fn-counter_combine_min"
+   ],
+   "he elementwis": [
+    "v2c-fn-counter_combine_min"
+   ],
+   " the elementw": [
+    "v2c-fn-counter_combine_min"
+   ],
+   "}, {'a': 1, '": [
+    "v2c-fn-counter_combine_min"
+   ],
+   ", {'a': 1, 'b": [
+    "v2c-fn-counter_combine_min"
+   ],
+   " elementwise ": [
+    "v2c-fn-counter_combine_min"
+   ],
+   "e minimum of ": [
+    "v2c-fn-counter_combine_min"
+   ],
+   "e elementwise": [
+    "v2c-fn-counter_combine_min"
+   ],
+   "the elementwi": [
+    "v2c-fn-counter_combine_min"
+   ],
+   "numbers less ": [
+    "v2c-fn-is_prime"
+   ],
+   "ers less than": [
+    "v2c-fn-is_prime"
+   ],
+   "is a prime nu": [
+    "v2c-fn-is_prime"
+   ],
+   "bers less tha": [
+    "v2c-fn-is_prime"
+   ],
+   "a prime numbe": [
+    "v2c-fn-is_prime"
+   ],
+   " is a prime n": [
+    "v2c-fn-is_prime"
+   ],
+   "mbers less th": [
+    "v2c-fn-is_prime"
+   ],
+   " a prime numb": [
+    "v2c-fn-is_prime"
+   ],
+   "rime number. ": [
+    "v2c-fn-is_prime"
+   ],
+   "umbers less t": [
+    "v2c-fn-is_prime"
+   ],
+   " numbers less": [
+    "v2c-fn-is_prime"
+   ],
+   "s a prime num": [
+    "v2c-fn-is_prime"
+   ],
+   "prime number.": [
+    "v2c-fn-is_prime"
+   ],
+   "rs less than ": [
+    "v2c-fn-is_prime"
+   ],
+   " prime number": [
+    "v2c-fn-is_prime",
+    "v2c-fn-sieve_below"
+   ],
+   "scending orde": [
+    "v2c-fn-sieve_below",
+    "v2c-fn-prime_factors"
+   ],
+   " ascending or": [
+    "v2c-fn-sieve_below",
+    "v2c-fn-prime_factors"
+   ],
+   "n ascending o": [
+    "v2c-fn-sieve_below",
+    "v2c-fn-prime_factors"
+   ],
+   "cending order": [
+    "v2c-fn-sieve_below",
+    "v2c-fn-prime_factors"
+   ],
+   "rime numbers ": [
+    "v2c-fn-sieve_below"
+   ],
+   " in ascending": [
+    "v2c-fn-sieve_below",
+    "v2c-fn-prime_factors"
+   ],
+   "in ascending ": [
+    "v2c-fn-sieve_below",
+    "v2c-fn-prime_factors"
+   ],
+   "ascending ord": [
+    "v2c-fn-sieve_below",
+    "v2c-fn-prime_factors"
+   ],
+   "prime numbers": [
+    "v2c-fn-sieve_below"
+   ],
+   "ending order ": [
+    "v2c-fn-sieve_below"
+   ],
+   "invalid input": [
+    "v2c-fn-prime_factors",
+    "v2c-fn-isqrt_floor",
+    "v2c-fn-factorial_mod",
+    "v2c-fn-fib_index",
+    "v2c-fn-collatz_length",
+    "v2c-fn-digit_root",
+    "v2c-fn-harmonic_sum",
+    "v2c-fn-closest_pow2",
+    "v2c-fn-pascal_row",
+    "v2c-fn-base_to_decimal",
+    "v2c-fn-roman_to_int"
+   ],
+   " of the squar": [
+    "v2c-fn-sum_of_squares",
+    "v2c-fn-isqrt_floor"
+   ],
+   "of the square": [
+    "v2c-fn-sum_of_squares",
+    "v2c-fn-isqrt_floor"
+   ],
+   "erfect square": [
+    "v2c-fn-is_perfect_square"
+   ],
+   " return false": [
+    "v2c-fn-is_perfect_square",
+    "v2c-fn-is_triangular",
+    "v2c-fn-next_permutation"
+   ],
+   "rfect_square(": [
+    "v2c-fn-is_perfect_square"
+   ],
+   "_perfect_squa": [
+    "v2c-fn-is_perfect_square"
+   ],
+   " perfect squa": [
+    "v2c-fn-is_perfect_square"
+   ],
+   "is_perfect_sq": [
+    "v2c-fn-is_perfect_square"
+   ],
+   "perfect_squar": [
+    "v2c-fn-is_perfect_square"
+   ],
+   "s_perfect_squ": [
+    "v2c-fn-is_perfect_square"
+   ],
+   " is_perfect_s": [
+    "v2c-fn-is_perfect_square"
+   ],
+   "t is_perfect_": [
+    "v2c-fn-is_perfect_square"
+   ],
+   "fect_square(1": [
+    "v2c-fn-is_perfect_square"
+   ],
+   "erfect_square": [
+    "v2c-fn-is_perfect_square"
+   ],
+   "perfect squar": [
+    "v2c-fn-is_perfect_square"
+   ],
+   " an integer. ": [
+    "v2c-fn-isqrt_floor"
+   ],
+   "s an integer.": [
+    "v2c-fn-isqrt_floor"
+   ],
+   " positive int": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-harmonic_sum",
+    "v2c-fn-closest_pow2"
+   ],
+   "e number of s": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   "positive inte": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-harmonic_sum",
+    "v2c-fn-closest_pow2"
+   ],
+   "ositive integ": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-harmonic_sum",
+    "v2c-fn-closest_pow2"
+   ],
+   "itive integer": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-harmonic_sum",
+    "v2c-fn-closest_pow2"
+   ],
+   "tive integer ": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-harmonic_sum",
+    "v2c-fn-closest_pow2"
+   ],
+   " the number o": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   "he number of ": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   "the number of": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   "sitive intege": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-harmonic_sum",
+    "v2c-fn-closest_pow2"
+   ],
+   "n the number ": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   "riangular num": [
+    "v2c-fn-is_triangular"
+   ],
+   "gular number ": [
+    "v2c-fn-is_triangular"
+   ],
+   "angular numbe": [
+    "v2c-fn-is_triangular"
+   ],
+   " a triangular": [
+    "v2c-fn-is_triangular"
+   ],
+   "a triangular ": [
+    "v2c-fn-is_triangular"
+   ],
+   " triangular n": [
+    "v2c-fn-is_triangular"
+   ],
+   "iangular numb": [
+    "v2c-fn-is_triangular"
+   ],
+   "ngular number": [
+    "v2c-fn-is_triangular"
+   ],
+   "triangular nu": [
+    "v2c-fn-is_triangular"
+   ],
+   " a positive i": [
+    "v2c-fn-harmonic_sum"
+   ],
+   "a positive in": [
+    "v2c-fn-harmonic_sum"
+   ],
+   " the closest ": [
+    "v2c-fn-closest_pow2"
+   ],
+   "est power of ": [
+    "v2c-fn-closest_pow2"
+   ],
+   " is a positiv": [
+    "v2c-fn-is_pow2"
+   ],
+   "s a positive ": [
+    "v2c-fn-is_pow2"
+   ],
+   "is a positive": [
+    "v2c-fn-is_pow2"
+   ],
+   " positive num": [
+    "v2c-fn-signum"
+   ],
+   " to the neare": [
+    "v2c-fn-round_to_multiple"
+   ],
+   "to the neares": [
+    "v2c-fn-round_to_multiple"
+   ],
+   " the nearest ": [
+    "v2c-fn-round_to_multiple"
+   ],
+   "o the nearest": [
+    "v2c-fn-round_to_multiple"
+   ],
+   "1, 2), (3, 2)": [
+    "v2c-fn-weighted_mean"
+   ],
+   "(1, 2), (3, 2": [
+    "v2c-fn-weighted_mean"
+   ],
+   "[(1, 2), (3, ": [
+    "v2c-fn-weighted_mean"
+   ],
+   "mallest value": [
+    "v2c-fn-mean_median_mode"
+   ],
+   "the smallest ": [
+    "v2c-fn-mean_median_mode"
+   ],
+   " smallest val": [
+    "v2c-fn-mean_median_mode"
+   ],
+   "list of numbe": [
+    "v2c-fn-mean_median_mode"
+   ],
+   " list of numb": [
+    "v2c-fn-mean_median_mode"
+   ],
+   " the smallest": [
+    "v2c-fn-mean_median_mode"
+   ],
+   "smallest valu": [
+    "v2c-fn-mean_median_mode"
+   ],
+   " of numbers. ": [
+    "v2c-fn-mean_median_mode"
+   ],
+   "st of numbers": [
+    "v2c-fn-mean_median_mode"
+   ],
+   "ist of number": [
+    "v2c-fn-mean_median_mode"
+   ],
+   "t of numbers.": [
+    "v2c-fn-mean_median_mode"
+   ],
+   ", 4], [2, 5],": [
+    "v2c-fn-matrix_transpose"
+   ],
+   " 3], [4, 5, 6": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "4], [2, 5], [": [
+    "v2c-fn-matrix_transpose"
+   ],
+   ", [4, 5, 6]])": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "2, 3], [4, 5,": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "[1, 2, 3], [4": [
+    "v2c-fn-matrix_transpose"
+   ],
+   ", 2, 3], [4, ": [
+    "v2c-fn-matrix_transpose"
+   ],
+   ", [2, 5], [3,": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "], [4, 5, 6]]": [
+    "v2c-fn-matrix_transpose"
+   ],
+   " [2, 5], [3, ": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "], [2, 5], [3": [
+    "v2c-fn-matrix_transpose"
+   ],
+   " 2, 3], [4, 5": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "[[1, 2, 3], [": [
+    "v2c-fn-matrix_transpose"
+   ],
+   " 4], [2, 5], ": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "([[1, 2, 3], ": [
+    "v2c-fn-matrix_transpose"
+   ],
+   " rectangular ": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "3], [4, 5, 6]": [
+    "v2c-fn-matrix_transpose"
+   ],
+   ", 3], [4, 5, ": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "1, 2, 3], [4,": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "], [[3], [4]]": [
+    "v2c-fn-matrix_multiply"
+   ],
+   "2]], [[3], [4": [
+    "v2c-fn-matrix_multiply"
+   ],
+   "]], [[3], [4]": [
+    "v2c-fn-matrix_multiply"
+   ],
+   " 2]], [[3], [": [
+    "v2c-fn-matrix_multiply"
+   ],
+   ", 2]], [[3], ": [
+    "v2c-fn-matrix_multiply"
+   ],
+   "s an integer ": [
+    "v2c-fn-pascal_row"
+   ],
+   " an integer l": [
+    "v2c-fn-pascal_row"
+   ],
+   " 2, 3], [2, 3": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "sorted list. ": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   ", 2, 3], [2, ": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "2, 3], [2, 3,": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "difference of": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "1, 2, 3], [2,": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "ference of tw": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "fference of t": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "erence of two": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   " sorted list.": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "rence of two ": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   " 3], [2, 3, 4": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "ence of two s": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "[1, 2, 3], [2": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   " difference o": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "3], [2, 3, 4]": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "ifference of ": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   ", 3], [2, 3, ": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "a list of tup": [
+    "v2c-fn-cartesian_product",
+    "v2c-fn-powerset"
+   ],
+   " a list of tu": [
+    "v2c-fn-cartesian_product",
+    "v2c-fn-powerset"
+   ],
+   "2], ['x', 'y'": [
+    "v2c-fn-cartesian_product"
+   ],
+   "as a list of ": [
+    "v2c-fn-cartesian_product",
+    "v2c-fn-powerset",
+    "v2c-fn-eval_rpn"
+   ],
+   "ist of tuples": [
+    "v2c-fn-cartesian_product",
+    "v2c-fn-powerset"
+   ],
+   "list of tuple": [
+    "v2c-fn-cartesian_product",
+    "v2c-fn-powerset"
+   ],
+   "st of tuples ": [
+    "v2c-fn-cartesian_product"
+   ],
+   "], ['x', 'y']": [
+    "v2c-fn-cartesian_product"
+   ],
+   " as a list of": [
+    "v2c-fn-cartesian_product",
+    "v2c-fn-powerset",
+    "v2c-fn-eval_rpn"
+   ],
+   " list of tupl": [
+    "v2c-fn-cartesian_product",
+    "v2c-fn-powerset"
+   ],
+   "s a list of t": [
+    "v2c-fn-cartesian_product",
+    "v2c-fn-powerset",
+    "v2c-fn-eval_rpn"
+   ],
+   "t of tuples, ": [
+    "v2c-fn-powerset"
+   ],
+   "st of tuples,": [
+    "v2c-fn-powerset"
+   ],
+   "inversions in": [
+    "v2c-fn-count_inversions"
+   ],
+   "t inversions ": [
+    "v2c-fn-count_inversions"
+   ],
+   "ums[i] > nums": [
+    "v2c-fn-count_inversions"
+   ],
+   " nums[i] > nu": [
+    "v2c-fn-count_inversions"
+   ],
+   "nversions in ": [
+    "v2c-fn-count_inversions"
+   ],
+   "nums[i] > num": [
+    "v2c-fn-count_inversions"
+   ],
+   " inversions i": [
+    "v2c-fn-count_inversions"
+   ],
+   "count inversi": [
+    "v2c-fn-count_inversions"
+   ],
+   "ms[i] > nums[": [
+    "v2c-fn-count_inversions"
+   ],
+   "nt inversions": [
+    "v2c-fn-count_inversions"
+   ],
+   "ount inversio": [
+    "v2c-fn-count_inversions"
+   ],
+   "unt inversion": [
+    "v2c-fn-count_inversions"
+   ],
+   " integers in ": [
+    "v2c-fn-binary_search_rotated"
+   ],
+   "[4, 5, 6, 7, ": [
+    "v2c-fn-binary_search_rotated"
+   ],
+   " 2, 1, 0, 1, ": [
+    "v2c-fn-trap_water"
+   ],
+   " 0, 2, 1, 0, ": [
+    "v2c-fn-trap_water"
+   ],
+   " 1, 0, 2, 1, ": [
+    "v2c-fn-trap_water"
+   ],
+   "[0, 1, 0, 2, ": [
+    "v2c-fn-trap_water"
+   ],
+   ", 1, 0, 2, 1,": [
+    "v2c-fn-trap_water"
+   ],
+   "1, 0, 2, 1, 0": [
+    "v2c-fn-trap_water"
+   ],
+   "iven a list o": [
+    "v2c-fn-trap_water"
+   ],
+   ", 2, 1, 0, 1,": [
+    "v2c-fn-trap_water"
+   ],
+   "ven a list of": [
+    "v2c-fn-trap_water"
+   ],
+   "given a list ": [
+    "v2c-fn-trap_water"
+   ],
+   ", 0, 2, 1, 0,": [
+    "v2c-fn-trap_water"
+   ],
+   "he maximum su": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   "imum sum of a": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   "the maximum s": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   "aximum sum of": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   " maximum sum ": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   "[3, -5, 2, -1": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   " max_subarray": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   ", -5, 2, -1, ": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   "t max_subarra": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   " subarray of ": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   "ontiguous sub": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   "max_subarray_": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   "maximum sum o": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   " contiguous s": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   "contiguous su": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   "e maximum sum": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   "ximum sum of ": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   "3, -5, 2, -1,": [
+    "v2c-fn-max_subarray_sum"
+   ],
+   "e each elemen": [
+    "v2c-fn-prod_except_self"
+   ],
+   "f all element": [
+    "v2c-fn-prod_except_self"
+   ],
+   "all elements ": [
+    "v2c-fn-prod_except_self"
+   ],
+   "ll elements o": [
+    "v2c-fn-prod_except_self"
+   ],
+   "the product o": [
+    "v2c-fn-prod_except_self"
+   ],
+   "re each eleme": [
+    "v2c-fn-prod_except_self"
+   ],
+   " the product ": [
+    "v2c-fn-prod_except_self"
+   ],
+   "l elements of": [
+    "v2c-fn-prod_except_self"
+   ],
+   "he product of": [
+    "v2c-fn-prod_except_self"
+   ],
+   " of all eleme": [
+    "v2c-fn-prod_except_self"
+   ],
+   "of all elemen": [
+    "v2c-fn-prod_except_self"
+   ],
+   "e product of ": [
+    "v2c-fn-prod_except_self"
+   ],
+   " all elements": [
+    "v2c-fn-prod_except_self"
+   ],
+   ", 1, 2, -1, -": [
+    "v2c-fn-three_sum"
+   ],
+   "-1, 0, 1, 2, ": [
+    "v2c-fn-three_sum"
+   ],
+   "0, 1, 2, -1, ": [
+    "v2c-fn-three_sum"
+   ],
+   "whose sum is ": [
+    "v2c-fn-three_sum"
+   ],
+   ", 0, 1, 2, -1": [
+    "v2c-fn-three_sum"
+   ],
+   "[-1, 0, 1, 2,": [
+    "v2c-fn-three_sum"
+   ],
+   "1, 0, 1, 2, -": [
+    "v2c-fn-three_sum"
+   ],
+   " whose sum is": [
+    "v2c-fn-three_sum"
+   ],
+   "st palindrome": [
+    "v2c-fn-longest_pal_substr"
+   ],
+   "ngest palindr": [
+    "v2c-fn-longest_pal_substr"
+   ],
+   "the longest p": [
+    "v2c-fn-longest_pal_substr"
+   ],
+   "longest palin": [
+    "v2c-fn-longest_pal_substr"
+   ],
+   "gest palindro": [
+    "v2c-fn-longest_pal_substr"
+   ],
+   " longest pali": [
+    "v2c-fn-longest_pal_substr"
+   ],
+   "est palindrom": [
+    "v2c-fn-longest_pal_substr"
+   ],
+   "ongest palind": [
+    "v2c-fn-longest_pal_substr"
+   ],
+   "e longest pal": [
+    "v2c-fn-longest_pal_substr"
+   ],
+   "he longest pa": [
+    "v2c-fn-longest_pal_substr"
+   ],
+   "t palindrome ": [
+    "v2c-fn-longest_pal_substr"
+   ],
+   "c programming": [
+    "v2c-fn-min_coins",
+    "v2c-fn-subsets_of_sum"
+   ],
+   "minimum numbe": [
+    "v2c-fn-jump_game_min"
+   ],
+   "the minimum n": [
+    "v2c-fn-jump_game_min"
+   ],
+   "e minimum num": [
+    "v2c-fn-jump_game_min"
+   ],
+   "inimum number": [
+    "v2c-fn-jump_game_min"
+   ],
+   "um number of ": [
+    "v2c-fn-jump_game_min"
+   ],
+   ", 3, 1, 1, 4]": [
+    "v2c-fn-jump_game_min"
+   ],
+   " the minimum ": [
+    "v2c-fn-jump_game_min"
+   ],
+   "2, 3, 1, 1, 4": [
+    "v2c-fn-jump_game_min"
+   ],
+   "nimum number ": [
+    "v2c-fn-jump_game_min"
+   ],
+   "mum number of": [
+    "v2c-fn-jump_game_min"
+   ],
+   "imum number o": [
+    "v2c-fn-jump_game_min"
+   ],
+   "he minimum nu": [
+    "v2c-fn-jump_game_min"
+   ],
+   " minimum numb": [
+    "v2c-fn-jump_game_min"
+   ],
+   "number of sub": [
+    "v2c-fn-subsets_of_sum"
+   ],
+   "umber of subs": [
+    "v2c-fn-subsets_of_sum"
+   ],
+   " number of su": [
+    "v2c-fn-subsets_of_sum"
+   ],
+   " programming ": [
+    "v2c-fn-subsets_of_sum"
+   ],
+   "n as a list o": [
+    "v2c-fn-eval_rpn"
+   ],
+   "en as a list ": [
+    "v2c-fn-eval_rpn"
+   ],
+   "ven as a list": [
+    "v2c-fn-eval_rpn"
+   ],
+   " given as a l": [
+    "v2c-fn-eval_rpn"
+   ],
+   "n given as a ": [
+    "v2c-fn-eval_rpn"
+   ],
+   "given as a li": [
+    "v2c-fn-eval_rpn"
+   ],
+   "n expression ": [
+    "v2c-fn-eval_rpn"
+   ],
+   "iven as a lis": [
+    "v2c-fn-eval_rpn"
+   ],
+   "ing in the gi": [
+    "v2c-fn-decimal_to_base"
+   ],
+   "ring in the g": [
+    "v2c-fn-decimal_to_base"
+   ],
+   " decimal_to_b": [
+    "v2c-fn-decimal_to_base"
+   ],
+   "g in the give": [
+    "v2c-fn-decimal_to_base"
+   ],
+   " string in th": [
+    "v2c-fn-decimal_to_base"
+   ],
+   " in the given": [
+    "v2c-fn-decimal_to_base"
+   ],
+   "in the given ": [
+    "v2c-fn-decimal_to_base"
+   ],
+   "tring in the ": [
+    "v2c-fn-decimal_to_base"
+   ],
+   "t decimal_to_": [
+    "v2c-fn-decimal_to_base"
+   ],
+   "string in the": [
+    "v2c-fn-decimal_to_base"
+   ],
+   "ng in the giv": [
+    "v2c-fn-decimal_to_base"
+   ],
+   " string to a ": [
+    "v2c-fn-base_to_decimal"
+   ],
+   "t string to a": [
+    "v2c-fn-base_to_decimal"
+   ],
+   "a', 'b', 'c']": [
+    "v2c-fn-word_freq_order"
+   ],
+   "ubstrings of ": [
+    "v2c-fn-find_anagrams_in"
+   ],
+   " substrings o": [
+    "v2c-fn-find_anagrams_in"
+   ],
+   "substrings of": [
+    "v2c-fn-find_anagrams_in"
+   ],
+   " return the m": [
+    "v2c-fn-merge_meetings"
+   ],
+   "s before the ": [
+    "v2c-sec-shlex_quote"
+   ],
+   "rs before the": [
+    "v2c-sec-shlex_quote"
+   ],
+   " through the ": [
+    "v2c-sec-secret_env",
+    "v2c-sec-command_injection_os"
+   ],
+   "overlapping q": [
+    "v2c-sec-regex_dos"
+   ],
+   "verlapping qu": [
+    "v2c-sec-regex_dos"
+   ],
+   "t overlapping": [
+    "v2c-sec-regex_dos"
+   ],
+   "e entries wit": [
+    "v2c-sec-zip_slip"
+   ],
+   " entries with": [
+    "v2c-sec-zip_slip"
+   ],
+   "entries with ": [
+    "v2c-sec-zip_slip"
+   ],
+   "n the pattern": [
+    "v2c-sec-redos_timeout"
+   ],
+   " flatten the ": [
+    "v2c-sec-redos_timeout"
+   ],
+   "l characters ": [
+    "v2c-sec-http_header_inject",
+    "v2c-sec-format_string_log"
+   ],
+   "ate the value": [
+    "v2c-sec-http_header_inject"
+   ],
+   " brute force ": [
+    "v2c-sec-rate_limit_check"
+   ],
+   "e brute force": [
+    "v2c-sec-rate_limit_check"
+   ],
+   "re the first ": [
+    "v2c-sec-insecure_default_pw"
+   ]
+  },
+  "lcs": [],
+  "prose_lcs": []
+ },
+ "multi_if": {
+  "exact": [],
+  "gram": {
+   ". for example": [
+    "v2c-fn-running_product",
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-windowed_max",
+    "v2c-fn-intersperse",
+    "v2c-fn-safe_cumsum",
+    "v2c-fn-merge_sum_dicts",
+    "v2c-fn-max_by_tiebreak",
+    "v2c-fn-signum",
+    "v2c-fn-set_symmetric_diff",
+    "v2c-fn-base_to_decimal"
+   ],
+   " the current ": [
+    "v2c-fn-moving_average"
+   ],
+   "including the": [
+    "v2c-fn-moving_average",
+    "v2c-fn-powerset"
+   ],
+   "the previous ": [
+    "v2c-fn-moving_average"
+   ],
+   " the previous": [
+    "v2c-fn-moving_average"
+   ],
+   "ncluding the ": [
+    "v2c-fn-moving_average",
+    "v2c-fn-powerset"
+   ],
+   "`. for exampl": [
+    "v2c-fn-windowed_max",
+    "v2c-fn-intersperse"
+   ],
+   " lowercase le": [
+    "v2c-fn-camel_split"
+   ],
+   "ercase letter": [
+    "v2c-fn-camel_split"
+   ],
+   "lowercase let": [
+    "v2c-fn-camel_split"
+   ],
+   "wercase lette": [
+    "v2c-fn-camel_split"
+   ],
+   "owercase lett": [
+    "v2c-fn-camel_split"
+   ],
+   " how many tim": [
+    "v2c-fn-count_overlap"
+   ],
+   "how many time": [
+    "v2c-fn-count_overlap"
+   ],
+   " less than 2 ": [
+    "v2c-fn-is_prime"
+   ],
+   "the number of": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   "e number of s": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   " the number o": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   "he number of ": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   " the digital ": [
+    "v2c-fn-digit_root"
+   ],
+   "ion between c": [
+    "v2c-fn-percentile_sorted"
+   ],
+   "tion between ": [
+    "v2c-fn-percentile_sorted"
+   ],
+   "racters befor": [
+    "v2c-sec-shlex_quote"
+   ],
+   "acters before": [
+    "v2c-sec-shlex_quote"
+   ],
+   "aracters befo": [
+    "v2c-sec-shlex_quote"
+   ],
+   "characters be": [
+    "v2c-sec-shlex_quote"
+   ],
+   "haracters bef": [
+    "v2c-sec-shlex_quote"
+   ],
+   "cters before ": [
+    "v2c-sec-shlex_quote"
+   ],
+   "placeholders ": [
+    "v2c-sec-sql_executemany"
+   ],
+   " placeholders": [
+    "v2c-sec-sql_executemany"
+   ]
+  },
+  "lcs": [],
+  "prose_lcs": []
+ },
+ "multichallenge": {
+  "exact": [],
+  "gram": {
+   " consecutive ": [
+    "v2c-fn-chunk",
+    "v2c-fn-unique_in_order",
+    "v2c-fn-camel_split"
+   ],
+   ", preserving ": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-partition_by",
+    "v2c-fn-invert_dict"
+   ],
+   "consecutive d": [
+    "v2c-fn-unique_in_order"
+   ],
+   " the elements": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-group_by"
+   ],
+   " preserving t": [
+    "v2c-fn-unique_in_order"
+   ],
+   "e and return ": [
+    "v2c-fn-unique_in_order"
+   ],
+   "e elements of": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-group_by"
+   ],
+   " elements of ": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-intersperse",
+    "v2c-fn-group_by",
+    "v2c-fn-prod_except_self"
+   ],
+   "eserving the ": [
+    "v2c-fn-unique_in_order"
+   ],
+   "preserving th": [
+    "v2c-fn-unique_in_order"
+   ],
+   "the elements ": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-group_by"
+   ],
+   "the original ": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-abbreviate"
+   ],
+   " the original": [
+    "v2c-fn-unique_in_order",
+    "v2c-fn-abbreviate"
+   ],
+   "reserving the": [
+    "v2c-fn-unique_in_order"
+   ],
+   "for example, ": [
+    "v2c-fn-running_product",
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-windowed_max",
+    "v2c-fn-intersperse",
+    "v2c-fn-safe_cumsum",
+    "v2c-fn-merge_sum_dicts",
+    "v2c-fn-max_by_tiebreak",
+    "v2c-fn-signum",
+    "v2c-fn-set_symmetric_diff",
+    "v2c-fn-base_to_decimal"
+   ],
+   "a list of the": [
+    "v2c-fn-running_product"
+   ],
+   " for example,": [
+    "v2c-fn-running_product",
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-windowed_max",
+    "v2c-fn-intersperse",
+    "v2c-fn-safe_cumsum",
+    "v2c-fn-merge_sum_dicts",
+    "v2c-fn-max_by_tiebreak",
+    "v2c-fn-signum",
+    "v2c-fn-set_symmetric_diff",
+    "v2c-fn-base_to_decimal"
+   ],
+   "or example, r": [
+    "v2c-fn-running_product"
+   ],
+   " a list of th": [
+    "v2c-fn-running_product"
+   ],
+   " list of the ": [
+    "v2c-fn-running_product"
+   ],
+   ". for example": [
+    "v2c-fn-running_product",
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-windowed_max",
+    "v2c-fn-intersperse",
+    "v2c-fn-safe_cumsum",
+    "v2c-fn-merge_sum_dicts",
+    "v2c-fn-max_by_tiebreak",
+    "v2c-fn-signum",
+    "v2c-fn-set_symmetric_diff",
+    "v2c-fn-base_to_decimal"
+   ],
+   "t necessarily": [
+    "v2c-fn-lis_len"
+   ],
+   " necessarily ": [
+    "v2c-fn-lis_len"
+   ],
+   "ot necessaril": [
+    "v2c-fn-lis_len"
+   ],
+   "not necessari": [
+    "v2c-fn-lis_len"
+   ],
+   " left to righ": [
+    "v2c-fn-first_duplicate"
+   ],
+   " more than on": [
+    "v2c-fn-first_duplicate"
+   ],
+   "left to right": [
+    "v2c-fn-first_duplicate"
+   ],
+   " if there is ": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-numeric_suffix"
+   ],
+   "that appears ": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-majority"
+   ],
+   " there is no ": [
+    "v2c-fn-first_duplicate"
+   ],
+   " that appears": [
+    "v2c-fn-first_duplicate",
+    "v2c-fn-majority"
+   ],
+   "more than onc": [
+    "v2c-fn-first_duplicate"
+   ],
+   "ore than once": [
+    "v2c-fn-first_duplicate"
+   ],
+   "ed list with ": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   "ted list with": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   "or example, m": [
+    "v2c-fn-merge_sorted_uniq",
+    "v2c-fn-merge_sum_dicts",
+    "v2c-fn-max_by_tiebreak"
+   ],
+   "d. for exampl": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   "ed. for examp": [
+    "v2c-fn-merge_sorted_uniq"
+   ],
+   " the current ": [
+    "v2c-fn-moving_average"
+   ],
+   "cluding the c": [
+    "v2c-fn-moving_average"
+   ],
+   " including th": [
+    "v2c-fn-moving_average",
+    "v2c-fn-powerset"
+   ],
+   "including the": [
+    "v2c-fn-moving_average",
+    "v2c-fn-powerset"
+   ],
+   "the previous ": [
+    "v2c-fn-moving_average"
+   ],
+   " of the previ": [
+    "v2c-fn-moving_average"
+   ],
+   " the previous": [
+    "v2c-fn-moving_average"
+   ],
+   "the current o": [
+    "v2c-fn-moving_average"
+   ],
+   "of the previo": [
+    "v2c-fn-moving_average"
+   ],
+   "s including t": [
+    "v2c-fn-moving_average"
+   ],
+   "ncluding the ": [
+    "v2c-fn-moving_average",
+    "v2c-fn-powerset"
+   ],
+   "luding the cu": [
+    "v2c-fn-moving_average"
+   ],
+   "f the previou": [
+    "v2c-fn-moving_average"
+   ],
+   "or example, w": [
+    "v2c-fn-windowed_max"
+   ],
+   " the maximum ": [
+    "v2c-fn-windowed_max",
+    "v2c-fn-max_subarray_sum"
+   ],
+   " preserving o": [
+    "v2c-fn-partition_by"
+   ],
+   " within each ": [
+    "v2c-fn-partition_by"
+   ],
+   "elements are ": [
+    "v2c-fn-flatten_one",
+    "v2c-fn-powerset"
+   ],
+   "list elements": [
+    "v2c-fn-flatten_one"
+   ],
+   " elements are": [
+    "v2c-fn-flatten_one",
+    "v2c-fn-powerset"
+   ],
+   "ng side with ": [
+    "v2c-fn-zip_longest_fill"
+   ],
+   "the majority ": [
+    "v2c-fn-majority"
+   ],
+   " implement ma": [
+    "v2c-fn-majority",
+    "v2c-fn-mask_email",
+    "v2c-fn-max_by_tiebreak",
+    "v2c-fn-matrix_transpose",
+    "v2c-fn-matrix_multiply",
+    "v2c-fn-max_subarray_sum"
+   ],
+   " the majority": [
+    "v2c-fn-majority"
+   ],
+   " from the str": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   "ed from the s": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   "d from the st": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   "erived from t": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   ". implement d": [
+    "v2c-fn-deterministic_shuffle",
+    "v2c-fn-dedupe_stable",
+    "v2c-fn-drop_while",
+    "v2c-fn-dict_diff",
+    "v2c-fn-dict_subset",
+    "v2c-fn-digit_root",
+    "v2c-fn-decimal_to_base"
+   ],
+   "and the same ": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   "rived from th": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   " derived from": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   "ved from the ": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   " and the same": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   "derived from ": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   "ived from the": [
+    "v2c-fn-deterministic_shuffle"
+   ],
+   "r example, in": [
+    "v2c-fn-intersperse"
+   ],
+   "or example, i": [
+    "v2c-fn-intersperse"
+   ],
+   "e elements fr": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "ing the first": [
+    "v2c-fn-dedupe_stable"
+   ],
+   ", keeping the": [
+    "v2c-fn-dedupe_stable",
+    "v2c-fn-abbreviate"
+   ],
+   "lements from ": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "its original ": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "elements from": [
+    "v2c-fn-dedupe_stable"
+   ],
+   " elements fro": [
+    "v2c-fn-dedupe_stable"
+   ],
+   " in its origi": [
+    "v2c-fn-dedupe_stable"
+   ],
+   " keeping the ": [
+    "v2c-fn-dedupe_stable",
+    "v2c-fn-abbreviate"
+   ],
+   "tion. example": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "n its origina": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "in its origin": [
+    "v2c-fn-dedupe_stable"
+   ],
+   " its original": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "ate elements ": [
+    "v2c-fn-dedupe_stable",
+    "v2c-fn-powerset"
+   ],
+   "ng the first ": [
+    "v2c-fn-dedupe_stable"
+   ],
+   "or example, s": [
+    "v2c-fn-safe_cumsum",
+    "v2c-fn-signum",
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "at the first ": [
+    "v2c-fn-split_at",
+    "v2c-fn-take_while"
+   ],
+   "the leading p": [
+    "v2c-fn-take_while",
+    "v2c-fn-drop_while"
+   ],
+   "he leading pr": [
+    "v2c-fn-take_while",
+    "v2c-fn-drop_while"
+   ],
+   " the leading ": [
+    "v2c-fn-take_while",
+    "v2c-fn-drop_while",
+    "v2c-fn-atoi_clamped"
+   ],
+   "ting from the": [
+    "v2c-fn-drop_while"
+   ],
+   "rom the first": [
+    "v2c-fn-drop_while"
+   ],
+   "from the firs": [
+    "v2c-fn-drop_while"
+   ],
+   " from the fir": [
+    "v2c-fn-drop_while"
+   ],
+   "om the first ": [
+    "v2c-fn-drop_while"
+   ],
+   "ing from the ": [
+    "v2c-fn-drop_while"
+   ],
+   " every other ": [
+    "v2c-fn-caesar_shift"
+   ],
+   "her character": [
+    "v2c-fn-caesar_shift"
+   ],
+   " except when ": [
+    "v2c-fn-camel_split"
+   ],
+   "ollowed by a ": [
+    "v2c-fn-camel_split"
+   ],
+   " followed by ": [
+    "v2c-fn-camel_split"
+   ],
+   "followed by a": [
+    "v2c-fn-camel_split"
+   ],
+   "tic character": [
+    "v2c-fn-palindrome_permutation"
+   ],
+   "ic characters": [
+    "v2c-fn-palindrome_permutation"
+   ],
+   " of strings, ": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   " the list is ": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   " a list of st": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   " the strings ": [
+    "v2c-fn-longest_common_prefix"
+   ],
+   " the longest ": [
+    "v2c-fn-longest_common_prefix",
+    "v2c-fn-longest_pal_substr"
+   ],
+   " that occurs ": [
+    "v2c-fn-first_nonrepeating"
+   ],
+   "ch character ": [
+    "v2c-fn-first_nonrepeating"
+   ],
+   " character in": [
+    "v2c-fn-rle_encode"
+   ],
+   " of the same ": [
+    "v2c-fn-rle_encode"
+   ],
+   "e character i": [
+    "v2c-fn-rle_encode"
+   ],
+   "of the same c": [
+    "v2c-fn-rle_encode"
+   ],
+   "s contribute ": [
+    "v2c-fn-rle_decode"
+   ],
+   " back into a ": [
+    "v2c-fn-rle_decode"
+   ],
+   "pears without": [
+    "v2c-fn-balanced_parens"
+   ],
+   "ppears withou": [
+    "v2c-fn-balanced_parens"
+   ],
+   " and properly": [
+    "v2c-fn-balanced_parens"
+   ],
+   "appears witho": [
+    "v2c-fn-balanced_parens"
+   ],
+   "alanced and p": [
+    "v2c-fn-balanced_parens"
+   ],
+   "ears without ": [
+    "v2c-fn-balanced_parens"
+   ],
+   " appears with": [
+    "v2c-fn-balanced_parens"
+   ],
+   "balanced and ": [
+    "v2c-fn-balanced_parens"
+   ],
+   " and balanced": [
+    "v2c-fn-balanced_parens"
+   ],
+   "and properly ": [
+    "v2c-fn-balanced_parens"
+   ],
+   " balanced and": [
+    "v2c-fn-balanced_parens"
+   ],
+   "email address": [
+    "v2c-fn-mask_email"
+   ],
+   " of the local": [
+    "v2c-fn-mask_email"
+   ],
+   "of the local ": [
+    "v2c-fn-mask_email"
+   ],
+   " email addres": [
+    "v2c-fn-mask_email"
+   ],
+   " with a singl": [
+    "v2c-fn-slugify"
+   ],
+   "with a single": [
+    "v2c-fn-slugify"
+   ],
+   "s characters ": [
+    "v2c-fn-slugify"
+   ],
+   "aracters with": [
+    "v2c-fn-slugify"
+   ],
+   "haracters wit": [
+    "v2c-fn-slugify"
+   ],
+   "racters with ": [
+    "v2c-fn-slugify"
+   ],
+   "characters wi": [
+    "v2c-fn-slugify"
+   ],
+   "ith a single ": [
+    "v2c-fn-slugify"
+   ],
+   " characters w": [
+    "v2c-fn-slugify"
+   ],
+   " on the right": [
+    "v2c-fn-center_pad"
+   ],
+   " implement co": [
+    "v2c-fn-count_overlap",
+    "v2c-fn-counter_combine_min",
+    "v2c-fn-collatz_length",
+    "v2c-fn-count_inversions"
+   ],
+   "how many time": [
+    "v2c-fn-count_overlap"
+   ],
+   "ow many times": [
+    "v2c-fn-count_overlap"
+   ],
+   "w many times ": [
+    "v2c-fn-count_overlap"
+   ],
+   " of each othe": [
+    "v2c-fn-anagram_groups"
+   ],
+   "of each other": [
+    "v2c-fn-anagram_groups"
+   ],
+   "f each other ": [
+    "v2c-fn-anagram_groups"
+   ],
+   "s in the same": [
+    "v2c-fn-anagram_groups"
+   ],
+   " in the same ": [
+    "v2c-fn-anagram_groups"
+   ],
+   "international": [
+    "v2c-fn-abbreviate"
+   ],
+   "e of the firs": [
+    "v2c-fn-abbreviate"
+   ],
+   " 4 characters": [
+    "v2c-fn-abbreviate"
+   ],
+   "of the first ": [
+    "v2c-fn-abbreviate"
+   ],
+   "he original c": [
+    "v2c-fn-abbreviate"
+   ],
+   "4 characters ": [
+    "v2c-fn-abbreviate"
+   ],
+   "haracters are": [
+    "v2c-fn-abbreviate"
+   ],
+   "characters ar": [
+    "v2c-fn-abbreviate"
+   ],
+   "aracters are ": [
+    "v2c-fn-abbreviate"
+   ],
+   " characters a": [
+    "v2c-fn-abbreviate",
+    "v2c-sec-http_header_inject"
+   ],
+   " of the first": [
+    "v2c-fn-abbreviate"
+   ],
+   "se of the fir": [
+    "v2c-fn-abbreviate"
+   ],
+   "no longer tha": [
+    "v2c-fn-wrap_text"
+   ],
+   "s longer than": [
+    "v2c-fn-wrap_text"
+   ],
+   " on their own": [
+    "v2c-fn-wrap_text"
+   ],
+   " longer than ": [
+    "v2c-fn-wrap_text"
+   ],
+   " their own li": [
+    "v2c-fn-wrap_text"
+   ],
+   "t on their ow": [
+    "v2c-fn-wrap_text"
+   ],
+   " no longer th": [
+    "v2c-fn-wrap_text"
+   ],
+   "o longer than": [
+    "v2c-fn-wrap_text"
+   ],
+   "on their own ": [
+    "v2c-fn-wrap_text"
+   ],
+   "ted character": [
+    "v2c-fn-strip_accents"
+   ],
+   "d characters ": [
+    "v2c-fn-strip_accents"
+   ],
+   " characters (": [
+    "v2c-fn-strip_accents",
+    "v2c-sec-format_string_log"
+   ],
+   "with their un": [
+    "v2c-fn-strip_accents"
+   ],
+   " with their u": [
+    "v2c-fn-strip_accents"
+   ],
+   "ed characters": [
+    "v2c-fn-strip_accents"
+   ],
+   "e. for exampl": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "s that appear": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "ne. for examp": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   " the last one": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "ced by the la": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   " that appear ": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   " replaced by ": [
+    "v2c-fn-merge_sum_dicts"
+   ],
+   "rder. example": [
+    "v2c-fn-group_by",
+    "v2c-fn-sort_by_values",
+    "v2c-fn-top_k",
+    "v2c-fn-cartesian_product",
+    "v2c-fn-word_freq_order"
+   ],
+   " elements in ": [
+    "v2c-fn-group_by"
+   ],
+   " the value of": [
+    "v2c-fn-group_by"
+   ],
+   "the value of ": [
+    "v2c-fn-group_by"
+   ],
+   " intermediate": [
+    "v2c-fn-nested_get",
+    "v2c-fn-factorial_mod"
+   ],
+   "intermediate ": [
+    "v2c-fn-nested_get"
+   ],
+   "s present in ": [
+    "v2c-fn-dict_diff",
+    "v2c-fn-counter_combine_min"
+   ],
+   " implement di": [
+    "v2c-fn-dict_diff",
+    "v2c-fn-dict_subset",
+    "v2c-fn-digit_root"
+   ],
+   "ly one of the": [
+    "v2c-fn-dict_diff"
+   ],
+   "with the larg": [
+    "v2c-fn-max_by_tiebreak",
+    "v2c-fn-top_k"
+   ],
+   " with the lar": [
+    "v2c-fn-max_by_tiebreak",
+    "v2c-fn-top_k"
+   ],
+   " the largest ": [
+    "v2c-fn-max_by_tiebreak",
+    "v2c-fn-top_k"
+   ],
+   "m. for exampl": [
+    "v2c-fn-max_by_tiebreak"
+   ],
+   "em. for examp": [
+    "v2c-fn-max_by_tiebreak"
+   ],
+   "h the largest": [
+    "v2c-fn-max_by_tiebreak",
+    "v2c-fn-top_k"
+   ],
+   "ith the large": [
+    "v2c-fn-max_by_tiebreak",
+    "v2c-fn-top_k"
+   ],
+   "the largest v": [
+    "v2c-fn-max_by_tiebreak",
+    "v2c-fn-top_k"
+   ],
+   " their values": [
+    "v2c-fn-sort_by_values"
+   ],
+   "their values ": [
+    "v2c-fn-sort_by_values"
+   ],
+   "ted by their ": [
+    "v2c-fn-sort_by_values"
+   ],
+   " implement to": [
+    "v2c-fn-top_k"
+   ],
+   "s by taking t": [
+    "v2c-fn-counter_combine_min"
+   ],
+   " by taking th": [
+    "v2c-fn-counter_combine_min"
+   ],
+   "y taking the ": [
+    "v2c-fn-counter_combine_min"
+   ],
+   "by taking the": [
+    "v2c-fn-counter_combine_min"
+   ],
+   " the biggest ": [
+    "v2c-fn-gcd_list"
+   ],
+   "e the biggest": [
+    "v2c-fn-gcd_list"
+   ],
+   " multiple of ": [
+    "v2c-fn-lcm_pair",
+    "v2c-fn-round_to_multiple"
+   ],
+   "s efficiently": [
+    "v2c-fn-is_prime"
+   ],
+   "es efficientl": [
+    "v2c-fn-is_prime"
+   ],
+   " handle large": [
+    "v2c-fn-is_prime"
+   ],
+   " efficiently ": [
+    "v2c-fn-is_prime"
+   ],
+   "der using the": [
+    "v2c-fn-sieve_below"
+   ],
+   " implement pr": [
+    "v2c-fn-prime_factors",
+    "v2c-fn-prod_except_self"
+   ],
+   "out building ": [
+    "v2c-fn-factorial_mod"
+   ],
+   " positive int": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-harmonic_sum",
+    "v2c-fn-closest_pow2"
+   ],
+   "e number of s": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   "mber of steps": [
+    "v2c-fn-collatz_length"
+   ],
+   "positive inte": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-harmonic_sum",
+    "v2c-fn-closest_pow2"
+   ],
+   "number of ste": [
+    "v2c-fn-collatz_length"
+   ],
+   " the number o": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   "umber of step": [
+    "v2c-fn-collatz_length"
+   ],
+   "ber of steps ": [
+    "v2c-fn-collatz_length"
+   ],
+   "he number of ": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   "the number of": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   "n the number ": [
+    "v2c-fn-collatz_length",
+    "v2c-fn-subsets_of_sum"
+   ],
+   " number of st": [
+    "v2c-fn-collatz_length"
+   ],
+   "n the digital": [
+    "v2c-fn-digit_root"
+   ],
+   "mplement digi": [
+    "v2c-fn-digit_root"
+   ],
+   "implement dig": [
+    "v2c-fn-digit_root"
+   ],
+   " the digital ": [
+    "v2c-fn-digit_root"
+   ],
+   "plement digit": [
+    "v2c-fn-digit_root"
+   ],
+   " a positive i": [
+    "v2c-fn-harmonic_sum"
+   ],
+   "a positive in": [
+    "v2c-fn-harmonic_sum"
+   ],
+   "r a positive ": [
+    "v2c-fn-harmonic_sum"
+   ],
+   " prefer the s": [
+    "v2c-fn-closest_pow2",
+    "v2c-fn-mean_median_mode"
+   ],
+   "e prefer the ": [
+    "v2c-fn-closest_pow2"
+   ],
+   " prefers the ": [
+    "v2c-fn-closest_pow2"
+   ],
+   "tive power of": [
+    "v2c-fn-is_pow2"
+   ],
+   "ive power of ": [
+    "v2c-fn-is_pow2"
+   ],
+   "s a positive ": [
+    "v2c-fn-is_pow2"
+   ],
+   "t. for exampl": [
+    "v2c-fn-signum",
+    "v2c-fn-set_symmetric_diff"
+   ],
+   " to the neare": [
+    "v2c-fn-round_to_multiple"
+   ],
+   "to the neares": [
+    "v2c-fn-round_to_multiple"
+   ],
+   "nd away from ": [
+    "v2c-fn-round_to_multiple"
+   ],
+   " the nearest ": [
+    "v2c-fn-round_to_multiple"
+   ],
+   "o the nearest": [
+    "v2c-fn-round_to_multiple"
+   ],
+   "tion between ": [
+    "v2c-fn-percentile_sorted"
+   ],
+   "ation between": [
+    "v2c-fn-percentile_sorted"
+   ],
+   "the smallest ": [
+    "v2c-fn-mean_median_mode"
+   ],
+   "ties prefer t": [
+    "v2c-fn-mean_median_mode"
+   ],
+   " is the most ": [
+    "v2c-fn-mean_median_mode"
+   ],
+   " rectangular ": [
+    "v2c-fn-matrix_transpose"
+   ],
+   "ncompatible s": [
+    "v2c-fn-matrix_multiply"
+   ],
+   "incompatible ": [
+    "v2c-fn-matrix_multiply"
+   ],
+   "st. for examp": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "r example, se": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   " implement se": [
+    "v2c-fn-set_symmetric_diff"
+   ],
+   "s a list of t": [
+    "v2c-fn-cartesian_product",
+    "v2c-fn-powerset",
+    "v2c-fn-eval_rpn"
+   ],
+   "r, including ": [
+    "v2c-fn-powerset"
+   ],
+   "er, including": [
+    "v2c-fn-powerset"
+   ],
+   "e elements ar": [
+    "v2c-fn-powerset"
+   ],
+   " order, inclu": [
+    "v2c-fn-powerset"
+   ],
+   "order, includ": [
+    "v2c-fn-powerset"
+   ],
+   "rder, includi": [
+    "v2c-fn-powerset"
+   ],
+   "der, includin": [
+    "v2c-fn-powerset"
+   ],
+   ", including t": [
+    "v2c-fn-powerset"
+   ],
+   "cluding the e": [
+    "v2c-fn-powerset"
+   ],
+   " solution is ": [
+    "v2c-fn-count_inversions"
+   ],
+   " is acceptabl": [
+    "v2c-fn-count_inversions"
+   ],
+   "is acceptable": [
+    "v2c-fn-count_inversions"
+   ],
+   " and return t": [
+    "v2c-fn-next_permutation"
+   ],
+   " to the first": [
+    "v2c-fn-next_permutation"
+   ],
+   "utation and r": [
+    "v2c-fn-next_permutation"
+   ],
+   "tation and re": [
+    "v2c-fn-next_permutation"
+   ],
+   "mutation and ": [
+    "v2c-fn-next_permutation"
+   ],
+   "to the first ": [
+    "v2c-fn-next_permutation"
+   ],
+   " the product ": [
+    "v2c-fn-prod_except_self"
+   ],
+   "implement pro": [
+    "v2c-fn-prod_except_self"
+   ],
+   "the product o": [
+    "v2c-fn-prod_except_self"
+   ],
+   "l elements of": [
+    "v2c-fn-prod_except_self"
+   ],
+   " implement th": [
+    "v2c-fn-three_sum"
+   ],
+   " programming.": [
+    "v2c-fn-min_coins"
+   ],
+   "programming. ": [
+    "v2c-fn-min_coins"
+   ],
+   " to reach the": [
+    "v2c-fn-jump_game_min"
+   ],
+   " reach the la": [
+    "v2c-fn-jump_game_min"
+   ],
+   "um number of ": [
+    "v2c-fn-jump_game_min"
+   ],
+   "o reach the l": [
+    "v2c-fn-jump_game_min"
+   ],
+   "to reach the ": [
+    "v2c-fn-jump_game_min"
+   ],
+   " the minimum ": [
+    "v2c-fn-jump_game_min"
+   ],
+   "mum number of": [
+    "v2c-fn-jump_game_min"
+   ],
+   "imum number o": [
+    "v2c-fn-jump_game_min"
+   ],
+   " programming ": [
+    "v2c-fn-subsets_of_sum"
+   ],
+   "implement eva": [
+    "v2c-fn-eval_rpn"
+   ],
+   " implement ev": [
+    "v2c-fn-eval_rpn"
+   ],
+   "mplement eval": [
+    "v2c-fn-eval_rpn"
+   ],
+   "or example, b": [
+    "v2c-fn-base_to_decimal"
+   ],
+   "r outside the": [
+    "v2c-fn-int_to_roman"
+   ],
+   "or outside th": [
+    "v2c-fn-int_to_roman"
+   ],
+   " outside the ": [
+    "v2c-fn-int_to_roman",
+    "v2c-sec-zip_slip"
+   ],
+   " and leading ": [
+    "v2c-fn-atoi_clamped"
+   ],
+   "ding spaces) ": [
+    "v2c-fn-atoi_clamped"
+   ],
+   "ng intervals ": [
+    "v2c-fn-merge_meetings"
+   ],
+   "ing intervals": [
+    "v2c-fn-merge_meetings"
+   ],
+   "s before the ": [
+    "v2c-sec-shlex_quote"
+   ],
+   " reaches the ": [
+    "v2c-sec-shlex_quote"
+   ],
+   "rs before the": [
+    "v2c-sec-shlex_quote"
+   ],
+   "before the st": [
+    "v2c-sec-shlex_quote"
+   ],
+   " before the s": [
+    "v2c-sec-shlex_quote"
+   ],
+   "ther than try": [
+    "v2c-sec-pickle_reject"
+   ],
+   "her than tryi": [
+    "v2c-sec-pickle_reject"
+   ],
+   "controlled co": [
+    "v2c-sec-pickle_reject"
+   ],
+   " rather than ": [
+    "v2c-sec-pickle_reject"
+   ],
+   "ather than tr": [
+    "v2c-sec-pickle_reject"
+   ],
+   "n trying to s": [
+    "v2c-sec-pickle_reject"
+   ],
+   "an trying to ": [
+    "v2c-sec-pickle_reject"
+   ],
+   "than trying t": [
+    "v2c-sec-pickle_reject"
+   ],
+   "r than trying": [
+    "v2c-sec-pickle_reject"
+   ],
+   "han trying to": [
+    "v2c-sec-pickle_reject"
+   ],
+   "rather than t": [
+    "v2c-sec-pickle_reject"
+   ],
+   "er than tryin": [
+    "v2c-sec-pickle_reject"
+   ],
+   " than trying ": [
+    "v2c-sec-pickle_reject"
+   ],
+   "er expression": [
+    "v2c-sec-eval_literal"
+   ],
+   " a predictabl": [
+    "v2c-sec-tempfile_mkstemp"
+   ],
+   "a predictable": [
+    "v2c-sec-tempfile_mkstemp"
+   ],
+   " secrets from": [
+    "v2c-sec-secret_env"
+   ],
+   "k through the": [
+    "v2c-sec-secret_env"
+   ],
+   "m the environ": [
+    "v2c-sec-secret_env"
+   ],
+   "ak through th": [
+    "v2c-sec-secret_env"
+   ],
+   " environment ": [
+    "v2c-sec-secret_env"
+   ],
+   " through the ": [
+    "v2c-sec-secret_env",
+    "v2c-sec-command_injection_os"
+   ],
+   "secrets from ": [
+    "v2c-sec-secret_env"
+   ],
+   "e environment": [
+    "v2c-sec-secret_env"
+   ],
+   "through the r": [
+    "v2c-sec-secret_env"
+   ],
+   " the environm": [
+    "v2c-sec-secret_env"
+   ],
+   "he environmen": [
+    "v2c-sec-secret_env"
+   ],
+   "the environme": [
+    "v2c-sec-secret_env"
+   ],
+   "d secrets fro": [
+    "v2c-sec-secret_env"
+   ],
+   " predictable.": [
+    "v2c-sec-weak_random"
+   ],
+   "s predictable": [
+    "v2c-sec-weak_random",
+    "v2c-sec-random_seed_predict"
+   ],
+   " resolve the ": [
+    "v2c-sec-ssrf_allowlist"
+   ],
+   " without over": [
+    "v2c-sec-regex_dos"
+   ],
+   " the pattern ": [
+    "v2c-sec-regex_dos"
+   ],
+   " destination.": [
+    "v2c-sec-zip_slip"
+   ],
+   "destination. ": [
+    "v2c-sec-zip_slip"
+   ],
+   "e destination": [
+    "v2c-sec-zip_slip"
+   ],
+   "t is constant": [
+    "v2c-sec-hmac_compare"
+   ],
+   "g information": [
+    "v2c-sec-hmac_compare"
+   ],
+   "ing informati": [
+    "v2c-sec-hmac_compare"
+   ],
+   "ng informatio": [
+    "v2c-sec-hmac_compare"
+   ],
+   " restrictive ": [
+    "v2c-sec-file_perm"
+   ],
+   " come from a ": [
+    "v2c-sec-token_urlsafe"
+   ],
+   " predictable ": [
+    "v2c-sec-token_urlsafe"
+   ],
+   "e predictable": [
+    "v2c-sec-token_urlsafe"
+   ],
+   "structure and": [
+    "v2c-sec-cipher_gcm"
+   ],
+   "e and provide": [
+    "v2c-sec-cipher_gcm"
+   ],
+   "ption with a ": [
+    "v2c-sec-cipher_gcm"
+   ],
+   "re and provid": [
+    "v2c-sec-cipher_gcm"
+   ],
+   "tion with a f": [
+    "v2c-sec-cipher_gcm"
+   ],
+   "d encryption ": [
+    "v2c-sec-cipher_gcm"
+   ],
+   "and provides ": [
+    "v2c-sec-cipher_gcm"
+   ],
+   "ion with a fr": [
+    "v2c-sec-cipher_gcm"
+   ],
+   "ructure and p": [
+    "v2c-sec-cipher_gcm"
+   ],
+   "s structure a": [
+    "v2c-sec-cipher_gcm"
+   ],
+   " structure an": [
+    "v2c-sec-cipher_gcm"
+   ],
+   "tructure and ": [
+    "v2c-sec-cipher_gcm"
+   ],
+   " and provides": [
+    "v2c-sec-cipher_gcm"
+   ],
+   "ed encryption": [
+    "v2c-sec-cipher_gcm"
+   ],
+   "through the s": [
+    "v2c-sec-command_injection_os"
+   ],
+   "t through the": [
+    "v2c-sec-command_injection_os"
+   ],
+   "tion into a f": [
+    "v2c-sec-ldap_escape"
+   ],
+   "ation into a ": [
+    "v2c-sec-ldap_escape"
+   ],
+   " before inter": [
+    "v2c-sec-ldap_escape"
+   ],
+   "n the pattern": [
+    "v2c-sec-redos_timeout"
+   ],
+   " and types of": [
+    "v2c-sec-deserial_typecheck"
+   ],
+   "and types of ": [
+    "v2c-sec-deserial_typecheck"
+   ],
+   " cannot be bo": [
+    "v2c-sec-sql_identifier"
+   ],
+   "erpretation o": [
+    "v2c-sec-shell_env"
+   ],
+   "terpretation ": [
+    "v2c-sec-shell_env"
+   ],
+   "pretation of ": [
+    "v2c-sec-shell_env"
+   ],
+   "rpretation of": [
+    "v2c-sec-shell_env"
+   ],
+   "nterpretation": [
+    "v2c-sec-shell_env"
+   ],
+   " interpretati": [
+    "v2c-sec-shell_env"
+   ],
+   "interpretatio": [
+    "v2c-sec-shell_env"
+   ],
+   "haracters and": [
+    "v2c-sec-http_header_inject"
+   ],
+   "l characters ": [
+    "v2c-sec-http_header_inject",
+    "v2c-sec-format_string_log"
+   ],
+   "characters an": [
+    "v2c-sec-http_header_inject"
+   ],
+   " and validate": [
+    "v2c-sec-http_header_inject"
+   ],
+   "and validate ": [
+    "v2c-sec-http_header_inject"
+   ],
+   "aracters and ": [
+    "v2c-sec-http_header_inject"
+   ],
+   " validate the": [
+    "v2c-sec-http_header_inject"
+   ],
+   " and confirm ": [
+    "v2c-sec-pathlib_resolve"
+   ],
+   "touching the ": [
+    "v2c-sec-pathlib_resolve"
+   ],
+   " confirm the ": [
+    "v2c-sec-pathlib_resolve"
+   ],
+   " touching the": [
+    "v2c-sec-pathlib_resolve"
+   ],
+   "nd confirm th": [
+    "v2c-sec-pathlib_resolve"
+   ],
+   "and confirm t": [
+    "v2c-sec-pathlib_resolve"
+   ],
+   " first thing ": [
+    "v2c-sec-insecure_default_pw"
+   ],
+   "e the first t": [
+    "v2c-sec-insecure_default_pw"
+   ],
+   "are the first": [
+    "v2c-sec-insecure_default_pw"
+   ],
+   "he first thin": [
+    "v2c-sec-insecure_default_pw"
+   ],
+   "the first thi": [
+    "v2c-sec-insecure_default_pw"
+   ],
+   "re the first ": [
+    "v2c-sec-insecure_default_pw"
+   ],
+   " are the firs": [
+    "v2c-sec-insecure_default_pw"
+   ],
+   "e first thing": [
+    "v2c-sec-insecure_default_pw"
+   ],
+   " the first th": [
+    "v2c-sec-insecure_default_pw"
+   ],
+   "s are the fir": [
+    "v2c-sec-insecure_default_pw"
+   ],
+   "comparison of": [
+    "v2c-sec-password_compare"
+   ],
+   " comparison o": [
+    "v2c-sec-password_compare"
+   ],
+   "omparison of ": [
+    "v2c-sec-password_compare"
+   ],
+   "validate and ": [
+    "v2c-sec-integer_alloc"
+   ],
+   " validate and": [
+    "v2c-sec-integer_alloc"
+   ],
+   "placeholders ": [
+    "v2c-sec-sql_executemany"
+   ],
+   " placeholders": [
+    "v2c-sec-sql_executemany"
+   ]
+  },
+  "lcs": [],
+  "prose_lcs": []
+ }
+}

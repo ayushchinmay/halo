@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "scope": "v2c Stage-2 data = data-v2/train.jsonl (510 rows, byte-identical) + 150 new self-authored rows (100 docstring->function, 50 OWASP secure-coding)",
+ "train": 660,
+ "new_rows": 150,
+ "new_coding": 100,
+ "new_security": 50,
+ "train_file_sha256": "ef283fbbfcd9cf3c4aa9a2ae7b3868c653578821f2790d128965f96653839ea4",
+ "new_rows_sha256": "c85ea385ccde5be6a80aaae1068fe629c22b1a36c3f5c7d9ddfce2ee7478c90b",
+ "data_v2_sha256": "0a11947f0639d4b70fead520669abec092e7e9b694fb605f3c13e6e1d23cf62b",
+ "verification": "every coding solution executed against its asserts (py 3.13.15); every security fixed-code passed its tests and differs from the vulnerable code",
+ "reasoning_content": "concise (1-3 sentences) on every assistant turn",
+ "quarantine": "no third-party teacher rows; self-authored only",
+ "leakage": "see audit_v2c_leakage.py receipt (must be 0/0 vs all seven suites)"
+}

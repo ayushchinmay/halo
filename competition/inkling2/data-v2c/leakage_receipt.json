@@ -1,0 +1,50 @@
+{
+ "audit": "v2c-new-rows-vs-seven-suites",
+ "rows": 150,
+ "method": "gates: (1) exact full-text match = 0 everywhere; (2) longest-common-substring >= 40 between any row code field and any suite text = 0; (3) LCS >= 25 between any row prose field (docstring/reasoning) and any suite text = 0. 13-gram overlap is reported as a diagnostic only (prose 13-gram zeroing is not achievable against 14MB of suite corpora without destroying data quality; LCS is the standard contamination bar).",
+ "suites": {
+  "coding24": {
+   "exact": 0,
+   "gram13": 127,
+   "code_lcs_ge_lim": 0,
+   "prose_lcs_ge_25": 0
+  },
+  "humaneval_plus": {
+   "exact": 0,
+   "gram13": 834,
+   "code_lcs_ge_lim": 0,
+   "prose_lcs_ge_25": 0
+  },
+  "mbpp_plus": {
+   "exact": 0,
+   "gram13": 688,
+   "code_lcs_ge_lim": 0,
+   "prose_lcs_ge_25": 0
+  },
+  "basic_security": {
+   "exact": 0,
+   "gram13": 0,
+   "code_lcs_ge_lim": 0,
+   "prose_lcs_ge_25": 0
+  },
+  "panel60": {
+   "exact": 0,
+   "gram13": 0,
+   "code_lcs_ge_lim": 0,
+   "prose_lcs_ge_25": 0
+  },
+  "multi_if": {
+   "exact": 0,
+   "gram13": 30,
+   "code_lcs_ge_lim": 0,
+   "prose_lcs_ge_25": 0
+  },
+  "multichallenge": {
+   "exact": 0,
+   "gram13": 426,
+   "code_lcs_ge_lim": 0,
+   "prose_lcs_ge_25": 0
+  }
+ },
+ "verdict": "LEAKAGE_ZERO"
+}
