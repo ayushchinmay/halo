@@ -141,27 +141,38 @@ def pct_stats(node, denom):
 def chart_hero(scores, outdir):
     s = scores["suites"]
 
-    # (label, stock%, stock_sd, merged%, merged_sd, repro%, repro_sd)
-    def row(key, denom, label):
+    # rows are (label, stock%, stock_sd, merged%, merged_sd, repro%, repro_sd);
+    # repro% is None where v2b-repro was not run (bar left blank, never back-filled).
+    def std_row(key, denom, label):
         st, mg, rp = s[key]["stock"], s[key]["v2b_merged"], s[key]["v2b_repro"]
         sp, ssd = pct_stats(st, denom)
         mp, msd = pct_stats(mg, denom)
         rpp, rsd = pct_stats(rp, denom)
         return (label, sp, ssd, mp, msd, rpp, rsd)
 
-    zero_overlap = [
-        row("coding_24", 24, "Coding /24"),
-        row("humaneval_plus_164", 164, "HumanEval+ /164"),
-        row("panel_60", 60, "Panel /60"),
-        # Multi-IF canonical stores conversation-level pass PERCENTAGES
-        ("Multi-IF /50 strict", float(s["multi_if_50"]["stock"]["rtx_matched"]["strict"]), None,
-         float(s["multi_if_50"]["v2b_merged"]["strict"]), None,
-         float(s["multi_if_50"]["v2b_repro"]["strict"]), None),
-        ("MultiChallenge /266 strict", float(s["multichallenge_266"]["stock"]["pct"]), None,
-         float(s["multichallenge_266"]["v2b_merged"]["pct"]), None,
-         float(s["multichallenge_266"]["v2b_repro"]["pct"]), None),
+    rows = [
+        std_row("coding_24", 24, "Coding /24 (3 seeds)"),
     ]
-    variants = [row("repo_50", 50, "Repo /50 †")]
+    # MBPP+ /378 — matched RTX for both arms; v2b-repro NOT run
+    mb = s["mbpp_plus_378"]
+    rows.append(("MBPP+ /378 (p<1e-6)", float(mb["stock"]["plus"]["pct"]), None,
+                 float(mb["v2b_merged"]["plus"]["pct"]), None, None, None))
+    rows.append(std_row("humaneval_plus_164", 164, "HumanEval+ /164 (p=1.1e-5)"))
+    # Basic Security /95 — zero-shot, matched RTX for both arms; v2b-repro NOT run
+    sec = s["basic_security_95"]
+    sec_sp = 100.0 * sec["stock"]["total"]["pass"] / sec["stock"]["total"]["scored"]
+    sec_mp = 100.0 * sec["v2b_merged"]["total"]["pass"] / sec["v2b_merged"]["total"]["scored"]
+    rows.append(("Basic Security /95 (zero-shot, p=0.039)", sec_sp, None, sec_mp, None, None, None))
+    rows.append(std_row("panel_60", 60, "Panel /60 (3 seeds)"))
+    # Multi-IF canonical stores conversation-level pass PERCENTAGES
+    mi = s["multi_if_50"]
+    rows.append(("Multi-IF /50 (Strict)", float(mi["stock"]["rtx_matched"]["strict"]), None,
+                 float(mi["v2b_merged"]["strict"]), None, float(mi["v2b_repro"]["strict"]), None))
+    # MultiChallenge /266 strict empty-as-fail
+    mc = s["multichallenge_266"]
+    rows.append(("MultiChallenge /266 (Strict)", float(mc["stock"]["pct"]), None,
+                 float(mc["v2b_merged"]["pct"]), None, float(mc["v2b_repro"]["pct"]), None))
+    variants = [std_row("repo_50", 50, "Repo /50 †")]
 
     fig, (axL, axR) = plt.subplots(
         1, 2, figsize=(14, 6.2), gridspec_kw={"width_ratios": [1.42, 1.0], "wspace": 0.30})
@@ -169,29 +180,35 @@ def chart_hero(scores, outdir):
     panel(axL); panel(axR)
 
     # ---------------- LEFT: grouped horizontal bars
-    rows = zero_overlap + [None] + variants     # None = divider slot
+    all_rows = rows + [None] + variants     # None = divider slot
     ypos, labels = [], []
     y = 0.0
-    for r in rows:
+    for r in all_rows:
         if r is None:
             y += 0.55
             continue
         ypos.append(y); labels.append(r[0]); y += 1.0
     height = 0.235
-    offs = [height * 1.12, 0.0, -height * 1.12]
+    offs = [height * 1.4, 0.0, -height * 1.4]
 
-    for i, r in enumerate([x for x in rows if x]):
+    for i, r in enumerate([x for x in all_rows if x]):
         _, sp, ssd, mp, msd, rpp, rsd = r
         yy = ypos[i]
         for off, val, sd, colour in zip(offs, (sp, mp, rpp), (ssd, msd, rsd),
                                          (C_STOCK, C_MERGED, C_REPRO)):
+            if val is None:
+                continue
             axL.barh(yy + off, val, height=height, color=colour, zorder=3,
                      edgecolor="none")
             if sd:  # ±1 SD whisker (3-seed bars only)
                 axL.errorbar(val, yy + off, xerr=sd, fmt="none", ecolor=INK if colour == C_STOCK else "#0F172A",
                              elinewidth=1.1, capsize=2.6, capthick=1.1, zorder=4, alpha=0.75)
-            axL.text(val + 1.6, yy + off, f"{val:.1f}", va="center", ha="left",
-                     fontsize=8.4, family=MONO, color="#1F2937", zorder=5)
+            if val >= 15:
+                axL.text(val - 0.8, yy + off, f"{val:.1f}", va="center", ha="right",
+                         fontsize=8.4, family=MONO, color=(INK if colour == C_STOCK else "white"), zorder=5)
+            else:
+                axL.text(val + 1.6, yy + off, f"{val:.1f}", va="center", ha="left",
+                         fontsize=8.4, family=MONO, color="#1F2937", zorder=5)
 
     # divider between zero-overlap and held-out template variants
     ydiv = (ypos[-2] + ypos[-1]) / 2.0
@@ -200,7 +217,7 @@ def chart_hero(scores, outdir):
              ha="center", va="top", style="italic")
 
     axL.set_yticks(ypos)
-    axL.set_yticklabels(labels, fontsize=9.6, color=INK)
+    axL.set_yticklabels(labels, fontsize=9.0, color=INK)
     axL.invert_yaxis()
     axL.set_xlim(0, 100)
     axL.set_ylim(max(ypos) + 0.75, -0.85)
@@ -210,10 +227,10 @@ def chart_hero(scores, outdir):
     axL.set_axisbelow(True)
     axL.set_xlabel("pass rate (%)", fontsize=9)
     title(axL, "Zero-overlap suites, matched RTX PRO 6000",
-          "pass rate by suite · whiskers ±1 SD (seeds 37 / 107 / 271)")
+          "pass rate by suite · whiskers ±1 SD (seeds 37 / 107 / 271) · paired McNemar p in the label")
 
     handles = [Patch(facecolor=C_STOCK, label="Stock Inkling-2-Mini (RTX)"),
-               Patch(facecolor=C_MERGED, label="v2b-merged (B200 champion)"),
+               Patch(facecolor=C_MERGED, label="v2b-merged (champion)"),
                Patch(facecolor=C_REPRO, label="v2b-repro (RTX reproduction)")]
     axL.legend(handles=handles, loc="lower right", bbox_to_anchor=(1.0, -0.185), ncol=3,
                frameon=False, fontsize=8.4, handlelength=1.1, columnspacing=1.4,
@@ -221,11 +238,14 @@ def chart_hero(scores, outdir):
 
     # ---------------- RIGHT: Stock -> repro dumbbell + champion diamond
     names, svals, rvals, mvals = [], [], [], []
-    for r in zero_overlap + variants:
+    for r in rows + variants:
         names.append(r[0]); svals.append(r[1]); mvals.append(r[3]); rvals.append(r[5])
     yy = np.arange(len(names))[::-1]
 
     for y0, sv, rv in zip(yy, svals, rvals):
+        if rv is None:                       # no repro arm -> stock point only
+            axR.scatter([sv], [y0], s=58, color=C_STOCK, zorder=4, edgecolor=PANEL, linewidth=1.4)
+            continue
         axR.plot([sv, rv], [y0, y0], color="#CBD5E1", linewidth=2.6, zorder=2,
                  solid_capstyle="round")
         axR.scatter([sv], [y0], s=58, color=C_STOCK, zorder=4, edgecolor=PANEL, linewidth=1.4)
@@ -236,6 +256,8 @@ def chart_hero(scores, outdir):
 
     # delta pills (repro - stock) — gain Emerald, regression Rose
     for y0, sv, rv in zip(yy, svals, rvals):
+        if rv is None:
+            continue
         d = rv - sv
         gain = d >= 0
         colour = C_GAIN if gain else C_ROSE
@@ -253,7 +275,7 @@ def chart_hero(scores, outdir):
                                    edgecolor="none"), zorder=6)
 
     axR.set_yticks(yy)
-    axR.set_yticklabels(names, fontsize=9.2, color=INK)
+    axR.set_yticklabels(names, fontsize=9.0, color=INK)
     axR.set_xlim(0, 100)
     axR.set_ylim(-0.9, len(names) - 0.35)
     axR.set_xticks(range(0, 101, 20))
@@ -262,24 +284,25 @@ def chart_hero(scores, outdir):
     axR.set_axisbelow(True)
     axR.set_xlabel("pass rate (%)", fontsize=9)
     title(axR, "Reproduction shift, Stock → v2b-repro",
-          "same suite on the same GPU · diamond = B200 champion")
+          "diamond = champion · blank = repro not run")
 
     axR.legend(handles=[Patch(facecolor=C_STOCK, label="Stock"),
                         Patch(facecolor=C_REPRO, label="v2b-repro"),
                         plt.Line2D([], [], marker="D", linestyle="", color=C_MERGED, markersize=6,
-                                   label="v2b-merged (B200)")],
+                                   label="v2b-merged (champion)")],
                loc="lower right", bbox_to_anchor=(1.0, -0.185), ncol=3, frameon=False,
                fontsize=8.4, handlelength=1.1, columnspacing=1.4, handletextpad=0.5)
 
     frame(fig)
     footnote(fig,
              "Hardware: Stock and v2b-repro on one RTX PRO 6000 (96 GB), T=0, seeds 37/107/271 where marked; "
-             "v2b-merged is the archived B200 champion and is never blended.\n"
-             "† Repo /50 is held-out task-template variants (256/510 data rows share instruction grams), not an "
-             "independent distribution.  Whiskers only where three seeds exist; Multi-IF and MultiChallenge are single-pass.")
-    fig.subplots_adjust(left=0.135, right=0.985, top=0.855, bottom=0.215)
+             "v2b-merged is the B200 champion (matched RTX for MBPP+ / Basic Security), never blended.\n"
+             "† Repo /50 = held-out template variants (256/510 data rows share instruction grams), not independent.\n"
+             "Whiskers only where 3 seeds exist. v2b-repro NOT run on MBPP+ /378 or Basic Security /95 (cells blank).")
+    fig.subplots_adjust(left=0.16, right=0.985, top=0.855, bottom=0.215)
     p = Path(outdir) / "hero_benchmark_comparison.png"
     fig.savefig(p, dpi=300, bbox_inches="tight", pad_inches=0.25, facecolor=CANVAS)
+    _report_bbox(fig, p.name)
     plt.close(fig)
     return p
 
@@ -357,6 +380,7 @@ def chart_engineering(outdir):
     fig.subplots_adjust(left=0.105, right=0.985, top=0.845, bottom=0.235)
     p = Path(outdir) / "engineering_diagnostics.png"
     fig.savefig(p, dpi=300, bbox_inches="tight", pad_inches=0.25, facecolor=CANVAS)
+    _report_bbox(fig, p.name)
     plt.close(fig)
     return p
 
@@ -440,8 +464,53 @@ def chart_multichallenge(scores, outdir):
     fig.subplots_adjust(left=0.075, right=0.985, top=0.845, bottom=0.235)
     p = Path(outdir) / "multichallenge_audit.png"
     fig.savefig(p, dpi=300, bbox_inches="tight", pad_inches=0.25, facecolor=CANVAS)
+    _report_bbox(fig, p.name)
     plt.close(fig)
     return p
+
+
+def check_text_bboxes(fig):
+    """Programmatic text-bbox overlap/clipping check. Returns a list of problem strings
+    (empty = zero collisions). Checks every Text artist's window extent stays inside the
+    figure canvas and that no two text artists overlap."""
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    fig_bb = fig.bbox
+    problems = []
+    texts = [t for ax in fig.axes for t in ax.texts]
+    texts += list(fig.texts)
+    texts = [t for t in texts if t.get_text().strip()]
+
+    # 1) clipping: every text bbox must fit inside the figure canvas
+    for t in texts:
+        tb = t.get_window_extent(renderer)
+        if tb.width == 0 or tb.height == 0:
+            continue
+        if not (fig_bb.contains(tb.x0, tb.y0) and fig_bb.contains(tb.x1, tb.y1)):
+            problems.append(f"clipped: {t.get_text()!r} bbox=({tb.x0:.0f},{tb.y0:.0f},{tb.x1:.0f},{tb.y1:.0f})")
+
+    # 2) pairwise overlap among text artists
+    boxes = [(t.get_text(), t.get_window_extent(renderer)) for t in texts]
+    for i in range(len(boxes)):
+        for j in range(i + 1, len(boxes)):
+            s0, b0 = boxes[i]
+            s1, b1 = boxes[j]
+            if b0.width == 0 or b0.height == 0 or b1.width == 0 or b1.height == 0:
+                continue
+            if b0.overlaps(b1):
+                problems.append(f"overlap: {s0!r} <-> {s1!r}")
+    return problems
+
+
+def _report_bbox(fig, name):
+    """Run the text-bbox overlap/clipping check and print a one-line verdict."""
+    problems = check_text_bboxes(fig)
+    if problems:
+        print(f"[bbox] {name}: {len(problems)} collision(s)")
+        for pr in problems:
+            print("        " + pr)
+    else:
+        print(f"[bbox] {name}: OK (zero text collisions)")
 
 
 def main():

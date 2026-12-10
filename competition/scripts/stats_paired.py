@@ -14,6 +14,28 @@ from pathlib import Path
 OLD = Path("/research/workspace/halo-inkling2-mini/phase4/old_suite_data/outputs")
 RUNS = Path("/research/whitecircle/Project1/halo-private/competition/inkling2/runs")
 P1 = Path("/research/workspace/halo-inkling2-mini/phase1")
+V7 = Path("/research/workspace/halo-inkling2-mini/runs/final_package/sources/v7-stage1/outputs")
+
+# Raw MultiChallenge generations (the only place the empty-vs-non-empty truth lives).
+MC_STOCK_RAW = V7 / "stock-eval/mc_stock.jsonl"
+MC_V2B_RAW = P1 / "v8_smpo/mc_v2b.jsonl"
+
+
+def _empty_task_ids(raw_path):
+    """Set of task ids whose generation content is blank/missing (empty-as-fail trigger)."""
+    if not raw_path.exists():
+        raise FileNotFoundError(raw_path)
+    ids = set()
+    for line in open(raw_path):
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        txt = r.get("content") or r.get("response") or r.get("model_response") or ""
+        if isinstance(txt, dict):
+            txt = txt.get("content", "") or ""
+        if not str(txt).strip():
+            ids.add(r.get("id") or r.get("question_id"))
+    return ids
 
 
 def wilson(p, n, z=1.959964):
@@ -187,6 +209,8 @@ def suite_multi_if():
 
 
 def suite_mc():
+    s_empty = _empty_task_ids(MC_STOCK_RAW)
+    v_empty = _empty_task_ids(MC_V2B_RAW)
     smap = {json.loads(l)["id"]: json.loads(l) for l in open(OLD / "stock-eval/mc_stock_scored.jsonl")}
     vmap = {json.loads(l)["id"]: json.loads(l) for l in open(OLD / "freeze-audit/mc_v2b_scored.jsonl")}
     pairs = []
@@ -194,12 +218,17 @@ def suite_mc():
         rv = vmap.get(mid)
         if rv is None:
             continue
-        pairs.append((mid, rs["pass"] is True, rv["pass"] is True,
+        # STRICT empty-as-fail: a lenient pass only counts if the generation is non-empty.
+        s_strict = (rs["pass"] is True) and (mid not in s_empty)
+        v_strict = (rv["pass"] is True) and (mid not in v_empty)
+        pairs.append((mid, s_strict, v_strict,
                       {"completion_tokens": rs.get("tokens"), "finish_reason": rs.get("finish_reason")},
                       {"completion_tokens": rv.get("tokens"), "finish_reason": rv.get("finish_reason")}))
-    return paired_suite("MultiChallenge/266 (lenient judge; 254 common graded)", pairs,
+    return paired_suite("MultiChallenge/266 (strict empty-as-fail; 254 common graded)", pairs,
                         keys=("completion_tokens", None),
-                        extra={"note": "lenient pass counts here; strict empty-as-fail totals cited separately"})
+                        extra={"note": "strict empty-as-fail flags (blank/missing generation = fail); "
+                                      "never the unguarded 154 vs 140 empty-as-pass counts. "
+                                      "stock 148/266, champion 123/254 (123/266 counting 12 missing as fail)"})
 
 
 def main():

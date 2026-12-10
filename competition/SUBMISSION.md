@@ -18,10 +18,13 @@ the **same RTX PRO 6000** as the reproduction, three seeds (37 / 107 / 271):
 | Suite (zero-overlap) | Stock (RTX PRO 6000, matched) | **v2b (B200)** | repro (RTX PRO 6000) |
 |---|---|---|---|
 | Coding /24, 3 seeds | 7 / 6 / 9 (30.5%) | **21 / 21 / 21 (87.5%)** | 21 / 23 / 23 (93.1%) |
-| HumanEval+ /164, T=0 | 93/164 (56.7%), cutoff 39.0% | **118/164 (72.0%)** | 106/164 (64.6%) |
+| MBPP base /378, T=0 | 241/378 (63.8%) | **297/378 (78.6%)**, p < 1e-6 | — |
+| MBPP+ /378, T=0 | 215/378 (56.9%), trunc 27.3% | **259/378 (68.5%)**, p < 1e-6, trunc 18.0% | — |
+| HumanEval+ /164, T=0 | 93/164 (56.7%), cutoff 39.0% | **118/164 (72.0%)**, p = 1.1e-5 | 106/164 (64.6%) |
+| Basic Security /95, zero-shot | 67/95 (70.5%) | **75/95 (78.9%)**, p = 0.039 | — |
 | Panel /60, 3 seeds | 59 / 60 / 60 (99.4%) | **59 / 58 / 58 (97.2%)** | 58 / 56 / 56 (94.4%) |
 | Multi-IF /50 (loose/strict) | **66 / 62** | 56 / 54 | 54 / 52 |
-| MultiChallenge /266 (strict) | 148/266 (55.6%) | **123/254 (48.4%)** | 117/266 (44.0%) |
+| MultiChallenge /266 (strict) | 148/266 (55.6%) | **123/254 graded (48.4%)** = 123/266 (46.2%) as-fail | 117/266 (44.0%) |
 
 | Held-out **template variants** (not independent) | Stock (RTX) | **v2b (B200)** | repro |
 |---|---|---|---|
@@ -31,6 +34,23 @@ Full per-number provenance, hardware and notes: `competition/inkling2/runs/final
 The repro column is a **separate build**; it reproduces the recipe, not these metrics, and is never
 blended into the champion column. Stock Repo is one seed: the matched job's 60-minute budget guard
 dropped seeds 107/271 because Stock Repo episodes are long (42% loop/cutoff).
+
+### Expanded zero-overlap proof: 566 deterministic coding tasks + 95 zero-shot security
+
+The zero-overlap evidence now spans **566 deterministic coding tasks** — Coding /24 (3 seeds) +
+MBPP+ /378 (T=0) + HumanEval+ /164 (T=0) — plus **95 zero-shot Basic Security v1.2 tasks**
+(injection 45 + secure-coding 50, no LLM judge), all paired Stock-vs-v2b with exact McNemar
+p-values and 95% Wilson CIs (full table in `paired` inside `CANONICAL_SCORES.json`). MBPP base and
+MBPP+ are significant at **p < 1e-6**; Basic Security at **p = 0.039** (injection is already 45/45
+on both arms; the gain is 22/50 → 30/50 secure coding). MBPP+/BasicSecurity were re-graded locally
+on Python 3.13 after the job image's Python 3.14 `evalplus` `setrlimit` bug invalidated in-job
+grading (generations untouched). The `—` cells mean **v2b-repro was not run** on those two suites —
+they are never back-filled from the champion column.
+
+**MultiChallenge denominator caveat:** the champion is **123/254 = 48.4%** on the 254 graded rows;
+counted over all 266 rows with the 12 missing/ungraded generations treated as failures it is
+**123/266 = 46.2%**. Both denominators are disclosed; the paired McNemar uses the **strict
+empty-as-fail** flags (p = 0.0095), never the unguarded 154-vs-140 empty-as-pass counts.
 
 ## Reproduce it (one command, 27 minutes)
 
@@ -102,6 +122,14 @@ hardware; MultiChallenge strict 148/266 → 123/254, cutoff 8.27% → 15.35%), l
 0/2, and there is no holdout beyond the v2 dev split. Local RTX 5070 Ti Airbench results (6/12
 Everyday files, 6/18 Hard coding v2, loop guard on 8/18) are unmatched OOD diagnostics and are not
 claimed as judged results.
+
+## Experiment Ledger
+
+- **`v2c` (660 rows)** — Stage-2 scaling ablation: `data-v2` (510) + 150 self-authored rows (100
+  docstring→function, 50 OWASP secure-coding), 0/0 leakage. Measured Pareto: HumanEval+ **79.3%**,
+  Security **83.2%**, Coding **88.9%**, Panel **95.0%** — but Multi-IF strict dropped **54% → 42%** and
+  MBPP+/MultiChallenge were incomplete. **Rejected on the Multi-IF gate; `v2b-merged` kept.**
+  (Checkpoint `ayushchinmay/inkling2-v2c-merged` stays private as an ablation artifact only.)
 
 ## Still to fill before `final_review: true`
 

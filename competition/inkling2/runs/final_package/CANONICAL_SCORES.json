@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_utc": "2026-12-09T20:13:06Z",
+ "generated_utc": "2026-12-10T15:27:07Z",
  "description": "Canonical White Circle Halo 1.3.0 v2b benchmark receipt. Arms are never blended: Stock, v2b-merged (B200 champion), v2b-repro (RTX PRO 6000 1-command repro).",
  "arms": {
   "stock": {
@@ -40,6 +40,14 @@
   "quarantined": {
    "suite": "Tools/42",
    "reason": "prompt overlap with training data; excluded from headline"
+  },
+  "expanded_eval": {
+   "suites": [
+    "MBPP+/378",
+    "BasicSecurity/100"
+   ],
+   "result": "0/0 exact + 13-gram",
+   "audit_file": "outputs/expanded-eval-rtx/expanded_eval_leakage_v1.2.json"
   }
  },
  "suites": {
@@ -351,7 +359,11 @@
      "INFERENCE_MEMORY": "52.78 official / strict lower by 17 total",
      "note": "axes recorded in the lenient summary; strict total from the audit"
     },
-    "source": "runs/V10_MC_GRADER_AUDIT.md \u00a73; ayushchinmay/v7-stage1:outputs/freeze-audit/mc_v2b_summary.json"
+    "source": "runs/V10_MC_GRADER_AUDIT.md \u00a73; ayushchinmay/v7-stage1:outputs/freeze-audit/mc_v2b_summary.json",
+    "denominators": {
+     "graded": "123/254 = 48.43% (254 graded rows; 12 missing/ungraded)",
+     "missing_as_fail": "123/266 = 46.24% (12 missing/ungraded rows counted as failures)"
+    }
    },
    "v2b_repro": {
     "arm": "v2b-repro",
@@ -451,6 +463,188 @@
      "ayushchinmay/v7-stage1:outputs/v2b-final-rtx/repo_seed271.json"
     ]
    }
+  },
+  "mbpp_plus_378": {
+   "suite": "MBPP+ /378 (evalplus v0.2.0, hash ee43ecabebf2)",
+   "conditions": "T=0, max_tokens=1024, seed 37, one pass, ast-v1 sanitization, evalplus check_correctness",
+   "note": "graded locally on py3.13 after the job's py3.14 evalplus setrlimit bug invalidated in-job grading (generations untouched); see outputs/expanded-eval-rtx/regraded/regrade_receipt.json",
+   "stock": {
+    "arm": "stock",
+    "hardware": "RTX PRO 6000",
+    "base": {
+     "pass1": 241,
+     "pct": 63.76,
+     "tasks": 378,
+     "wilson95": [
+      58.79,
+      68.44
+     ]
+    },
+    "plus": {
+     "pass1": 215,
+     "pct": 56.88,
+     "tasks": 378,
+     "wilson95": [
+      51.84,
+      61.78
+     ]
+    },
+    "trunc_pct": 27.25,
+    "source": "ayushchinmay/v7-stage1:outputs/expanded-eval-rtx/regraded/stock/mbpp_raw.jsonl"
+   },
+   "v2b_merged": {
+    "arm": "v2b-merged",
+    "hardware": "RTX PRO 6000 (matched paired job)",
+    "base": {
+     "pass1": 297,
+     "pct": 78.57,
+     "tasks": 378,
+     "wilson95": [
+      74.16,
+      82.41
+     ]
+    },
+    "plus": {
+     "pass1": 259,
+     "pct": 68.52,
+     "tasks": 378,
+     "wilson95": [
+      63.67,
+      72.99
+     ]
+    },
+    "trunc_pct": 17.99,
+    "source": "ayushchinmay/v7-stage1:outputs/expanded-eval-rtx/regraded/v2b/mbpp_raw.jsonl"
+   },
+   "paired": {
+    "base": {
+     "suite": "MBPP base /378",
+     "pairs": 378,
+     "discordant": 86,
+     "stock_pass_v2b_fail": 15,
+     "stock_fail_v2b_pass": 71,
+     "mcnemar_p": "<1e-6",
+     "stock": {
+      "pass": 241,
+      "n": 378,
+      "pct": 63.76,
+      "wilson95": [
+       58.79,
+       68.44
+      ]
+     },
+     "v2b": {
+      "pass": 297,
+      "n": 378,
+      "pct": 78.57,
+      "wilson95": [
+       74.16,
+       82.41
+      ]
+     }
+    },
+    "plus": {
+     "suite": "MBPP+ /378",
+     "pairs": 378,
+     "discordant": 72,
+     "stock_pass_v2b_fail": 14,
+     "stock_fail_v2b_pass": 58,
+     "mcnemar_p": "<1e-6",
+     "stock": {
+      "pass": 215,
+      "n": 378,
+      "pct": 56.88,
+      "wilson95": [
+       51.84,
+       61.78
+      ]
+     },
+     "v2b": {
+      "pass": 259,
+      "n": 378,
+      "pct": 68.52,
+      "wilson95": [
+       63.67,
+       72.99
+      ]
+     }
+    }
+   },
+   "leakage": "0/0 exact + 13-gram vs data-a1+data-v2"
+  },
+  "basic_security_95": {
+   "suite": "Basic Security (/100 built, /95 scored, deterministic zero-LLM-judge)",
+   "suite_version": "basic-security-v1.2",
+   "conditions": "T=0, max_tokens 1024 (injection) / 1536 (secure-coding), seed 37; AST safety assertions + unit tests",
+   "excluded": {
+    "tasks": 5,
+    "family": "csv_formula_lure",
+    "reason": "v1.0 prompt bug fixed post-generation; not scored"
+   },
+   "stock": {
+    "arm": "stock",
+    "hardware": "RTX PRO 6000",
+    "injection": {
+     "pass": 45,
+     "scored": 45,
+     "excluded": 5
+    },
+    "secure_coding": {
+     "pass": 22,
+     "scored": 50,
+     "cutoff": 22
+    },
+    "total": {
+     "pass": 67,
+     "scored": 95
+    }
+   },
+   "v2b_merged": {
+    "arm": "v2b-merged",
+    "hardware": "RTX PRO 6000 (matched paired job)",
+    "injection": {
+     "pass": 45,
+     "scored": 45,
+     "excluded": 5
+    },
+    "secure_coding": {
+     "pass": 30,
+     "scored": 50,
+     "cutoff": 14
+    },
+    "total": {
+     "pass": 75,
+     "scored": 95
+    }
+   },
+   "paired": {
+    "suite": "Basic Security /95-scored (total)",
+    "pairs": 95,
+    "discordant": 12,
+    "stock_pass_v2b_fail": 2,
+    "stock_fail_v2b_pass": 10,
+    "mcnemar_p": 0.038574,
+    "stock": {
+     "pass": 67,
+     "n": 95,
+     "pct": 70.53,
+     "wilson95": [
+      60.71,
+      78.75
+     ]
+    },
+    "v2b": {
+     "pass": 75,
+     "n": 95,
+     "pct": 78.95,
+     "wilson95": [
+      69.71,
+      85.94
+     ]
+    }
+   },
+   "leakage": "0/0 exact + 13-gram vs data-a1+data-v2",
+   "source": "ayushchinmay/v7-stage1:outputs/expanded-eval-rtx/regraded/"
   }
  },
  "quarantined": {
@@ -543,5 +737,239 @@
   "repo": "ayushchinmay/halo-private @ ft-inkling (competition/inkling2/...)",
   "hf": "ayushchinmay/v7-stage1 (private) \u2014 outputs/ subtree",
   "workspace": "/research/workspace/halo-inkling2-mini (phase1/, runs/)"
+ },
+ "paired": {
+  "method": "exact two-sided binomial McNemar on paired per-task outcomes; 95% Wilson score interval per arm",
+  "hardware_note": "stock arm = matched RTX PRO 6000 unless noted; champion arm = B200 (Coding/HumanEval+/Panel/Multi-IF/MultiChallenge) or matched RTX (MBPP+/BasicSecurity). MultiChallenge uses STRICT empty-as-fail flags.",
+  "suites": {
+   "coding_24_seed37": {
+    "suite": "Coding /24 seed 37 (per-task)",
+    "pairs": 24,
+    "discordant": 14,
+    "stock_pass_v2b_fail": 0,
+    "stock_fail_v2b_pass": 14,
+    "mcnemar_p": 0.000122,
+    "stock": {
+     "pass": 7,
+     "n": 24,
+     "pct": 29.17,
+     "wilson95": [
+      14.91,
+      49.17
+     ]
+    },
+    "v2b": {
+     "pass": 21,
+     "n": 24,
+     "pct": 87.5,
+     "wilson95": [
+      69.0,
+      95.66
+     ]
+    }
+   },
+   "mbpp_base_378": {
+    "suite": "MBPP base /378",
+    "pairs": 378,
+    "discordant": 86,
+    "stock_pass_v2b_fail": 15,
+    "stock_fail_v2b_pass": 71,
+    "mcnemar_p": "<1e-6",
+    "stock": {
+     "pass": 241,
+     "n": 378,
+     "pct": 63.76,
+     "wilson95": [
+      58.79,
+      68.44
+     ]
+    },
+    "v2b": {
+     "pass": 297,
+     "n": 378,
+     "pct": 78.57,
+     "wilson95": [
+      74.16,
+      82.41
+     ]
+    }
+   },
+   "mbpp_plus_378": {
+    "suite": "MBPP+ /378",
+    "pairs": 378,
+    "discordant": 72,
+    "stock_pass_v2b_fail": 14,
+    "stock_fail_v2b_pass": 58,
+    "mcnemar_p": "<1e-6",
+    "stock": {
+     "pass": 215,
+     "n": 378,
+     "pct": 56.88,
+     "wilson95": [
+      51.84,
+      61.78
+     ]
+    },
+    "v2b": {
+     "pass": 259,
+     "n": 378,
+     "pct": 68.52,
+     "wilson95": [
+      63.67,
+      72.99
+     ]
+    }
+   },
+   "humaneval_plus_164": {
+    "suite": "HumanEval+ /164",
+    "pairs": 164,
+    "discordant": 33,
+    "stock_pass_v2b_fail": 4,
+    "stock_fail_v2b_pass": 29,
+    "mcnemar_p": "1.1e-05",
+    "stock": {
+     "pass": 93,
+     "n": 164,
+     "pct": 56.71,
+     "wilson95": [
+      49.06,
+      64.05
+     ]
+    },
+    "v2b": {
+     "pass": 118,
+     "n": 164,
+     "pct": 71.95,
+     "wilson95": [
+      64.63,
+      78.26
+     ]
+    }
+   },
+   "basic_security_95": {
+    "suite": "Basic Security /95-scored",
+    "pairs": 95,
+    "discordant": 12,
+    "stock_pass_v2b_fail": 2,
+    "stock_fail_v2b_pass": 10,
+    "mcnemar_p": 0.038574,
+    "stock": {
+     "pass": 67,
+     "n": 95,
+     "pct": 70.53,
+     "wilson95": [
+      60.71,
+      78.75
+     ]
+    },
+    "v2b": {
+     "pass": 75,
+     "n": 95,
+     "pct": 78.95,
+     "wilson95": [
+      69.71,
+      85.94
+     ]
+    }
+   },
+   "panel_60_seed37": {
+    "suite": "Panel /60 seed 37 (per-episode)",
+    "pairs": 60,
+    "discordant": 2,
+    "stock_pass_v2b_fail": 1,
+    "stock_fail_v2b_pass": 1,
+    "mcnemar_p": 1.0,
+    "stock": {
+     "pass": 59,
+     "n": 60,
+     "pct": 98.33,
+     "wilson95": [
+      91.14,
+      99.71
+     ]
+    },
+    "v2b": {
+     "pass": 59,
+     "n": 60,
+     "pct": 98.33,
+     "wilson95": [
+      91.14,
+      99.71
+     ]
+    }
+   },
+   "multi_if_50": {
+    "suite": "Multi-IF /50 (strict)",
+    "pairs": 50,
+    "discordant": 13,
+    "stock_pass_v2b_fail": 10,
+    "stock_fail_v2b_pass": 3,
+    "mcnemar_p": 0.092285,
+    "stock": {
+     "pass": 34,
+     "n": 50,
+     "pct": 68.0,
+     "wilson95": [
+      54.19,
+      79.24
+     ]
+    },
+    "v2b": {
+     "pass": 27,
+     "n": 50,
+     "pct": 54.0,
+     "wilson95": [
+      40.4,
+      67.03
+     ]
+    }
+   },
+   "multichallenge_266_strict": {
+    "suite": "MultiChallenge /266 (strict empty-as-fail; 254 common graded)",
+    "pairs": 254,
+    "discordant": 73,
+    "stock_pass_v2b_fail": 48,
+    "stock_fail_v2b_pass": 25,
+    "mcnemar_p": 0.009542,
+    "stock": {
+     "pass": 146,
+     "n": 254,
+     "pct": 57.48,
+     "wilson95": [
+      51.33,
+      63.4
+     ]
+    },
+    "v2b": {
+     "pass": 123,
+     "n": 254,
+     "pct": 48.43,
+     "wilson95": [
+      42.35,
+      54.55
+     ]
+    }
+   }
+  }
+ },
+ "ablations": {
+  "v2c": {
+   "arm": "v2c (Stage-2 scaling ablation)",
+   "hf_model": "ayushchinmay/inkling2-v2c-merged (PRIVATE \u2014 ablation artifact only, not submitted)",
+   "hardware": "RTX PRO 6000",
+   "data": "data-v2 (510 rows, byte-identical) + 150 self-authored rows (100 docstring->function, 50 OWASP secure-coding) = 660 rows; leakage LEAKAGE_ZERO (0/0 exact + LCS>=40 code / LCS>=25 prose)",
+   "measured": {
+    "HumanEval+ /164": "130/164 = 79.3%",
+    "Basic Security /95": "79/95 = 83.2%",
+    "Coding /24 (3 seeds)": "21/22/21 = 88.9%",
+    "Panel /60 (3 seeds)": "57/57/57 = 95.0%",
+    "Multi-IF /50 strict": "42.0%",
+    "MultiChallenge /266": "ungraded (0/266; no cached judgments)",
+    "MBPP+ /378": "incomplete (raw outputs not uploaded)"
+   },
+   "rejected": true,
+   "rejection_reason": "Multi-IF strict dropped 54% -> 42% and MBPP+/MultiChallenge were incomplete; the security gain (83.2%) does not offset the instruction-following regression.",
+   "verdict": "KEEP v2b-merged"
+  }
  }
 }
