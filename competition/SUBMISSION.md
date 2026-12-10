@@ -2,7 +2,8 @@
 
 ![Matched benchmark comparison: Stock Inkling-2-Mini, the B200 champion and the RTX reproduction](./assets/hero_benchmark_comparison.png)
 
-**Track:** `ft-inkling` · **Model:** `thinkingmachines/Inkling-2-Mini` · **Team lead:** @ayushchinmay
+**Track:** `ft-inkling` · **Model:** `thinkingmachines/Inkling-2-Mini`
+**Team:** After-Hours Team — Ayush Chinmay (@ayushchinmay) & Vigneshwer Ramamoorthi
 **Branch of the public fork that holds the final code:** `ft-inkling`
 **Checkpoint:** `ayushchinmay/inkling2-v2b-merged` (5 shards, 19.55 GB) ·
 **Data:** `ayushchinmay/inkling2-v2b-sft-data` (576 rows, full set)
@@ -122,14 +123,6 @@ hardware; MultiChallenge strict 148/266 → 123/254, cutoff 8.27% → 15.35%), l
 0/2, and there is no holdout beyond the v2 dev split. Local RTX 5070 Ti Airbench results (6/12
 Everyday files, 6/18 Hard coding v2, loop guard on 8/18) are unmatched OOD diagnostics and are not
 claimed as judged results.
-
-## Experiment Ledger
-
-- **`v2c` (660 rows)** — Stage-2 scaling ablation: `data-v2` (510) + 150 self-authored rows (100
-  docstring→function, 50 OWASP secure-coding), 0/0 leakage. Measured Pareto: HumanEval+ **79.3%**,
-  Security **83.2%**, Coding **88.9%**, Panel **95.0%** — but Multi-IF strict dropped **54% → 42%** and
-  MBPP+/MultiChallenge were incomplete. **Rejected on the Multi-IF gate; `v2b-merged` kept.**
-  (Checkpoint `ayushchinmay/inkling2-v2c-merged` stays private as an ablation artifact only.)
 
 ## Still to fill before `final_review: true`
 

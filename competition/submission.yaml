@@ -177,4 +177,4 @@ limitations: "One continuation seed and one champion checkpoint; the 24-task sui
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {model: "thinkingmachines/Inkling-2-Mini"}
+extra: {model: "thinkingmachines/Inkling-2-Mini", team: "After-Hours Team: Ayush Chinmay & Vigneshwer Ramamoorthi", team_lead: "@ayushchinmay"}

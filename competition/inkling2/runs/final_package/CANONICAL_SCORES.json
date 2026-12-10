@@ -951,25 +951,5 @@
     }
    }
   }
- },
- "ablations": {
-  "v2c": {
-   "arm": "v2c (Stage-2 scaling ablation)",
-   "hf_model": "ayushchinmay/inkling2-v2c-merged (PRIVATE \u2014 ablation artifact only, not submitted)",
-   "hardware": "RTX PRO 6000",
-   "data": "data-v2 (510 rows, byte-identical) + 150 self-authored rows (100 docstring->function, 50 OWASP secure-coding) = 660 rows; leakage LEAKAGE_ZERO (0/0 exact + LCS>=40 code / LCS>=25 prose)",
-   "measured": {
-    "HumanEval+ /164": "130/164 = 79.3%",
-    "Basic Security /95": "79/95 = 83.2%",
-    "Coding /24 (3 seeds)": "21/22/21 = 88.9%",
-    "Panel /60 (3 seeds)": "57/57/57 = 95.0%",
-    "Multi-IF /50 strict": "42.0%",
-    "MultiChallenge /266": "ungraded (0/266; no cached judgments)",
-    "MBPP+ /378": "incomplete (raw outputs not uploaded)"
-   },
-   "rejected": true,
-   "rejection_reason": "Multi-IF strict dropped 54% -> 42% and MBPP+/MultiChallenge were incomplete; the security gain (83.2%) does not offset the instruction-following regression.",
-   "verdict": "KEEP v2b-merged"
-  }
  }
 }
