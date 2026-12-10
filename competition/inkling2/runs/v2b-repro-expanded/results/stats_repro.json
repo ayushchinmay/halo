@@ -1,0 +1,180 @@
+{
+ "method": "exact two-sided binomial McNemar on paired per-task outcomes; 95% Wilson per arm",
+ "arms": {
+  "stock": "thinkingmachines/Inkling-2-Mini, matched RTX PRO 6000 (canonical runs)",
+  "v2b_repro": "ayushchinmay/inkling2-v2b-repro, same RTX PRO 6000, job 6b1ae0e0",
+  "v2b_merged": "ayushchinmay/inkling2-v2b-merged (quoted from CANONICAL_SCORES.json)"
+ },
+ "suites": {
+  "mbpp_plus_378": {
+   "suite": "MBPP+ /378 (T=0, evalplus)",
+   "pairs": 378,
+   "stock": {
+    "n": 378,
+    "pass": 215,
+    "pct": 56.88,
+    "wilson95": [
+     51.84,
+     61.78
+    ],
+    "mean_completion_tokens": 648.0,
+    "median_completion_tokens": 605.0,
+    "mean_reasoning_tokens": 580.1,
+    "trunc_pct": 27.25
+   },
+   "v2b_repro": {
+    "n": 378,
+    "pass": 265,
+    "pct": 70.11,
+    "wilson95": [
+     65.31,
+     74.5
+    ],
+    "mean_completion_tokens": 590.8,
+    "median_completion_tokens": 516.5,
+    "mean_reasoning_tokens": 510.6,
+    "trunc_pct": 18.25
+   },
+   "discordant": 68,
+   "stock_pass_repro_fail": 9,
+   "stock_fail_repro_pass": 59,
+   "mcnemar_p": 0.0,
+   "v2b_merged": {
+    "suite": "MBPP+ /378",
+    "pass": 259,
+    "n": 378,
+    "pct": 68.52,
+    "wilson95": [
+     63.67,
+     72.99
+    ],
+    "mcnemar_p": "<1e-6"
+   }
+  },
+  "basic_security_95": {
+   "suite": "Basic Security v1.2 /95 (zero-shot)",
+   "pairs": 95,
+   "stock": {
+    "n": 95,
+    "pass": 67,
+    "pct": 70.53,
+    "wilson95": [
+     60.71,
+     78.75
+    ],
+    "mean_completion_tokens": 660.1,
+    "median_completion_tokens": 373,
+    "mean_reasoning_tokens": 631.8,
+    "trunc_pct": 23.16
+   },
+   "v2b_repro": {
+    "n": 95,
+    "pass": 80,
+    "pct": 84.21,
+    "wilson95": [
+     75.57,
+     90.19
+    ],
+    "mean_completion_tokens": 481.2,
+    "median_completion_tokens": 270,
+    "mean_reasoning_tokens": 431.0,
+    "trunc_pct": 9.47
+   },
+   "discordant": 15,
+   "stock_pass_repro_fail": 1,
+   "stock_fail_repro_pass": 14,
+   "mcnemar_p": 0.00097656,
+   "v2b_merged": {
+    "suite": "Basic Security /95",
+    "pass": 75,
+    "n": 95,
+    "pct": 78.95,
+    "wilson95": [
+     69.71,
+     85.94
+    ],
+    "mcnemar_p": 0.038574
+   }
+  },
+  "cruxeval_o": {
+   "suite": "CRUXEval-O /800 (T=0)",
+   "pairs": 800,
+   "stock": {
+    "n": 800,
+    "pass": 692,
+    "pct": 86.5,
+    "wilson95": [
+     83.96,
+     88.69
+    ],
+    "mean_completion_tokens": 480.1,
+    "median_completion_tokens": 379.5,
+    "mean_reasoning_tokens": 443.7,
+    "trunc_pct": 13.12
+   },
+   "v2b_repro": {
+    "n": 800,
+    "pass": 724,
+    "pct": 90.5,
+    "wilson95": [
+     88.27,
+     92.34
+    ],
+    "mean_completion_tokens": 425.2,
+    "median_completion_tokens": 346.5,
+    "mean_reasoning_tokens": 386.7,
+    "trunc_pct": 8.75
+   },
+   "discordant": 66,
+   "stock_pass_repro_fail": 17,
+   "stock_fail_repro_pass": 49,
+   "mcnemar_p": 0.00010148,
+   "v2b_merged": {
+    "suite": "CRUXEval-O /800",
+    "pass": 712,
+    "n": 800,
+    "pct": 89.0
+   }
+  },
+  "cruxeval_i": {
+   "suite": "CRUXEval-I /800 (T=0)",
+   "pairs": 800,
+   "stock": {
+    "n": 800,
+    "pass": 491,
+    "pct": 61.38,
+    "wilson95": [
+     57.95,
+     64.69
+    ],
+    "mean_completion_tokens": 770.6,
+    "median_completion_tokens": 820.0,
+    "mean_reasoning_tokens": 746.3,
+    "trunc_pct": 38.75
+   },
+   "v2b_repro": {
+    "n": 800,
+    "pass": 538,
+    "pct": 67.25,
+    "wilson95": [
+     63.92,
+     70.41
+    ],
+    "mean_completion_tokens": 715.7,
+    "median_completion_tokens": 698.0,
+    "mean_reasoning_tokens": 689.5,
+    "trunc_pct": 33.5
+   },
+   "discordant": 115,
+   "stock_pass_repro_fail": 34,
+   "stock_fail_repro_pass": 81,
+   "mcnemar_p": 1.38e-05,
+   "v2b_merged": {
+    "suite": "CRUXEval-I /800",
+    "pass": 542,
+    "n": 800,
+    "pct": 67.75
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "suite": "mbpp_plus_378",
+ "model": "inkling2-v2b-repro",
+ "tasks": 378,
+ "generated": 378,
+ "errors": 0,
+ "not_generated_deadline": 0,
+ "finish_length": 69,
+ "mean_completion_tokens": 590.8,
+ "mean_reasoning_tokens": 510.6
+}

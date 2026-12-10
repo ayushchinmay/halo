@@ -1,0 +1,22 @@
+{
+ "suite": "mbpp_plus_matched",
+ "dataset": "MBPP+ v0.2.0 (evalplus)",
+ "hash": "ee43ecabebf20deef4bb776a405ac5b1",
+ "model": "inkling2-v2b-repro",
+ "tasks": 378,
+ "sanitize": "ast-v1",
+ "temperature": 0,
+ "seed": 37,
+ "max_tokens": 1024,
+ "mbpp_base_pass1": 303,
+ "mbpp_base_pct": 80.16,
+ "mbpp_plus_pass1": 265,
+ "mbpp_plus_pct": 70.11,
+ "cutoff_pct": 18.25,
+ "no_parse_pct": 0.0,
+ "errors": 0,
+ "mean_completion_tokens": 590.8,
+ "mean_reasoning_tokens": 510.6,
+ "regrade_note": "local py3.13 re-grade; job image py3.14 breaks evalplus setrlimit",
+ "regrade_seconds": 33.8
+}

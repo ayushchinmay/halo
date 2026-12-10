@@ -156,19 +156,18 @@ def chart_hero(scores, outdir):
     # MBPP+ /378 — matched RTX for both arms; v2b-repro NOT run
     mb = s["mbpp_plus_378"]
     rows.append(("MBPP+ /378 (p<1e-6)", float(mb["stock"]["plus"]["pct"]), None,
-                 float(mb["v2b_merged"]["plus"]["pct"]), None, None, None))
+                 float(mb["v2b_merged"]["plus"]["pct"]), None,
+                 float(mb["v2b_repro"]["plus"]["pct"]), None))
     rows.append(std_row("humaneval_plus_164", 164, "HumanEval+ /164 (p=1.1e-5)"))
-    # CRUXEval /800 (this campaign) — matched RTX for both arms; v2b-repro NOT run
-    for key, label in (("cruxeval_i_800", "CRUXEval-I /800 (p=2.4e-5)"),
-                       ("cruxeval_o_800", "CRUXEval-O /800 (p=0.0135)")):
-        node = s[key]
-        rows.append((label, float(node["stock"]["pct"]), None,
-                     float(node["v2b_merged"]["pct"]), None, None, None))
+    # CRUXEval /800 — all three arms on matched RTX hardware
+    rows.append(std_row("cruxeval_i_800", 800, "CRUXEval-I /800 (p=2.4e-5)"))
+    rows.append(std_row("cruxeval_o_800", 800, "CRUXEval-O /800 (p=0.0135)"))
     # Basic Security /95 — zero-shot, matched RTX for both arms; v2b-repro NOT run
     sec = s["basic_security_95"]
     sec_sp = 100.0 * sec["stock"]["total"]["pass"] / sec["stock"]["total"]["scored"]
     sec_mp = 100.0 * sec["v2b_merged"]["total"]["pass"] / sec["v2b_merged"]["total"]["scored"]
-    rows.append(("Basic Security /95 (zero-shot, p=0.039)", sec_sp, None, sec_mp, None, None, None))
+    sec_rp = 100.0 * sec["v2b_repro"]["total"]["pass"] / sec["v2b_repro"]["total"]["scored"]
+    rows.append(("Basic Security /95 (zero-shot, p=0.039)", sec_sp, None, sec_mp, None, sec_rp, None))
     rows.append(std_row("panel_60", 60, "Panel /60 (3 seeds)"))
     # Multi-IF canonical stores conversation-level pass PERCENTAGES
     mi = s["multi_if_50"]
@@ -302,10 +301,10 @@ def chart_hero(scores, outdir):
     frame(fig)
     footnote(fig,
              "Hardware: Stock and v2b-repro on one RTX PRO 6000 (96 GB), T=0, seeds 37/107/271 where marked; "
-             "v2b-merged is the B200 champion (matched RTX for MBPP+ / Basic Security), never blended.\n"
+             "v2b-merged is the B200 champion (matched RTX for MBPP+, Basic Security and CRUXEval), never blended.\n"
              "† Repo /50 = held-out template variants (256/510 data rows share instruction grams), not independent.\n"
              "CRUXEval-O/-I: 800 tasks each, official prompts, T=0 / 1024 tok / seed 37, graded locally (py3.13).\n"
-             "Whiskers only where 3 seeds exist. v2b-repro NOT run on MBPP+ /378, Basic Security /95 or CRUXEval (cells blank).")
+             "Whiskers only where 3 seeds exist. Every zero-overlap suite now carries all three arms; no cell is back-filled.")
     fig.subplots_adjust(left=0.175, right=0.985, top=0.865, bottom=0.245)
     p = Path(outdir) / "hero_benchmark_comparison.png"
     fig.savefig(p, dpi=300, bbox_inches="tight", pad_inches=0.25, facecolor=CANVAS)

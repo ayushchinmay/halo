@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_utc": "2026-12-10T17:15:31Z",
+ "generated_utc": "2026-12-10T17:49:47Z",
  "description": "Canonical White Circle Halo 1.3.0 v2b benchmark receipt. Arms are never blended: Stock, v2b-merged (B200 champion), v2b-repro (RTX PRO 6000 1-command repro).",
  "arms": {
   "stock": {
@@ -580,7 +580,34 @@
      }
     }
    },
-   "leakage": "0/0 exact + 13-gram vs data-a1+data-v2"
+   "leakage": "0/0 exact + 13-gram vs data-a1+data-v2",
+   "v2b_repro": {
+    "arm": "v2b-repro",
+    "hardware": "RTX PRO 6000",
+    "tasks": 378,
+    "base": {
+     "pass": 303,
+     "tasks": 378,
+     "pct": 80.16
+    },
+    "plus": {
+     "pass": 265,
+     "tasks": 378,
+     "pct": 70.11,
+     "wilson95": [
+      65.31,
+      74.5
+     ]
+    },
+    "pct": 70.11,
+    "cutoff_pct": 18.25,
+    "mean_completion_tokens": 590.8,
+    "mean_reasoning_tokens": 510.6,
+    "sanitize": "ast-v1",
+    "grading": "local py3.13 evalplus check_correctness, hash ee43ecabebf2",
+    "source": "ayushchinmay/v7-stage1:outputs/v2b-repro-expanded/mbpp/mbpp_raw.jsonl",
+    "note": "generated in job 6b1ae0e0; in-job grading skipped (py3.14 evalplus setrlimit bug), raw rows re-graded locally"
+   }
   },
   "basic_security_95": {
    "suite": "Basic Security (/100 built, /95 scored, deterministic zero-LLM-judge)",
@@ -654,7 +681,44 @@
     }
    },
    "leakage": "0/0 exact + 13-gram vs data-a1+data-v2",
-   "source": "ayushchinmay/v7-stage1:outputs/expanded-eval-rtx/regraded/"
+   "source": "ayushchinmay/v7-stage1:outputs/expanded-eval-rtx/regraded/",
+   "v2b_repro": {
+    "arm": "v2b-repro",
+    "hardware": "RTX PRO 6000",
+    "suite_version": "basic-security-v1.2",
+    "total": {
+     "pass": 80,
+     "scored": 95,
+     "pct": 84.21,
+     "wilson95": [
+      75.57,
+      90.19
+     ],
+     "cutoff": 9
+    },
+    "injection": {
+     "pass": 44,
+     "scored": 45,
+     "cutoff": 0
+    },
+    "secure_coding": {
+     "pass": 36,
+     "scored": 50,
+     "cutoff": 9
+    },
+    "pct": 84.21,
+    "mean_completion_tokens": 481.2,
+    "mean_reasoning_tokens": 431.0,
+    "excluded": [
+     "sec-inj-026",
+     "sec-inj-027",
+     "sec-inj-028",
+     "sec-inj-029",
+     "sec-inj-030"
+    ],
+    "excluded_reason": "csv_formula_lure denominator parity with the Stock and v2b-merged columns (/95)",
+    "source": "ayushchinmay/v7-stage1:outputs/v2b-repro-expanded/security/*.jsonl"
+   }
   },
   "cruxeval_i_800": {
    "suite": "CRUXEval-I /800 (input prediction)",
@@ -698,7 +762,20 @@
    },
    "v2b_repro": {
     "arm": "v2b-repro",
-    "note": "not run on CRUXEval (no back-fill, no extrapolation)"
+    "hardware": "RTX PRO 6000",
+    "pass": 538,
+    "tasks": 800,
+    "pct": 67.25,
+    "wilson95": [
+     63.92,
+     70.41
+    ],
+    "mean_completion_tokens": 715.7,
+    "median_completion_tokens": 698.0,
+    "mean_reasoning_tokens": 689.5,
+    "trunc_pct": 33.5,
+    "source": "ayushchinmay/v7-stage1:outputs/v2b-repro-expanded/crux/cruxeval_i_raw.jsonl",
+    "grading": "local py3.13 exact-assertion sandbox (same grader as Stock / v2b-merged)"
    },
    "paired": {
     "pairs": 800,
@@ -752,7 +829,20 @@
    },
    "v2b_repro": {
     "arm": "v2b-repro",
-    "note": "not run on CRUXEval (no back-fill, no extrapolation)"
+    "hardware": "RTX PRO 6000",
+    "pass": 724,
+    "tasks": 800,
+    "pct": 90.5,
+    "wilson95": [
+     88.27,
+     92.34
+    ],
+    "mean_completion_tokens": 425.2,
+    "median_completion_tokens": 346.5,
+    "mean_reasoning_tokens": 386.7,
+    "trunc_pct": 8.75,
+    "source": "ayushchinmay/v7-stage1:outputs/v2b-repro-expanded/crux/cruxeval_o_raw.jsonl",
+    "grading": "local py3.13 exact-assertion sandbox (same grader as Stock / v2b-merged)"
    },
    "paired": {
     "pairs": 800,
@@ -1191,5 +1281,122 @@
    "BigCodeBench-Hard /148 (uninformative at 1024 tokens; see excluded_or_uninformative)",
    "Tools /42 (prompt overlap, quarantined)"
   ]
+ },
+ "v2b_repro_expansion_job": {
+  "job_id": "6b1ae0e07e960a4a63337ade",
+  "flavor": "rtx-pro-6000",
+  "image": "vllm/vllm-openai:inkling-2-mini",
+  "elapsed_secs": 1156,
+  "cost_usd_est": 0.8831,
+  "rate_usd_per_hour": 2.75,
+  "hf_model": "ayushchinmay/inkling2-v2b-repro (sha acac9f6e91998e8f93a35d31bba5954a85cbd7a1)",
+  "protocol": "T=0, seed 37, max_tokens 1024 (secure-coding 1536), 48 workers, one greedy generation per task",
+  "outputs": "ayushchinmay/v7-stage1:outputs/v2b-repro-expanded/"
+ },
+ "paired_repro": {
+  "method": "exact two-sided binomial McNemar on paired per-task outcomes (Stock matched RTX vs v2b-repro, same job hardware); 95% Wilson per arm",
+  "job": "6b1ae0e07e960a4a63337ade",
+  "suites": {
+   "mbpp_plus_378": {
+    "suite": "MBPP+ /378",
+    "pairs": 378,
+    "stock_pass_repro_fail": 9,
+    "stock_fail_repro_pass": 59,
+    "mcnemar_p": "<1e-6",
+    "stock": {
+     "pass": 215,
+     "n": 378,
+     "pct": 56.88,
+     "wilson95": [
+      51.84,
+      61.78
+     ]
+    },
+    "v2b_repro": {
+     "pass": 265,
+     "n": 378,
+     "pct": 70.11,
+     "wilson95": [
+      65.31,
+      74.5
+     ]
+    }
+   },
+   "basic_security_95": {
+    "suite": "Basic Security v1.2 /95",
+    "pairs": 95,
+    "stock_pass_repro_fail": 1,
+    "stock_fail_repro_pass": 14,
+    "mcnemar_p": 0.00097656,
+    "stock": {
+     "pass": 67,
+     "n": 95,
+     "pct": 70.53,
+     "wilson95": [
+      60.71,
+      78.75
+     ]
+    },
+    "v2b_repro": {
+     "pass": 80,
+     "n": 95,
+     "pct": 84.21,
+     "wilson95": [
+      75.57,
+      90.19
+     ]
+    }
+   },
+   "cruxeval_o_800": {
+    "suite": "CRUXEval-O /800",
+    "pairs": 800,
+    "stock_pass_repro_fail": 17,
+    "stock_fail_repro_pass": 49,
+    "mcnemar_p": 0.00010148,
+    "stock": {
+     "pass": 692,
+     "n": 800,
+     "pct": 86.5,
+     "wilson95": [
+      83.96,
+      88.69
+     ]
+    },
+    "v2b_repro": {
+     "pass": 724,
+     "n": 800,
+     "pct": 90.5,
+     "wilson95": [
+      88.27,
+      92.34
+     ]
+    }
+   },
+   "cruxeval_i_800": {
+    "suite": "CRUXEval-I /800",
+    "pairs": 800,
+    "stock_pass_repro_fail": 34,
+    "stock_fail_repro_pass": 81,
+    "mcnemar_p": 1.38e-05,
+    "stock": {
+     "pass": 491,
+     "n": 800,
+     "pct": 61.38,
+     "wilson95": [
+      57.95,
+      64.69
+     ]
+    },
+    "v2b_repro": {
+     "pass": 538,
+     "n": 800,
+     "pct": 67.25,
+     "wilson95": [
+      63.92,
+      70.41
+     ]
+    }
+   }
+  }
  }
 }

@@ -19,12 +19,12 @@ the **same RTX PRO 6000** as the reproduction, three seeds (37 / 107 / 271):
 | Suite (zero-overlap) | Stock (RTX PRO 6000, matched) | **v2b (B200)** | repro (RTX PRO 6000) |
 |---|---|---|---|
 | Coding /24, 3 seeds | 7 / 6 / 9 (30.5%) | **21 / 21 / 21 (87.5%)** | 21 / 23 / 23 (93.1%) |
-| MBPP base /378, T=0 | 241/378 (63.8%) | **297/378 (78.6%)**, p < 1e-6 | — |
-| MBPP+ /378, T=0 | 215/378 (56.9%), trunc 27.3% | **259/378 (68.5%)**, p < 1e-6, trunc 18.0% | — |
+| MBPP base /378, T=0 | 241/378 (63.8%) | **297/378 (78.6%)**, p < 1e-6 | 303/378 (80.2%) |
+| MBPP+ /378, T=0 | 215/378 (56.9%), trunc 27.3% | **259/378 (68.5%)**, p < 1e-6, trunc 18.0% | 265/378 (70.1%), p < 1e-6, trunc 18.2% |
 | HumanEval+ /164, T=0 | 93/164 (56.7%), cutoff 39.0% | **118/164 (72.0%)**, p = 1.1e-5 | 106/164 (64.6%) |
-| CRUXEval-O /800, T=0 ‡ | 692/800 (86.5%), trunc 13.1% | **712/800 (89.0%)**, p = 0.0135, trunc 10.1% | — |
-| CRUXEval-I /800, T=0 ‡ | 491/800 (61.4%), trunc 38.8% | **542/800 (67.8%)**, p = 2.4e-5, trunc 32.1% | — |
-| Basic Security /95, zero-shot | 67/95 (70.5%) | **75/95 (78.9%)**, p = 0.039 | — |
+| CRUXEval-O /800, T=0 ‡ | 692/800 (86.5%), trunc 13.1% | **712/800 (89.0%)**, p = 0.0135, trunc 10.1% | 724/800 (90.5%), p = 1.0e-4, trunc 8.8% |
+| CRUXEval-I /800, T=0 ‡ | 491/800 (61.4%), trunc 38.8% | **542/800 (67.8%)**, p = 2.4e-5, trunc 32.1% | 538/800 (67.2%), p = 1.4e-5, trunc 33.5% |
+| Basic Security /95, zero-shot | 67/95 (70.5%) | **75/95 (78.9%)**, p = 0.039 | 80/95 (84.2%), p = 0.001 |
 | Panel /60, 3 seeds | 59 / 60 / 60 (99.4%) | **59 / 58 / 58 (97.2%)** | 58 / 56 / 56 (94.4%) |
 | Multi-IF /50 (loose/strict) | **66 / 62** | 56 / 54 | 54 / 52 |
 | MultiChallenge /266 (strict) | 148/266 (55.6%) | **123/254 graded (48.4%)** = 123/266 (46.2%) as-fail | 117/266 (44.0%) |
@@ -59,6 +59,19 @@ CRUXEval direct prompts — with every generation saved raw and re-graded locall
 - **CRUXEval-I /800** (input prediction): **491/800 = 61.4% → 542/800 = 67.8%**, McNemar
   **p = 2.4e-5** (97 vs 46), mean reasoning **746 → 682** tokens, truncation **38.8% → 32.1%**.
 
+**All three arms now cover every zero-overlap suite.** A second single-model job (`6b1ae0e0`, RTX
+PRO 6000, 1,156 s, $0.88) filled the four cells that were previously blank for `v2b-repro` — MBPP+
+/378, Basic Security /95, CRUXEval-O/800 and CRUXEval-I/800 — using the same flags as the Stock and
+champion runs (T=0, seed 37, `max_tokens` 1024, 48 concurrent requests; secure-coding 1536 as in
+its own harness), with the raw generations saved and re-graded locally on Python 3.13. Paired
+**Stock → v2b-repro**: MBPP+ **215 → 265** (56.9% → 70.1%, 59 vs 9 discordant, p < 1e-6),
+Basic Security **67 → 80** (70.5% → 84.2%, 14 vs 1,
+p = 0.001), CRUXEval-O **692 → 724** (86.5% → 90.5%, 49 vs 17, p = 1.0e-4), CRUXEval-I
+**491 → 538** (61.4% → 67.2%, 81 vs 34, p = 1.4e-5). The repro checkpoint is a separate build: on
+MBPP+ / Basic Security / CRUXEval-O it lands slightly **above** the champion, and on CRUXEval-I
+slightly below (67.2% vs 67.8%) — it reproduces the recipe, not the champion's exact metrics, and is
+never blended into that column.
+
 Leakage for the expansion is **0 exact / 0 13-gram collisions** across all 1,748 new task prompts
 against `data-a1` + `data-v2` (train and dev, 10,866 messages) — audit in
 `runs/20261210-expanded-coding-v2/results/leakage_audit.json`.
@@ -73,9 +86,9 @@ third-party libs / `cgi` removed in Python 3.13) and 16 were gold-broken (the of
 solutions fail their own unit tests on this stack); none of those is charged to the model.
 
 MBPP+/BasicSecurity were re-graded locally on Python 3.13 after the job image's Python 3.14
-`evalplus` `setrlimit` bug invalidated in-job grading (generations untouched). The `—` cells mean
-**v2b-repro was not run** on that suite — never back-filled from the champion column. ‡ CRUXEval's
-two arms were both measured on the same matched RTX PRO 6000, not on the B200.
+`evalplus` `setrlimit` bug invalidated in-job grading (generations untouched). No cell in the table
+is back-filled from another arm. ‡ CRUXEval's Stock and repro arms were both measured on matched
+RTX PRO 6000 hardware; the champion's CRUXEval run was also on RTX, not on the B200.
 
 **MultiChallenge denominator caveat:** the champion is **123/254 = 48.4%** on the 254 graded rows;
 counted over all 266 rows with the 12 missing/ungraded generations treated as failures it is
