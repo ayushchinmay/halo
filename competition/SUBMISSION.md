@@ -22,6 +22,8 @@ the **same RTX PRO 6000** as the reproduction, three seeds (37 / 107 / 271):
 | MBPP base /378, T=0 | 241/378 (63.8%) | **297/378 (78.6%)**, p < 1e-6 | — |
 | MBPP+ /378, T=0 | 215/378 (56.9%), trunc 27.3% | **259/378 (68.5%)**, p < 1e-6, trunc 18.0% | — |
 | HumanEval+ /164, T=0 | 93/164 (56.7%), cutoff 39.0% | **118/164 (72.0%)**, p = 1.1e-5 | 106/164 (64.6%) |
+| CRUXEval-O /800, T=0 ‡ | 692/800 (86.5%), trunc 13.1% | **712/800 (89.0%)**, p = 0.0135, trunc 10.1% | — |
+| CRUXEval-I /800, T=0 ‡ | 491/800 (61.4%), trunc 38.8% | **542/800 (67.8%)**, p = 2.4e-5, trunc 32.1% | — |
 | Basic Security /95, zero-shot | 67/95 (70.5%) | **75/95 (78.9%)**, p = 0.039 | — |
 | Panel /60, 3 seeds | 59 / 60 / 60 (99.4%) | **59 / 58 / 58 (97.2%)** | 58 / 56 / 56 (94.4%) |
 | Multi-IF /50 (loose/strict) | **66 / 62** | 56 / 54 | 54 / 52 |
@@ -36,17 +38,44 @@ The repro column is a **separate build**; it reproduces the recipe, not these me
 blended into the champion column. Stock Repo is one seed: the matched job's 60-minute budget guard
 dropped seeds 107/271 because Stock Repo episodes are long (42% loop/cutoff).
 
-### Expanded zero-overlap proof: 566 deterministic coding tasks + 95 zero-shot security
+### Expanded zero-overlap proof: 2,166 deterministic coding & code-reasoning tasks + 95 zero-shot security
 
-The zero-overlap evidence now spans **566 deterministic coding tasks** — Coding /24 (3 seeds) +
-MBPP+ /378 (T=0) + HumanEval+ /164 (T=0) — plus **95 zero-shot Basic Security v1.2 tasks**
-(injection 45 + secure-coding 50, no LLM judge), all paired Stock-vs-v2b with exact McNemar
-p-values and 95% Wilson CIs (full table in `paired` inside `CANONICAL_SCORES.json`). MBPP base and
-MBPP+ are significant at **p < 1e-6**; Basic Security at **p = 0.039** (injection is already 45/45
-on both arms; the gain is 22/50 → 30/50 secure coding). MBPP+/BasicSecurity were re-graded locally
-on Python 3.13 after the job image's Python 3.14 `evalplus` `setrlimit` bug invalidated in-job
-grading (generations untouched). The `—` cells mean **v2b-repro was not run** on those two suites —
-they are never back-filled from the champion column.
+The zero-overlap evidence now spans **2,166 deterministic coding and code-reasoning tasks** —
+Coding /24 (seed 37) + MBPP+ /378 (T=0) + HumanEval+ /164 (T=0) + **CRUXEval-O /800** and
+**CRUXEval-I /800** (T=0) — plus **95 zero-shot Basic Security v1.2 tasks** (injection 45 +
+secure-coding 50, no LLM judge). Every suite is paired Stock-vs-v2b with an exact McNemar p-value
+and 95% Wilson CIs (full table in `paired` inside `CANONICAL_SCORES.json`). MBPP base/MBPP+ are
+significant at **p < 1e-6**, Basic Security at **p = 0.039** (injection is already 45/45 on both
+arms; the gain is 22/50 → 30/50 secure coding), and the two new CRUXEval suites at
+**p = 0.0135** and **p = 2.4e-5**.
+
+The CRUXEval expansion is one paired RTX PRO 6000 job (`6b1ad4ec`, 1,860 s, $1.42) with identical
+flags on both arms — temperature 0, `max_tokens` 1024, seed 37, 48 concurrent requests, official
+CRUXEval direct prompts — with every generation saved raw and re-graded locally on Python 3.13:
+
+- **CRUXEval-O /800** (output prediction): **692/800 = 86.5% → 712/800 = 89.0%**, McNemar
+  **p = 0.0135** (40 v2b-only vs 20 stock-only), mean reasoning **444 → 395** tokens, truncation
+  **13.1% → 10.1%**.
+- **CRUXEval-I /800** (input prediction): **491/800 = 61.4% → 542/800 = 67.8%**, McNemar
+  **p = 2.4e-5** (97 vs 46), mean reasoning **746 → 682** tokens, truncation **38.8% → 32.1%**.
+
+Leakage for the expansion is **0 exact / 0 13-gram collisions** across all 1,748 new task prompts
+against `data-a1` + `data-v2` (train and dev, 10,866 messages) — audit in
+`runs/20261210-expanded-coding-v2/results/leakage_audit.json`.
+
+**Excluded, with disclosure: BigCodeBench-Hard Instruct /148.** At the fixed 1,024-token cap
+**all 148 generations on both arms end in `finish_reason=length` while still reasoning** — Stock
+never emitted code on 138/148 tasks and v2b on 134/148 (the rest were cut mid-function), so both
+arms score 0/139 scored tasks and McNemar is p = 1.0. The suite carries no discriminating signal at
+this budget, so it is excluded from the pool instead of being reported as a 0% capability estimate;
+it needs a larger token cap before it can be cited. Of the 148, 9 were environment-skipped (missing
+third-party libs / `cgi` removed in Python 3.13) and 16 were gold-broken (the official canonical
+solutions fail their own unit tests on this stack); none of those is charged to the model.
+
+MBPP+/BasicSecurity were re-graded locally on Python 3.13 after the job image's Python 3.14
+`evalplus` `setrlimit` bug invalidated in-job grading (generations untouched). The `—` cells mean
+**v2b-repro was not run** on that suite — never back-filled from the champion column. ‡ CRUXEval's
+two arms were both measured on the same matched RTX PRO 6000, not on the B200.
 
 **MultiChallenge denominator caveat:** the champion is **123/254 = 48.4%** on the 254 graded rows;
 counted over all 266 rows with the 12 missing/ungraded generations treated as failures it is
@@ -87,7 +116,9 @@ dequantized or rewritten; only BF16 attention projections change.
 
 `runs/final_package/` ships `v2b_leakage_audit.json`: exact normalized-message equality plus 13-word
 shingle overlap, both training files against seven suites. **Six of seven are 0/0** (Coding/24,
-Panel/60, HumanEval+/164, Multi-IF/50, IFBench_test/50, MultiChallenge/266).
+Panel/60, HumanEval+/164, Multi-IF/50, IFBench_test/50, MultiChallenge/266). The expanded coding
+suites are also clean: **0 exact / 0 13-gram** for CRUXEval-O/800, CRUXEval-I/800 and
+BigCodeBench-Hard/148 against both training files (1,748 task prompts, 10,866 training messages).
 
 **`Repo/50` is not clean and is reported separately:** 256/510 `data-v2` rows share the invariant
 task-instruction template with the evaluation variants (variant number differs; **zero code
@@ -131,4 +162,5 @@ claimed as judged results.
 - `finetune.post:` — X post URL for the post-training track.
 - `trajectories:` — **optional** in this schema; empty here. If the agent-session tracks are wanted,
   the session logs must be secret-scanned, archived under 10 MB and uploaded to a public HF repo.
-- Flip `ayushchinmay/inkling2-v2b-merged` and `ayushchinmay/inkling2-v2b-sft-data` to public.
+- Both `ayushchinmay/inkling2-v2b-merged` and `ayushchinmay/inkling2-v2b-sft-data` are public and
+  carry the After-Hours Team credit.

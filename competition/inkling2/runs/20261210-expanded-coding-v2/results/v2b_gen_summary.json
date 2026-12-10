@@ -1,0 +1,41 @@
+{
+ "model": "inkling2-v2b",
+ "endpoint": "http://127.0.0.1:8000/v1",
+ "workers": 48,
+ "max_tokens": 1024,
+ "seed": 37,
+ "temperature": 0.0,
+ "elapsed_secs": 619.4,
+ "suites": {
+  "cruxeval_o": {
+   "tasks": 800,
+   "generated": 800,
+   "errors": 0,
+   "not_generated_deadline": 0,
+   "finish_length": 81,
+   "finish_length_pct": 10.12,
+   "mean_completion_tokens": 432.3,
+   "elapsed_secs": 212.7
+  },
+  "cruxeval_i": {
+   "tasks": 800,
+   "generated": 800,
+   "errors": 0,
+   "not_generated_deadline": 0,
+   "finish_length": 257,
+   "finish_length_pct": 32.12,
+   "mean_completion_tokens": 708.4,
+   "elapsed_secs": 511.2
+  },
+  "bcb_hard": {
+   "tasks": 148,
+   "generated": 148,
+   "errors": 0,
+   "not_generated_deadline": 0,
+   "finish_length": 146,
+   "finish_length_pct": 98.65,
+   "mean_completion_tokens": 1022.9,
+   "elapsed_secs": 619.4
+  }
+ }
+}

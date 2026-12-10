@@ -158,6 +158,12 @@ def chart_hero(scores, outdir):
     rows.append(("MBPP+ /378 (p<1e-6)", float(mb["stock"]["plus"]["pct"]), None,
                  float(mb["v2b_merged"]["plus"]["pct"]), None, None, None))
     rows.append(std_row("humaneval_plus_164", 164, "HumanEval+ /164 (p=1.1e-5)"))
+    # CRUXEval /800 (this campaign) — matched RTX for both arms; v2b-repro NOT run
+    for key, label in (("cruxeval_i_800", "CRUXEval-I /800 (p=2.4e-5)"),
+                       ("cruxeval_o_800", "CRUXEval-O /800 (p=0.0135)")):
+        node = s[key]
+        rows.append((label, float(node["stock"]["pct"]), None,
+                     float(node["v2b_merged"]["pct"]), None, None, None))
     # Basic Security /95 — zero-shot, matched RTX for both arms; v2b-repro NOT run
     sec = s["basic_security_95"]
     sec_sp = 100.0 * sec["stock"]["total"]["pass"] / sec["stock"]["total"]["scored"]
@@ -175,7 +181,7 @@ def chart_hero(scores, outdir):
     variants = [std_row("repo_50", 50, "Repo /50 †")]
 
     fig, (axL, axR) = plt.subplots(
-        1, 2, figsize=(14, 6.2), gridspec_kw={"width_ratios": [1.42, 1.0], "wspace": 0.30})
+        1, 2, figsize=(14, 6.9), gridspec_kw={"width_ratios": [1.42, 1.0], "wspace": 0.30})
     fig.patch.set_facecolor(CANVAS)
     panel(axL); panel(axR)
 
@@ -298,8 +304,9 @@ def chart_hero(scores, outdir):
              "Hardware: Stock and v2b-repro on one RTX PRO 6000 (96 GB), T=0, seeds 37/107/271 where marked; "
              "v2b-merged is the B200 champion (matched RTX for MBPP+ / Basic Security), never blended.\n"
              "† Repo /50 = held-out template variants (256/510 data rows share instruction grams), not independent.\n"
-             "Whiskers only where 3 seeds exist. v2b-repro NOT run on MBPP+ /378 or Basic Security /95 (cells blank).")
-    fig.subplots_adjust(left=0.16, right=0.985, top=0.855, bottom=0.215)
+             "CRUXEval-O/-I: 800 tasks each, official prompts, T=0 / 1024 tok / seed 37, graded locally (py3.13).\n"
+             "Whiskers only where 3 seeds exist. v2b-repro NOT run on MBPP+ /378, Basic Security /95 or CRUXEval (cells blank).")
+    fig.subplots_adjust(left=0.175, right=0.985, top=0.865, bottom=0.245)
     p = Path(outdir) / "hero_benchmark_comparison.png"
     fig.savefig(p, dpi=300, bbox_inches="tight", pad_inches=0.25, facecolor=CANVAS)
     _report_bbox(fig, p.name)
@@ -357,7 +364,9 @@ def chart_engineering(outdir):
         axR.text(p_ + 1.6, y0, f"{sv}/50  ·  {p_:.0f}%", va="center", ha="left",
                  fontsize=8.6, family=MONO, color="#1F2937")
         badge = C_GAIN if c_ < 5 else (C_AMBER if c_ < 30 else C_ROSE)
-        axR.text(1.6, y0, f"cutoff {c_:.0f}%", va="center", ha="left", fontsize=7.4,
+        # short "cut n%" badge: the longer "cutoff n%" string collided with the
+        # "n/50 · p%" label on the 12% bars at 300 DPI.
+        axR.text(1.6, y0, f"cut {c_:.0f}%", va="center", ha="left", fontsize=7.2,
                  family=MONO, color="white", alpha=0.95,
                  bbox=dict(boxstyle="round,pad=0.24,rounding_size=0.4", facecolor=badge, edgecolor="none"))
 
@@ -502,13 +511,19 @@ def check_text_bboxes(fig):
     return problems
 
 
+BBOX_PROBLEMS = []
+
+
 def _report_bbox(fig, name):
-    """Run the text-bbox overlap/clipping check and print a one-line verdict."""
+    """Run the text-bbox overlap/clipping check at the shipped 300 DPI, print a verdict,
+    and record failures."""
+    fig.set_dpi(300)
     problems = check_text_bboxes(fig)
     if problems:
         print(f"[bbox] {name}: {len(problems)} collision(s)")
         for pr in problems:
             print("        " + pr)
+        BBOX_PROBLEMS.extend(f"{name}: {pr}" for pr in problems)
     else:
         print(f"[bbox] {name}: OK (zero text collisions)")
 
@@ -524,6 +539,9 @@ def main():
     scores, _ = load_scores(args.scores)
     for p in (chart_hero(scores, outdir), chart_engineering(outdir), chart_multichallenge(scores, outdir)):
         print("wrote", p)
+    if BBOX_PROBLEMS:
+        raise SystemExit(f"BBOX_CHECK_FAILED: {len(BBOX_PROBLEMS)} text collision(s)/clipping")
+    print("BBOX_CHECK_PASS")
 
 
 if __name__ == "__main__":

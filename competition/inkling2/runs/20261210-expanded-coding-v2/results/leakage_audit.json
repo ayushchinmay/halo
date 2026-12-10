@@ -1,0 +1,34 @@
+{
+ "method": "exact normalized message match + 13-gram word shingles",
+ "train": {
+  "files": [
+   "data-a1/train+dev (88 rows)",
+   "data-v2/train+dev (644 rows)"
+  ],
+  "messages": 10866,
+  "grams": 10964
+ },
+ "suites": {
+  "cruxeval_o": {
+   "tasks": 800,
+   "exact_collisions": 0,
+   "exact_tasks": [],
+   "gram_collisions": 0,
+   "gram_tasks": []
+  },
+  "cruxeval_i": {
+   "tasks": 800,
+   "exact_collisions": 0,
+   "exact_tasks": [],
+   "gram_collisions": 0,
+   "gram_tasks": []
+  },
+  "bcb_hard": {
+   "tasks": 148,
+   "exact_collisions": 0,
+   "exact_tasks": [],
+   "gram_collisions": 0,
+   "gram_tasks": []
+  }
+ }
+}

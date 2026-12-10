@@ -1,0 +1,111 @@
+{
+ "job": "expanded-coding-v2",
+ "flavor": "rtx-pro-6000",
+ "paired": [
+  "thinkingmachines/Inkling-2-Mini (stock)",
+  "ayushchinmay/inkling2-v2b-merged"
+ ],
+ "suites": [
+  "CRUXEval-O /800 (official direct output prompt)",
+  "CRUXEval-I /800 (official direct input prompt)",
+  "BigCodeBench-Hard Instruct /148 (bigcode/bigcodebench-hard v0.1.4, official instruction prefix)"
+ ],
+ "protocol": {
+  "temperature": 0.0,
+  "max_tokens": 1024,
+  "seed": 37,
+  "workers": 48,
+  "suffix_caching": true
+ },
+ "started_utc": "2026-12-10T16:36:02Z",
+ "finished_utc": "2026-12-10T17:07:02Z",
+ "elapsed_secs": 1860,
+ "rate_usd_per_hour": 2.75,
+ "cost_usd_est": 1.4208,
+ "leakage": "0 exact + 0 13-gram vs data-a1+data-v2 (1,748 tasks; see leak_audit.json)",
+ "arms": {
+  "stock": {
+   "model": "inkling2-mini-stock",
+   "endpoint": "http://127.0.0.1:8000/v1",
+   "workers": 48,
+   "max_tokens": 1024,
+   "seed": 37,
+   "temperature": 0.0,
+   "elapsed_secs": 799.3,
+   "suites": {
+    "cruxeval_o": {
+     "tasks": 800,
+     "generated": 800,
+     "errors": 0,
+     "not_generated_deadline": 0,
+     "finish_length": 105,
+     "finish_length_pct": 13.12,
+     "mean_completion_tokens": 480.1,
+     "elapsed_secs": 327.9
+    },
+    "cruxeval_i": {
+     "tasks": 800,
+     "generated": 800,
+     "errors": 0,
+     "not_generated_deadline": 0,
+     "finish_length": 310,
+     "finish_length_pct": 38.75,
+     "mean_completion_tokens": 770.6,
+     "elapsed_secs": 678.0
+    },
+    "bcb_hard": {
+     "tasks": 148,
+     "generated": 148,
+     "errors": 0,
+     "not_generated_deadline": 0,
+     "finish_length": 148,
+     "finish_length_pct": 100.0,
+     "mean_completion_tokens": 1024.0,
+     "elapsed_secs": 799.3
+    }
+   }
+  },
+  "v2b": {
+   "model": "inkling2-v2b",
+   "endpoint": "http://127.0.0.1:8000/v1",
+   "workers": 48,
+   "max_tokens": 1024,
+   "seed": 37,
+   "temperature": 0.0,
+   "elapsed_secs": 619.4,
+   "suites": {
+    "cruxeval_o": {
+     "tasks": 800,
+     "generated": 800,
+     "errors": 0,
+     "not_generated_deadline": 0,
+     "finish_length": 81,
+     "finish_length_pct": 10.12,
+     "mean_completion_tokens": 432.3,
+     "elapsed_secs": 212.7
+    },
+    "cruxeval_i": {
+     "tasks": 800,
+     "generated": 800,
+     "errors": 0,
+     "not_generated_deadline": 0,
+     "finish_length": 257,
+     "finish_length_pct": 32.12,
+     "mean_completion_tokens": 708.4,
+     "elapsed_secs": 511.2
+    },
+    "bcb_hard": {
+     "tasks": 148,
+     "generated": 148,
+     "errors": 0,
+     "not_generated_deadline": 0,
+     "finish_length": 146,
+     "finish_length_pct": 98.65,
+     "mean_completion_tokens": 1022.9,
+     "elapsed_secs": 619.4
+    }
+   }
+  }
+ },
+ "skips": ""
+}

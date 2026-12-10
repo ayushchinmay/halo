@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_utc": "2026-12-10T15:27:07Z",
+ "generated_utc": "2026-12-10T17:15:31Z",
  "description": "Canonical White Circle Halo 1.3.0 v2b benchmark receipt. Arms are never blended: Stock, v2b-merged (B200 champion), v2b-repro (RTX PRO 6000 1-command repro).",
  "arms": {
   "stock": {
@@ -48,6 +48,16 @@
    ],
    "result": "0/0 exact + 13-gram",
    "audit_file": "outputs/expanded-eval-rtx/expanded_eval_leakage_v1.2.json"
+  },
+  "expanded_coding": {
+   "suites": [
+    "CRUXEval-O /800",
+    "CRUXEval-I /800",
+    "BigCodeBench-Hard /148"
+   ],
+   "result": "0 exact / 0 13-gram collisions across all 1,748 new task prompts vs data-a1+data-v2 (train+dev, 10,866 messages)",
+   "audit_file": "competition/inkling2/runs/20261210-expanded-coding-v2/results/leakage_audit.json",
+   "hf_copy": "ayushchinmay/v7-stage1:expanded-coding-v2/graded/leakage_audit.json"
   }
  },
  "suites": {
@@ -284,7 +294,7 @@
     "rtx_matched": {
      "loose": 66,
      "strict": 62,
-     "source": "runs/V2B_FINAL_RTX_REPORT.md \u00a73"
+     "source": "runs/V2B_FINAL_RTX_REPORT.md §3"
     }
    },
    "v2b_merged": {
@@ -340,7 +350,7 @@
     },
     "cutoff_pct": 8.27,
     "mean_tokens": 1129.9,
-    "source": "runs/V10_MC_GRADER_AUDIT.md \u00a73 (recomputed from ayushchinmay/v7-stage1:outputs/stock-eval/mc_stock_scored.jsonl + mc_stock.jsonl)"
+    "source": "runs/V10_MC_GRADER_AUDIT.md §3 (recomputed from ayushchinmay/v7-stage1:outputs/stock-eval/mc_stock_scored.jsonl + mc_stock.jsonl)"
    },
    "v2b_merged": {
     "arm": "v2b-merged",
@@ -359,7 +369,7 @@
      "INFERENCE_MEMORY": "52.78 official / strict lower by 17 total",
      "note": "axes recorded in the lenient summary; strict total from the audit"
     },
-    "source": "runs/V10_MC_GRADER_AUDIT.md \u00a73; ayushchinmay/v7-stage1:outputs/freeze-audit/mc_v2b_summary.json",
+    "source": "runs/V10_MC_GRADER_AUDIT.md §3; ayushchinmay/v7-stage1:outputs/freeze-audit/mc_v2b_summary.json",
     "denominators": {
      "graded": "123/254 = 48.43% (254 graded rows; 12 missing/ungraded)",
      "missing_as_fail": "123/266 = 46.24% (12 missing/ungraded rows counted as failures)"
@@ -399,7 +409,7 @@
    }
   },
   "repo_50": {
-   "suite": "v2_multi_file_dev (/50) \u2014 HELD-OUT TASK-TEMPLATE VARIANTS, not an independent distribution",
+   "suite": "v2_multi_file_dev (/50) — HELD-OUT TASK-TEMPLATE VARIANTS, not an independent distribution",
    "seeds": [
     37,
     107,
@@ -645,11 +655,119 @@
    },
    "leakage": "0/0 exact + 13-gram vs data-a1+data-v2",
    "source": "ayushchinmay/v7-stage1:outputs/expanded-eval-rtx/regraded/"
+  },
+  "cruxeval_i_800": {
+   "suite": "CRUXEval-I /800 (input prediction)",
+   "dataset": "facebookresearch/cruxeval data/cruxeval.jsonl (800 tasks), official make_direct_input_prompt",
+   "conditions": "chat completions, temperature 0, seed 37, max_tokens 1024, 48 workers, one greedy generation per task; raw JSONL saved in-job, graded locally on Python 3.13 by executing the task code in a forked rlimit child (CRUXEval's own check_correctness recipe)",
+   "stock": {
+    "arm": "stock",
+    "hardware": "RTX PRO 6000 (matched paired job)",
+    "model": "thinkingmachines/Inkling-2-Mini",
+    "pass": 491,
+    "tasks": 800,
+    "pct": 61.38,
+    "wilson95": [
+     57.95,
+     64.69
+    ],
+    "mean_completion_tokens": 770.6,
+    "median_completion_tokens": 822,
+    "mean_reasoning_tokens": 746.3,
+    "trunc_pct": 38.75,
+    "parse_fail": 307,
+    "source": "ayushchinmay/v7-stage1:outputs/expanded-coding-v2/stock/cruxeval_i_raw.jsonl"
+   },
+   "v2b_merged": {
+    "arm": "v2b-merged",
+    "hardware": "RTX PRO 6000 (matched paired job)",
+    "model": "ayushchinmay/inkling2-v2b-merged",
+    "pass": 542,
+    "tasks": 800,
+    "pct": 67.75,
+    "wilson95": [
+     64.43,
+     70.9
+    ],
+    "mean_completion_tokens": 708.4,
+    "median_completion_tokens": 700,
+    "mean_reasoning_tokens": 681.9,
+    "trunc_pct": 32.12,
+    "parse_fail": 252,
+    "source": "ayushchinmay/v7-stage1:outputs/expanded-coding-v2/v2b/cruxeval_i_raw.jsonl"
+   },
+   "v2b_repro": {
+    "arm": "v2b-repro",
+    "note": "not run on CRUXEval (no back-fill, no extrapolation)"
+   },
+   "paired": {
+    "pairs": 800,
+    "discordant": 143,
+    "stock_pass_v2b_fail": 46,
+    "stock_fail_v2b_pass": 97,
+    "mcnemar_p": 2.408e-05
+   },
+   "leakage": "0 exact + 0 13-gram vs data-a1+data-v2 (leakage_audit.json, 800-task prompt set)",
+   "grading": "exact assertion execution; pass = f(predicted_input) reproduces the gold output"
+  },
+  "cruxeval_o_800": {
+   "suite": "CRUXEval-O /800 (output prediction)",
+   "dataset": "facebookresearch/cruxeval data/cruxeval.jsonl (800 tasks), official make_direct_output_prompt",
+   "conditions": "chat completions, temperature 0, seed 37, max_tokens 1024, 48 workers, one greedy generation per task; raw JSONL saved in-job, graded locally on Python 3.13 by executing the task code in a forked rlimit child (CRUXEval's own check_correctness recipe)",
+   "stock": {
+    "arm": "stock",
+    "hardware": "RTX PRO 6000 (matched paired job)",
+    "model": "thinkingmachines/Inkling-2-Mini",
+    "pass": 692,
+    "tasks": 800,
+    "pct": 86.5,
+    "wilson95": [
+     83.96,
+     88.69
+    ],
+    "mean_completion_tokens": 480.1,
+    "median_completion_tokens": 380,
+    "mean_reasoning_tokens": 443.7,
+    "trunc_pct": 13.12,
+    "parse_fail": 100,
+    "source": "ayushchinmay/v7-stage1:outputs/expanded-coding-v2/stock/cruxeval_o_raw.jsonl"
+   },
+   "v2b_merged": {
+    "arm": "v2b-merged",
+    "hardware": "RTX PRO 6000 (matched paired job)",
+    "model": "ayushchinmay/inkling2-v2b-merged",
+    "pass": 712,
+    "tasks": 800,
+    "pct": 89.0,
+    "wilson95": [
+     86.64,
+     90.98
+    ],
+    "mean_completion_tokens": 432.3,
+    "median_completion_tokens": 352,
+    "mean_reasoning_tokens": 394.5,
+    "trunc_pct": 10.12,
+    "parse_fail": 75,
+    "source": "ayushchinmay/v7-stage1:outputs/expanded-coding-v2/v2b/cruxeval_o_raw.jsonl"
+   },
+   "v2b_repro": {
+    "arm": "v2b-repro",
+    "note": "not run on CRUXEval (no back-fill, no extrapolation)"
+   },
+   "paired": {
+    "pairs": 800,
+    "discordant": 60,
+    "stock_pass_v2b_fail": 20,
+    "stock_fail_v2b_pass": 40,
+    "mcnemar_p": 0.01348929
+   },
+   "leakage": "0 exact + 0 13-gram vs data-a1+data-v2 (leakage_audit.json, 800-task prompt set)",
+   "grading": "exact assertion execution; pass = the predicted literal equals the gold output when executed"
   }
  },
  "quarantined": {
   "suite": "multi_harness_tool_dev (/42)",
-  "status": "QUARANTINED \u2014 prompt overlap with training data",
+  "status": "QUARANTINED — prompt overlap with training data",
   "stock": {
    "solved": 3,
    "tasks": 42,
@@ -693,7 +811,7 @@
   "contract": "120/120 attention keys interpolated; 0 non-attention or quantized-tensor changes; frobenius norm excludes the BF16 sub-ULP truncation floor."
  },
  "airbench_ood": {
-  "status": "unmatched local OOD diagnostics \u2014 not part of any judged suite",
+  "status": "unmatched local OOD diagnostics — not part of any judged suite",
   "hardware": "RTX 5070 Ti (local, llama.cpp/GGUF adapter)",
   "everyday_files": {
    "official_pct": 50,
@@ -730,12 +848,12 @@
    "HumanEval+/164 seed 37",
    "Repo/50 seed 37"
   ],
-  "skipped": "Repo/50 seeds 107 and 271 \u2014 dropped by the internal 60-minute budget guard (4 s left after seed 37)",
+  "skipped": "Repo/50 seeds 107 and 271 — dropped by the internal 60-minute budget guard (4 s left after seed 37)",
   "other_spend": "none: no Modal, no OpenRouter, no second GPU job"
  },
  "source_roots": {
   "repo": "ayushchinmay/halo-private @ ft-inkling (competition/inkling2/...)",
-  "hf": "ayushchinmay/v7-stage1 (private) \u2014 outputs/ subtree",
+  "hf": "ayushchinmay/v7-stage1 (private) — outputs/ subtree",
   "workspace": "/research/workspace/halo-inkling2-mini (phase1/, runs/)"
  },
  "paired": {
@@ -949,7 +1067,129 @@
       54.55
      ]
     }
+   },
+   "cruxeval_i_800": {
+    "suite": "CRUXEval-I /800 (per-task, matched RTX)",
+    "pairs": 800,
+    "discordant": 143,
+    "stock_pass_v2b_fail": 46,
+    "stock_fail_v2b_pass": 97,
+    "mcnemar_p": 2.408e-05,
+    "stock": {
+     "pass": 491,
+     "n": 800,
+     "pct": 61.38,
+     "wilson95": [
+      57.95,
+      64.69
+     ]
+    },
+    "v2b": {
+     "pass": 542,
+     "n": 800,
+     "pct": 67.75,
+     "wilson95": [
+      64.43,
+      70.9
+     ]
+    }
+   },
+   "cruxeval_o_800": {
+    "suite": "CRUXEval-O /800 (per-task, matched RTX)",
+    "pairs": 800,
+    "discordant": 60,
+    "stock_pass_v2b_fail": 20,
+    "stock_fail_v2b_pass": 40,
+    "mcnemar_p": 0.01348929,
+    "stock": {
+     "pass": 692,
+     "n": 800,
+     "pct": 86.5,
+     "wilson95": [
+      83.96,
+      88.69
+     ]
+    },
+    "v2b": {
+     "pass": 712,
+     "n": 800,
+     "pct": 89.0,
+     "wilson95": [
+      86.64,
+      90.98
+     ]
+    }
    }
   }
+ },
+ "excluded_or_uninformative": {
+  "bigcodebench_hard_148": {
+   "suite": "BigCodeBench-Hard Instruct /148 (bigcode/bigcodebench-hard v0.1.4)",
+   "status": "EXCLUDED — uninformative at the fixed 1024-token cap",
+   "reason": "100% of generations on BOTH arms hit finish_reason=length while still in reasoning; code was never emitted (Stock 138/148 and v2b 134/148 completions contained no function at all, the rest were truncated mid-function). Scored pass = 0/139 on both arms, McNemar p=1.0: the suite carries zero discriminating signal, so it is excluded from the pool rather than reported as a 0% capability estimate.",
+   "tasks": 148,
+   "scored": 139,
+   "stock": {
+    "pass": 0,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     3.03
+    ],
+    "finish_reason_length": 148,
+    "empty_or_no_code": 138,
+    "mean_completion_tokens": 961.7,
+    "mean_reasoning_tokens": 1020.3
+   },
+   "v2b_merged": {
+    "pass": 0,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     3.03
+    ],
+    "finish_reason_length": 148,
+    "empty_or_no_code": 134,
+    "mean_completion_tokens": 960.6,
+    "mean_reasoning_tokens": 1011.6
+   },
+   "mcnemar_p": 1.0,
+   "grading_env": {
+    "python": "3.13 local CPU",
+    "env_skipped_missing_libs": 9,
+    "env_skip_detail": [
+     "BigCodeBench/34 wordcloud",
+     "BigCodeBench/187 geopandas",
+     "BigCodeBench/227 librosa+soundfile",
+     "BigCodeBench/273 cgi (removed in 3.13)",
+     "BigCodeBench/274 cgi (removed in 3.13)",
+     "BigCodeBench/417 keras",
+     "BigCodeBench/418 tensorflow",
+     "BigCodeBench/657 gensim",
+     "BigCodeBench/1019 pytesseract"
+    ],
+    "gold_broken_canonical": 16,
+    "gold_note": "canonical solutions fail their own unittest suite on this stack (matplotlib/pandas drift and undeclared test imports); measured before scoring so none of these is charged to the model"
+   },
+   "protocol": "chat completions, temperature 0, seed 37, max_tokens 1024, 48 workers, one greedy generation per task; raw JSONL saved in-job, graded locally on Python 3.13 by executing the task code in a forked rlimit child (CRUXEval's own check_correctness recipe)",
+   "raw": "ayushchinmay/v7-stage1:outputs/expanded-coding-v2/{stock,v2b}/bcb_hard_raw.jsonl",
+   "graded": "ayushchinmay/v7-stage1:expanded-coding-v2/graded/{stock,v2b}_bcb_hard.json"
+  }
+ },
+ "zero_overlap_pool": {
+  "deterministic_coding_and_code_reasoning_tasks": 2166,
+  "breakdown": {
+   "coding_24_seed37": 24,
+   "mbpp_plus_378": 378,
+   "humaneval_plus_164": 164,
+   "cruxeval_i_800": 800,
+   "cruxeval_o_800": 800
+  },
+  "zero_shot_security_tasks": 95,
+  "note": "MBPP base /378 is the same task set as MBPP+ /378 (superset scoring) and is counted once; Panel/Multi-IF/MultiChallenge are behavioural suites and are not part of this count.",
+  "excluded": [
+   "BigCodeBench-Hard /148 (uninformative at 1024 tokens; see excluded_or_uninformative)",
+   "Tools /42 (prompt overlap, quarantined)"
+  ]
  }
 }

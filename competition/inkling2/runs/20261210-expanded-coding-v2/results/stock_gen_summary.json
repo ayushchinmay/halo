@@ -1,0 +1,41 @@
+{
+ "model": "inkling2-mini-stock",
+ "endpoint": "http://127.0.0.1:8000/v1",
+ "workers": 48,
+ "max_tokens": 1024,
+ "seed": 37,
+ "temperature": 0.0,
+ "elapsed_secs": 799.3,
+ "suites": {
+  "cruxeval_o": {
+   "tasks": 800,
+   "generated": 800,
+   "errors": 0,
+   "not_generated_deadline": 0,
+   "finish_length": 105,
+   "finish_length_pct": 13.12,
+   "mean_completion_tokens": 480.1,
+   "elapsed_secs": 327.9
+  },
+  "cruxeval_i": {
+   "tasks": 800,
+   "generated": 800,
+   "errors": 0,
+   "not_generated_deadline": 0,
+   "finish_length": 310,
+   "finish_length_pct": 38.75,
+   "mean_completion_tokens": 770.6,
+   "elapsed_secs": 678.0
+  },
+  "bcb_hard": {
+   "tasks": 148,
+   "generated": 148,
+   "errors": 0,
+   "not_generated_deadline": 0,
+   "finish_length": 148,
+   "finish_length_pct": 100.0,
+   "mean_completion_tokens": 1024.0,
+   "elapsed_secs": 799.3
+  }
+ }
+}
